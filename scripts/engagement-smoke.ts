@@ -75,6 +75,8 @@ ok(st.today_done === 2 && st.group_streak === 1, 'כולם עשו — רצף ק�
 ok(st.weekly_goal === 600 && st.week_xp >= 100, `יעד שבועי משותף ${st.week_xp}/${st.weekly_goal}`);
 const board = await must(A.rpc('daily_board', { p_group: g.id }), 'board') as { nickname: string; correct: number }[];
 ok(board[0]!.nickname === 'בני' && board[0]!.correct === 3, 'טבלת האתגר היומי: המנצח בראש');
+const direct = await A.from('daily_results').select('answers');
+ok(!!direct.error || (direct.data ?? []).length === 0, 'אי אפשר לקרוא ישירות תשובות של חברים באתגר היומי');
 
 /* ---------- דו-קרב ---------- */
 const dq = [0, 1, 2, 3].map((i) => ({ topic: 'spelling', prompt: `ד${i}`, options: [{ id: 'a', text: 'א' }, { id: 'b', text: 'ב' }] }));
