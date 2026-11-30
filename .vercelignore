@@ -4,3 +4,4 @@ content/private/
 content/research/_*.txt
 *.pdf
 .env.local
+.vercel-cli/
