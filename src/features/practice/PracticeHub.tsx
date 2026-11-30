@@ -38,7 +38,7 @@ export function PracticeHub() {
         <Row to="/session?mode=continue" icon={<Target size={20} />} title="תרגול מותאם" sub="המערכת בוחרת לפי חולשות, טעויות וחזרה מרווחת" />
         <Row to="/session?mode=sprint" icon={<Zap size={20} />} title="אתגר 60 שניות" sub="כמה תשובות נכונות בדקה אחת?" />
         <Row to="/mistakes" icon={<Undo2 size={20} />} title="מחברת הטעויות" sub={mistakes ? `${mistakes} פריטים לתיקון` : 'אין כרגע טעויות פתוחות'} />
-        <Row to="/session?mode=diagnostic" icon={<Target size={20} />} title="מבחן מיפוי" sub="12 שאלות לפי משקלות המבחן — בלי משוב עד הסוף" />
+        <Row to="/session?mode=diagnostic" icon={<Target size={20} />} title="מבחן מיפוי" sub="12 שאלות לפי משקלות המבחן — ובסוף תמונת מצב" />
         {hasOfficialPack && (
           <Row to="/session?mode=official" icon={<ScrollText size={20} />} title="השאלון הרשמי לדוגמה" sub="32 שאלות חלק א' בסדר המקורי · זמין מקומית בלבד" />
         )}

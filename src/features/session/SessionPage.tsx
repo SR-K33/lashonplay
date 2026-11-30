@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import clsx from 'clsx';
-import { Flame, Timer, X } from 'lucide-react';
+import { Check, Flame, Timer, X } from 'lucide-react';
 import type { Topic } from '@/content/schema';
 import { TOPICS } from '@/content/topics';
 import { he } from '@/copy/he';
@@ -78,7 +78,8 @@ export function SessionPage() {
   }, [items]);
 
   const isSprint = mode === 'sprint';
-  const silent = mode === 'diagnostic'; // בלי משוב עד הסוף
+  // משוב אחרי כל תשובה בכל המצבים (גם במבחן המיפוי). במיפוי — בלי חזרה על טעויות, כדי שהמיפוי יישאר נקי
+  const noRetry = mode === 'diagnostic' || mode === 'official' || mode === 'sprint';
   const askConfidence = settings.confidenceRequired && !isSprint;
   const item = queue[idx];
 
@@ -132,12 +133,12 @@ export function SessionPage() {
       if (!correct && navigator.vibrate) navigator.vibrate(60);
 
       // טעות חוזרת בסוף הסשן (פעם אחת)
-      if (!correct && !silent && !isSprint && mode !== 'official' && !retried.current.has(item.key)) {
+      if (!correct && !noRetry && !retried.current.has(item.key)) {
         retried.current.add(item.key);
         setQueue((q) => [...q, { ...item, key: item.key + ':retry' }]);
       }
 
-      if (silent || isSprint) {
+      if (isSprint) {
         // מעבר מהיר
         setPhase('feedback');
         setTimeout(
@@ -149,13 +150,13 @@ export function SessionPage() {
               setPhase('answering');
             }
           },
-          isSprint ? 450 : 150,
+          isSprint ? 750 : 150,
         );
       } else {
         setPhase('feedback');
       }
     },
-    [item, selected, combo, records, recordAnswer, setCombo, silent, isSprint, mode, idx, queue.length, finalize],
+    [item, selected, combo, records, recordAnswer, setCombo, isSprint, noRetry, idx, queue.length, finalize],
   );
 
   const next = useCallback(() => {
@@ -179,14 +180,14 @@ export function SessionPage() {
           if (o) setSelected(o.id);
         }
         if (e.key === 'Enter' && selected && !askConfidence) submit(2);
-      } else if (phase === 'feedback' && !silent && !isSprint && e.key === 'Enter') {
+      } else if (phase === 'feedback' && !isSprint && e.key === 'Enter') {
         e.preventDefault();
         next();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [done, item, phase, selected, askConfidence, submit, next, silent, isSprint]);
+  }, [done, item, phase, selected, askConfidence, submit, next, isSprint]);
 
   // בספרינט — בחירה מגישה מיד
   const onSelect = (id: string) => {
@@ -243,6 +244,26 @@ export function SessionPage() {
         )
       }
     >
+      {/* אתגר מהיר: סימון ✓/✗ גדול וברור לכל תשובה */}
+      <AnimatePresence>
+        {isSprint && phase === 'feedback' && last && (
+          <motion.div
+            key={`flash-${idx}`}
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="pointer-events-none fixed inset-x-0 bottom-24 z-40 flex justify-center"
+            role="status"
+            aria-live="assertive"
+          >
+            <span className={clsx('inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-[1.4rem] font-bold text-white shadow-xl', last.correct ? 'bg-correct' : 'bg-wrong')}>
+              {last.correct ? <Check size={26} strokeWidth={3} /> : <X size={26} strokeWidth={3} />}
+              {last.correct ? 'נכון!' : 'לא נכון'}
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <AnimatePresence>
         {combo >= 3 && (
           <motion.div
@@ -278,7 +299,7 @@ export function SessionPage() {
           <h1 className="mt-3 font-display text-[1.3rem] font-bold leading-snug">{item.prompt}</h1>
 
           {item.kind === 'choice' ? (
-            <ChoiceView item={item} selected={selected} phase={phase} onSelect={onSelect} hideResult={silent} />
+            <ChoiceView item={item} selected={selected} phase={phase} onSelect={onSelect} />
           ) : (
             <SpotView item={item} selected={selected} phase={phase} onSelect={setSelected} />
           )}
@@ -307,7 +328,7 @@ export function SessionPage() {
         </div>
       )}
 
-      {phase === 'feedback' && !silent && !isSprint && last && (
+      {phase === 'feedback' && !isSprint && last && (
         <FeedbackPanel item={item} correct={last.correct} xp={last.xp} misconception={last.misconception} onNext={next} isLast={idx + 1 >= queue.length} />
       )}
     </Shell>
