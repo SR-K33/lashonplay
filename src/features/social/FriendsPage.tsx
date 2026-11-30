@@ -20,6 +20,7 @@ import {
 } from '@/social/api';
 import { useSocial } from '@/social/useSocial';
 import { Button, PageHeader, SectionTitle } from '@/components/ui';
+import { MyRoomsSection } from './MyRooms';
 
 export function FriendsPage() {
   const userId = useSocial((s) => s.userId);
@@ -152,7 +153,7 @@ function SocialHome() {
               placeholder="קוד חדר"
               maxLength={6}
               dir="ltr"
-              className="card min-h-14 w-full min-w-0 px-3 text-center font-display text-[1.2rem] font-bold tracking-[0.3em] outline-none focus:border-primary"
+              className="card min-h-14 w-full min-w-0 px-3 text-center font-display text-[1.2rem] font-bold tracking-[0.3em] outline-none placeholder:font-sans placeholder:text-[1rem] placeholder:font-normal placeholder:tracking-normal focus:border-primary"
               aria-label="קוד חדר"
             />
             <Button variant="secondary" disabled={roomCode.length < 6 || joiningRoom} onClick={enterRoom} className="shrink-0">
@@ -162,6 +163,8 @@ function SocialHome() {
         </div>
       </div>
       {err && <p className="mt-3 text-wrong">{err}</p>}
+
+      <MyRoomsSection />
 
       {/* קבוצות */}
       <SectionTitle
@@ -246,7 +249,7 @@ function NoGroup({ onDone, compact }: { onDone: (g: Group) => void; compact?: bo
               placeholder="ABC123"
               maxLength={6}
               dir="ltr"
-              className="card min-h-12 w-full min-w-0 px-3 text-center font-display font-bold tracking-[0.25em] outline-none focus:border-primary"
+              className="card min-h-12 w-full min-w-0 px-3 text-center font-display font-bold tracking-[0.25em] outline-none placeholder:font-sans placeholder:font-normal placeholder:tracking-normal focus:border-primary"
             />
             <Button size="md" variant="secondary" disabled={busy || code.length < 6} onClick={() => run(() => joinGroup(code))} className="shrink-0">
               הצטרפות

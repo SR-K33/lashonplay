@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { idioms, officialIdioms } from '@/content';
 import { updateItem, masteryOf } from './srs';
 import { levelFromXp, xpForAnswer, weightedPartA } from './scoring';
-import { clozeQuestion, meaningQuestion, hasUsableMeaning } from './idioms';
+import { formQuestion, idiomItem, meaningQuestion, hasUsableMeaning } from './idioms';
 import { seeded } from './random';
 import { buildSession } from './session';
 import { spotTokens } from '@/features/session/QuestionViews';
@@ -61,22 +61,27 @@ describe('scoring', () => {
 });
 
 describe('idiom generators', () => {
-  it('cloze: correct answer restores the official text and no distractor forms another listed idiom', () => {
-    const rng = seeded(7);
-    const norm = (s: string) => s.replace(/[֑-ׇ?,]/g, '').trim();
-    const texts = new Set(idioms.map((i) => norm(i.text)));
+  it('form question (exam type B): correct = official text; wrong forms are not the official text or another idiom', () => {
+    const texts = new Set(idioms.map((i) => i.text.trim()));
     let made = 0;
     for (const target of officialIdioms) {
-      const q = clozeQuestion(target, idioms, rng);
+      const q = formQuestion(target, seeded(7));
       if (!q || q.kind !== 'choice') continue;
       made++;
-      const correct = q.options.find((o) => o.id === q.correctId)!;
-      expect(norm(q.stem!.replace('_____', correct.text))).toBe(norm(target.text));
-      for (const o of q.options.filter((o) => o.id !== q.correctId)) {
-        expect(texts.has(norm(q.stem!.replace('_____', o.text)))).toBe(false);
-      }
+      expect(q.prompt).toBe('מהי הצורה הנכונה של הביטוי?');
+      expect(q.options.find((o) => o.id === q.correctId)!.text).toBe(target.text);
+      for (const o of q.options.filter((o) => o.id !== q.correctId)) expect(texts.has(o.text.trim())).toBe(false);
+      expect(new Set(q.options.map((o) => o.text)).size).toBe(q.options.length);
     }
-    expect(made).toBeGreaterThan(120);
+    // כשקובץ המסיחים קיים — כמעט לכל הניבים יש שאלת צורה
+    if (officialIdioms.some((i) => i.wrongForms?.length)) expect(made).toBeGreaterThan(140);
+  });
+  it('idiom quiz uses only the two exam formats', () => {
+    const rng = seeded(11);
+    for (const target of officialIdioms.slice(0, 60)) {
+      const q = idiomItem(target, idioms, true, rng);
+      if (q) expect(['מה פירוש הביטוי?', 'מהי הצורה הנכונה של הביטוי?']).toContain(q.prompt);
+    }
   });
   it('meaning question has 4 distinct options with the target correct', () => {
     const usable = officialIdioms.filter((i) => hasUsableMeaning(i, false));

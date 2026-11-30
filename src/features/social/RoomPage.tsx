@@ -163,8 +163,11 @@ export function RoomPage() {
         <button type="button" onClick={() => nav('/friends')} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="יציאה מהחדר">
           <X size={22} />
         </button>
-        <span className="font-display font-semibold">
+        <span className="text-center font-display font-semibold leading-tight">
           {room.status === 'lobby' ? 'לובי' : room.status === 'finished' ? 'תוצאות' : `שאלה ${room.current_index + 1}/${room.question_count}`}
+          <span className="block text-[0.75rem] font-normal text-muted">
+            {isHost ? 'החדר שלך' : 'חדר'} <bdi dir="ltr">{room.code}</bdi>
+          </span>
         </span>
         <span className="inline-flex items-center gap-1 text-muted">
           <Users size={17} /> {players.length}

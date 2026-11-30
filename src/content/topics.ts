@@ -10,7 +10,7 @@ export interface TopicMeta {
 }
 
 export const TOPICS: Record<Topic, TopicMeta> = {
-  idioms: { id: 'idioms', label: 'ניבים וביטויים', short: 'ניבים', blurb: '149 ניבים — כרטיסיות, התאמות והשלמות', colorVar: 'var(--t-idiom)', weight: 15 },
+  idioms: { id: 'idioms', label: 'ניבים וביטויים', short: 'ניבים', blurb: '149 ניבים — כרטיסיות, התאמות ושאלות כמו במבחן', colorVar: 'var(--t-idiom)', weight: 15 },
   shibbushim: { id: 'shibbushim', label: 'שיבושי לשון', short: 'שיבושים', blurb: 'התאם, מספרים, מילות יחס וקישור', colorVar: 'var(--t-shib)', weight: 15 },
   spelling: { id: 'spelling', label: 'כתיב חסר ניקוד', short: 'כתיב', blurb: 'יו"ד או לא? וי"ו אחת או שתיים?', colorVar: 'var(--t-spell)', weight: 10 },
   punctuation: { id: 'punctuation', label: 'פיסוק', short: 'פיסוק', blurb: 'פסיק, נקודתיים, קו ומירכאות', colorVar: 'var(--t-punct)', weight: 10 },

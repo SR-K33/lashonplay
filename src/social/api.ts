@@ -119,6 +119,7 @@ export interface Room {
   question_count: number;
   current_index: number;
   question_started_at: string | null;
+  created_at: string;
 }
 export interface RoomPlayer {
   room_id: string;
@@ -192,6 +193,33 @@ export async function serverSkewMs(): Promise<number> {
   const t1 = Date.now();
   if (error) return 0;
   return new Date(data as string).getTime() - (t0 + t1) / 2;
+}
+
+/** החדרים שלי — כל חדר שפתחתי או שהצטרפתי אליו ב-24 השעות האחרונות */
+export interface MyRoom extends Room {
+  players: number;
+  isHost: boolean;
+}
+export async function myRooms(userId: string): Promise<MyRoom[]> {
+  const since = new Date(Date.now() - 24 * 3600_000).toISOString();
+  const { data, error } = await sb()
+    .from('room_players')
+    .select('room_id, rooms!inner(*)')
+    .eq('user_id', userId)
+    .gte('rooms.created_at', since);
+  if (error) throw error;
+  const rooms = (data as unknown as { rooms: Room }[]).map((r) => r.rooms);
+  if (!rooms.length) return [];
+  const { data: ps, error: e2 } = await sb()
+    .from('room_players')
+    .select('room_id')
+    .in('room_id', rooms.map((r) => r.id));
+  if (e2) throw e2;
+  const counts = new Map<string, number>();
+  for (const p of ps as { room_id: string }[]) counts.set(p.room_id, (counts.get(p.room_id) ?? 0) + 1);
+  return rooms
+    .map((r) => ({ ...r, players: counts.get(r.id) ?? 1, isHost: r.host_id === userId }))
+    .sort((a, b) => b.created_at.localeCompare(a.created_at));
 }
 
 /** האזנה לשינויים בחדר ובשחקנים */

@@ -1,0 +1,2102 @@
+[
+ {
+  "officialNo": 1,
+  "text": "אבנים שחקו מים",
+  "trapMeanings": [
+   "עקשנות שאי אפשר לשבור",
+   "צחוק ושמחה גדולים"
+  ],
+  "wrongForms": [
+   "אבנים סחקו מים",
+   "סלעים שחקו מים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 2,
+  "text": "אותיות של קידוש לבנה",
+  "trapMeanings": [
+   "אותיות קטנות וצפופות",
+   "אותיות קדושות שאין למחוק"
+  ],
+  "wrongForms": [
+   "אותיות של קידוש חמה",
+   "אותיות של קידוש יין"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 3,
+  "text": "אחד בפה ואחד בלב",
+  "trapMeanings": [
+   "כנות, אומר את מה שחושב",
+   "דיבור נרגש מעומק הלב"
+  ],
+  "wrongForms": [
+   "אחד בפה ושניים בלב",
+   "אחד בראש ואחד בלב"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 4,
+  "text": "אחרי מות קדושים אמור",
+  "trapMeanings": [
+   "מדברים רק אחרי שהנזק נעשה",
+   "חובה לספר על חסרונות המת"
+  ],
+  "wrongForms": [
+   "אחרי מות צדיקים אמור",
+   "אחרי מות קדושים אמר"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 5,
+  "text": "אין הנחתום מעיד על עיסתו",
+  "trapMeanings": [
+   "בעל מקצוע אינו מגלה את סודותיו",
+   "אין לסמוך על עדות של זרים"
+  ],
+  "wrongForms": [
+   "אין הנחתום מעיד על עיסקו",
+   "אין הנחתום מעיד על עוגתו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 6,
+  "text": "אין הנידון דומה לראיה",
+  "trapMeanings": [
+   "הנאשם אינו דומה למראהו",
+   "אין להרשיע בלי ראיות"
+  ],
+  "wrongForms": [
+   "אין הנידון דומה לראייה",
+   "אין הנידון דומה לעדות"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 7,
+  "text": "אין הקומץ משביע את הארי",
+  "trapMeanings": [
+   "אין לפחד מאדם חזק",
+   "גם מעט יכול להספיק"
+  ],
+  "wrongForms": [
+   "אין הקומץ משביח את הארי",
+   "אין הקומץ משביע את הדוב"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 8,
+  "text": "איפָה ואיפָה",
+  "trapMeanings": [
+   "בכל מקום, בכל מקום שהוא",
+   "שאלות רבות ללא תשובה"
+  ],
+  "wrongForms": [
+   "איפָה ועוד איפָה",
+   "איפָה ואמָה"
+  ],
+  "documentedCorruption": false,
+  "note": "קריאה שגויה רווחת שאפשר להציג בניקוד בלבד: \"איפֹה ואיפֹה\" (במקום איפָה = מידת נפח) – לא שולבה כצורה שגויה כי ההבדל הוא בניקוד בלבד; לא נמצא לה מקור מתועד ברשת."
+ },
+ {
+  "officialNo": 9,
+  "text": "איש אשכולות",
+  "trapMeanings": [
+   "כורם, מגדל ענבים",
+   "אדם עשיר ומבוסס"
+  ],
+  "wrongForms": [
+   "איש אשכולים",
+   "בעל אשכולות"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 10,
+  "text": "איתרע מזלו",
+  "trapMeanings": [
+   "התמזל מזלו, הצליח",
+   "שינה את גורלו בעצמו"
+  ],
+  "wrongForms": [
+   "איתרע גורלו",
+   "אירע מזלו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 11,
+  "text": "אל יתהלל חוגר כמפתח",
+  "trapMeanings": [
+   "אל תצא לקרב בלי הכנה",
+   "אין להתגאות במעמד רם"
+  ],
+  "wrongForms": [
+   "אל יתהלל חוגר כפותח",
+   "אל יתהלל חוגר כמנצח"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 12,
+  "text": "אני ואפסי עוד",
+  "trapMeanings": [
+   "צניעות וביטול עצמי",
+   "בדידות, אין לי איש"
+  ],
+  "wrongForms": [
+   "אני ואפסי לבד",
+   "אני ואפסי עד"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 13,
+  "text": "באו לעמק השווה",
+  "trapMeanings": [
+   "נכנסו לוויכוח סוער",
+   "ירדו מגדולתם"
+  ],
+  "wrongForms": [
+   "באו לעמק השקט",
+   "באו להר השווה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 14,
+  "text": "באו מים עד נפש",
+  "trapMeanings": [
+   "הרגיש התרגשות עמוקה",
+   "הרווה את צמאונו"
+  ],
+  "wrongForms": [
+   "באו מים עד לב",
+   "עלו מים עד נפש"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 15,
+  "text": "בארבע עיניים",
+  "trapMeanings": [
+   "בהשגחה צמודה ובזהירות",
+   "בפומבי, לעיני כול"
+  ],
+  "wrongForms": [
+   "בארבע אוזניים",
+   "בשש עיניים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 16,
+  "text": "בור סוּד שאינו מאבד טיפה",
+  "trapMeanings": [
+   "אדם ששומר סודות היטב",
+   "קמצן שאינו מוותר על דבר"
+  ],
+  "wrongForms": [
+   "בור סיד שאינו מאבד טיפה",
+   "באר סוּד שאינו מאבד טיפה"
+  ],
+  "documentedCorruption": false,
+  "note": "הקריאה השגויה \"בור סוֹד\" (במקום סוּד = בור מטויח בסיד) מנוצלת במסיח המשמעות הראשון; לא שולבה כצורה שגויה כי ההבדל הוא בניקוד בלבד."
+ },
+ {
+  "officialNo": 17,
+  "text": "בור ששתית ממנו, אל תזרוק בו אבן",
+  "trapMeanings": [
+   "אל תחזור למקום שעזבת",
+   "אל תבזבז משאבים יקרים"
+  ],
+  "wrongForms": [
+   "בור ששתית ממנו, אל תזרוק בו עפר",
+   "בור שחפרת בו, אל תזרוק בו אבן"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 18,
+  "text": "בטל בשישים",
+  "trapMeanings": [
+   "פרש מעבודתו בגיל שישים",
+   "בעל משקל מכריע"
+  ],
+  "wrongForms": [
+   "בטל בשבעים",
+   "בטל בשלושים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 19,
+  "text": "בירך על המוגמר",
+  "trapMeanings": [
+   "התפלל להצלחה לפני שהתחיל",
+   "בירך על המזון שאכל"
+  ],
+  "wrongForms": [
+   "בירך על המוכן",
+   "בירך את המוגמר"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 20,
+  "text": "בכייה לדורות",
+  "trapMeanings": [
+   "אבל כבד על אדם שמת",
+   "זיכרון טוב שעובר בירושה"
+  ],
+  "wrongForms": [
+   "בכייה לשנים",
+   "צעקה לדורות"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 21,
+  "text": "בלא כחל ובלא סרק",
+  "trapMeanings": [
+   "בלי צבע, משעמם ואפור",
+   "בלי סדר ובלי תכנון"
+  ],
+  "wrongForms": [
+   "בלא כחול ובלא סרק",
+   "בלא כחל ובלא פרק"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 22,
+  "text": "בלשון סגי נהור",
+  "trapMeanings": [
+   "בלשון ברורה ומאירה",
+   "בשפה ארמית עתיקה"
+  ],
+  "wrongForms": [
+   "בלשון סגי נהר",
+   "בלשון סגי אור"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 23,
+  "text": "בעידנא דריתחא",
+  "trapMeanings": [
+   "בשעת שמחה וחגיגה",
+   "בתקופה קשה של מלחמה"
+  ],
+  "wrongForms": [
+   "בזמנא דריתחא",
+   "בעידנא דריגזא"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 24,
+  "text": "ברחל בתך הקטנה",
+  "trapMeanings": [
+   "בעדינות וברמז",
+   "בחיבה ובפינוק"
+  ],
+  "wrongForms": [
+   "ברחל בתך הגדולה",
+   "בלאה בתך הקטנה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 25,
+  "text": "ברכה לבטלה",
+  "trapMeanings": [
+   "ברכה שהגיעה באיחור",
+   "ויתור על עבודה לטובת מנוחה"
+  ],
+  "wrongForms": [
+   "ברכה לבטלן",
+   "ברכה לבטחה"
+  ],
+  "documentedCorruption": false,
+  "note": "[הוחלף: לא לשכפל מסיחים מהשאלון הרשמי]"
+ },
+ {
+  "officialNo": 26,
+  "text": "בשבע עיניים",
+  "trapMeanings": [
+   "בשיחה פרטית בין שניים",
+   "במבט שטחי וחטוף"
+  ],
+  "wrongForms": [
+   "בשבעה עיניים",
+   "בשבע אוזניים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 27,
+  "text": "גבה הר ביניהם",
+  "trapMeanings": [
+   "גרים רחוק זה מזה",
+   "השלימו אחרי ריב"
+  ],
+  "wrongForms": [
+   "גבה קיר ביניהם",
+   "גדל הר ביניהם"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 28,
+  "text": "גדיים נעשו תיישים",
+  "trapMeanings": [
+   "הצעירים נעשו עקשנים וסוררים",
+   "המצב הידרדר מרע לרע"
+  ],
+  "wrongForms": [
+   "טלאים נעשו תיישים",
+   "גדיים נעשו אילים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 29,
+  "text": "גילה טפח וכיסה טפחיים",
+  "trapMeanings": [
+   "סיפר הכול בגלוי",
+   "עשה מעט ודיבר הרבה"
+  ],
+  "wrongForms": [
+   "גילה טפחיים וכיסה טפח",
+   "גילה זרת וכיסה טפחיים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 30,
+  "text": "גירסא דינקותא",
+  "trapMeanings": [
+   "גרסה ראשונה של טקסט",
+   "התנהגות ילדותית"
+  ],
+  "wrongForms": [
+   "גירסא דסבותא",
+   "גירסא דינוקא"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 31,
+  "text": "גמר אומר",
+  "trapMeanings": [
+   "סיים לדבר, השתתק",
+   "התלבט ולא החליט"
+  ],
+  "wrongForms": [
+   "גמר עומר",
+   "סיים אומר"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 32,
+  "text": "גמר עליו את ההלל",
+  "trapMeanings": [
+   "ביקר אותו בחריפות",
+   "התפלל לשלומו"
+  ],
+  "wrongForms": [
+   "גמר עליו את הקדיש",
+   "גמר בו את ההלל"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 33,
+  "text": "דברים בגו",
+  "trapMeanings": [
+   "דברי חנופה ושקר",
+   "דברים שנאמרו מאחורי הגב"
+  ],
+  "wrongForms": [
+   "דברים בגב",
+   "מילים בגו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 34,
+  "text": "דברים כדורבונות",
+  "trapMeanings": [
+   "דברים מבולבלים וסתמיים",
+   "דברים מתוקים ומחמיאים"
+  ],
+  "wrongForms": [
+   "דברים ככידונות",
+   "דברים כקוצים"
+  ],
+  "documentedCorruption": false,
+  "note": "לא נעשה שימוש ב\"כדורבנות\" – זה רק כתיב מלא של \"כדרבנות\" (צורה מוכרת)."
+ },
+ {
+  "officialNo": 35,
+  "text": "דמו בראשו",
+  "trapMeanings": [
+   "רתח מכעס",
+   "האשמה מוטלת על אחרים"
+  ],
+  "wrongForms": [
+   "דמו בידו",
+   "דמו בליבו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 36,
+  "text": "דן ברותחין",
+  "trapMeanings": [
+   "דן בנושאים בוערים ודחופים",
+   "שפט בסלחנות"
+  ],
+  "wrongForms": [
+   "דן בצוננין",
+   "דן בגחלים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 37,
+  "text": "דקדוקי עניות",
+  "trapMeanings": [
+   "כללי דקדוק מסובכים",
+   "חיים צנועים ופשוטים"
+  ],
+  "wrongForms": [
+   "דקדוקי עניים",
+   "דיוקי עניות"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 38,
+  "text": "הגדיש את הסאה",
+  "trapMeanings": [
+   "מילא את חובתו במלואה",
+   "אסף רכוש רב"
+  ],
+  "wrongForms": [
+   "הגדיש את הכוס",
+   "הגדיל את הסאה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 39,
+  "text": "הוסיף נופך משלו",
+  "trapMeanings": [
+   "התערב בלי שהתבקש",
+   "שילם מכיסו"
+  ],
+  "wrongForms": [
+   "הוסיף נופח משלו",
+   "הוסיף תבלין משלו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 40,
+  "text": "הוסיף שמן למדורה",
+  "trapMeanings": [
+   "עודד ושימח את כולם",
+   "הרגיע את הרוחות"
+  ],
+  "wrongForms": [
+   "הוסיף מים למדורה",
+   "הוסיף שמן למנורה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 41,
+  "text": "הלך החבל אחר הדלי",
+  "trapMeanings": [
+   "הצלחה רודפת הצלחה",
+   "עבודה מאומצת ומתמדת"
+  ],
+  "wrongForms": [
+   "הלך הדלי אחר החבל",
+   "הלך החבל אחר הכד"
+  ],
+  "documentedCorruption": false,
+  "note": "לביטוי יש גם מובן של \"הטפל נגרר אחר העיקר / אחרי שאבד העיקר אבד גם הטפל\"; המסיחים נבחרו כך שלא יחפפו לשום מובן."
+ },
+ {
+  "officialNo": 42,
+  "text": "הניח מעותיו על קרן הצבי",
+  "trapMeanings": [
+   "השקעה בטוחה ורווחית",
+   "בזבוז כסף על מותרות"
+  ],
+  "wrongForms": [
+   "הניח מעותיו על קרן התיש",
+   "הניח מעותיו על זנב הצבי"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 43,
+  "text": "העלה חרס בידו",
+  "trapMeanings": [
+   "מצא אוצר יקר ערך",
+   "עבד בעבודת כפיים קשה"
+  ],
+  "wrongForms": [
+   "העלה חרש בידו",
+   "העלה אבן בידו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 44,
+  "text": "הפך את היוצרות",
+  "trapMeanings": [
+   "הרס את מעשה ידיו",
+   "חזר בו מהחלטתו"
+  ],
+  "wrongForms": [
+   "הפך את היוצרים",
+   "הפך את הצורות"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 45,
+  "text": "הפרוץ מרובה על העומד",
+  "trapMeanings": [
+   "המתקדמים רבים מהנחשלים",
+   "החורבן גדול מהבנייה"
+  ],
+  "wrongForms": [
+   "הפרוץ מרובה על השומר",
+   "הפרוץ מרובה על העובד"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 46,
+  "text": "הציץ ונפגע",
+  "trapMeanings": [
+   "התבונן בסקרנות ונהנה",
+   "ראה משהו ונעלב"
+  ],
+  "wrongForms": [
+   "הביט ונפגע",
+   "הציץ ונפגם"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 47,
+  "text": "הקדיח את תבשילו ברבים",
+  "trapMeanings": [
+   "בישל לקהל גדול",
+   "הצליח הצלחה פומבית"
+  ],
+  "wrongForms": [
+   "הקדיח את מאכלו ברבים",
+   "הקדיח את תבשילו לרבים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 48,
+  "text": "הקדים רפואה למכה",
+  "trapMeanings": [
+   "טיפל בבעיה באיחור",
+   "מיהר לבית החולים"
+  ],
+  "wrongForms": [
+   "הקדים מכה לרפואה",
+   "הקדים רפואה למחלה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 49,
+  "text": "הקהה את שיניו",
+  "trapMeanings": [
+   "הזיק לבריאותו",
+   "חיזק ועודד אותו"
+  ],
+  "wrongForms": [
+   "הקהה את לשונו",
+   "הכהה את שיניו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 50,
+  "text": "הרים ראש",
+  "trapMeanings": [
+   "נכנע והשפיל מבט",
+   "ספר את הנוכחים"
+  ],
+  "wrongForms": [
+   "הרים פנים",
+   "הרים רגל"
+  ],
+  "documentedCorruption": false,
+  "note": "רב־משמעי (התחזק/התגאה; דבר שלילי שב והתעורר) – המסיחים אינם חופפים לאף מובן."
+ },
+ {
+  "officialNo": 51,
+  "text": "השתכר אל צרור נקוב",
+  "trapMeanings": [
+   "השתכר עד אובדן חושים",
+   "חסך כסף בקופה סגורה"
+  ],
+  "wrongForms": [
+   "השתכר אל צרור נקי",
+   "השתכר אל כיס נקוב"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 52,
+  "text": "התאבק בעפר רגליו",
+  "trapMeanings": [
+   "נאבק בו בכל כוחו",
+   "השפיל אותו עד עפר"
+  ],
+  "wrongForms": [
+   "נאבק בעפר רגליו",
+   "התאבק באבק רגליו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 53,
+  "text": "התחמם כנגד אורו",
+  "trapMeanings": [
+   "קינא בו והתחרה בו",
+   "כעס עליו מאוד"
+  ],
+  "wrongForms": [
+   "התחמם כנגד אשו",
+   "התחמם כנגד שמשו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 54,
+  "text": "חוכא ואטלולא",
+  "trapMeanings": [
+   "שמחה וחגיגה גדולה",
+   "חוכמה ותבונה"
+  ],
+  "wrongForms": [
+   "חוכמה ואטלולא",
+   "חוכא ואלולא"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 55,
+  "text": "חומץ בן יין",
+  "trapMeanings": [
+   "תלמיד שעלה על רבו",
+   "אדם חמוץ ומריר"
+  ],
+  "wrongForms": [
+   "חומץ בן ענבים",
+   "חמץ בן יין"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 56,
+  "text": "חיפש בנרות",
+  "trapMeanings": [
+   "חיפש בחיפזון ובלי סדר",
+   "חיפש באור מעומעם"
+  ],
+  "wrongForms": [
+   "חיפש בפנסים",
+   "חיפש בלפידים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 57,
+  "text": "חלק הארי",
+  "trapMeanings": [
+   "חלק קטן ושולי",
+   "החלק המסוכן ביותר"
+  ],
+  "wrongForms": [
+   "החלק הארי",
+   "חלק הכפיר"
+  ],
+  "documentedCorruption": true,
+  "note": "\"החלק הארי\" (עם ה\"א הידיעה) מופיע כשיבוש של \"חלק הארי\" ברשימת שיבושי הביטויים של רוביק רוזנטל: https://www.ruvik.co.il/%D7%A4%D7%99%D7%A0%D7%AA-%D7%A2%D7%99%D7%95%D7%9F/2014/%D7%A9%D7%99%D7%91%D7%95%D7%A9%D7%99-%D7%91%D7%99%D7%98%D7%95%D7%99%D7%99%D7%9D.aspx"
+ },
+ {
+  "officialNo": 58,
+  "text": "חמור נושא ספרים",
+  "trapMeanings": [
+   "סבל שעובד קשה",
+   "תלמיד חרוץ ומתמיד"
+  ],
+  "wrongForms": [
+   "גמל נושא ספרים",
+   "חמור נושא סופרים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 59,
+  "text": "חמתה מרובה מצילתה",
+  "trapMeanings": [
+   "כעסה גדול מאוד",
+   "תועלתו רבה מנזקו"
+  ],
+  "wrongForms": [
+   "צילתה מרובה מחמתה",
+   "חמתה מרובה מגשמה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 60,
+  "text": "חסד של אמת",
+  "trapMeanings": [
+   "עמידה בהבטחה שניתנה",
+   "צדקה לעניים ולנזקקים"
+  ],
+  "wrongForms": [
+   "חסד של אמונה",
+   "צדקה של אמת"
+  ],
+  "documentedCorruption": false,
+  "note": "[הוחלף: לא לשכפל מסיחים מהשאלון הרשמי]"
+ },
+ {
+  "officialNo": 61,
+  "text": "חרב פיפיות",
+  "trapMeanings": [
+   "דברים חריפים ופוגעים",
+   "נשק חזק ויעיל במיוחד"
+  ],
+  "wrongForms": [
+   "חרב פיפיים",
+   "חנית פיפיות"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 62,
+  "text": "טובל ושרץ בידו",
+  "trapMeanings": [
+   "מתנקה ומתחרט באמת",
+   "עוסק בעבודה מלוכלכת"
+  ],
+  "wrongForms": [
+   "טובל ונחש בידו",
+   "טובל ושרץ בפיו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 63,
+  "text": "טחן קמח טחון",
+  "trapMeanings": [
+   "עבד עבודה קשה ומפרכת",
+   "עשה עבודה יסודית ומדויקת"
+  ],
+  "wrongForms": [
+   "אפה קמח טחון",
+   "טחן חיטה טחונה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 64,
+  "text": "טיהר את השרץ בק\"ן טעמים",
+  "trapMeanings": [
+   "ניקה את הבית ביסודיות",
+   "בישל מאכל בטעמים רבים"
+  ],
+  "wrongForms": [
+   "טיהר את השרץ במאה טעמים",
+   "טיהר את הנחש בק\"ן טעמים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 65,
+  "text": "טלית שכולה תכלת",
+  "trapMeanings": [
+   "דבר צבעוני ובולט",
+   "אדם דתי מאוד"
+  ],
+  "wrongForms": [
+   "טלית שכולה לבנה",
+   "טלית שכולה תכלית"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 66,
+  "text": "טמן ידו בצלחת",
+  "trapMeanings": [
+   "גנב בסתר",
+   "פעל במרץ וביוזמה"
+  ],
+  "wrongForms": [
+   "טמן רגלו בצלחת",
+   "טמן ידו בקערה"
+  ],
+  "documentedCorruption": false,
+  "note": "מסיח \"פעל במרץ וביוזמה\" הוא פירוש #92 (השלילה) – מכוון כמלכודת."
+ },
+ {
+  "officialNo": 67,
+  "text": "יודע צדיק נפש בהמתו",
+  "trapMeanings": [
+   "אדם ישר תמים ונאיבי",
+   "כל אחד מכיר רק את עצמו"
+  ],
+  "wrongForms": [
+   "יודע צדיק נפש בהמה",
+   "יודע חכם נפש בהמתו"
+  ],
+  "documentedCorruption": false,
+  "note": "במקור (משלי יב י) – הצדיק דואג לצורכי בהמתו; המסיחים אינם עוסקים ביחס לבעלי חיים כדי לא לחפוף למובן המקורי."
+ },
+ {
+  "officialNo": 68,
+  "text": "יישר את ההדורים",
+  "trapMeanings": [
+   "סידר את הבית וקישט אותו",
+   "יישר קו עם עמדת הרוב"
+  ],
+  "wrongForms": [
+   "יישר את ההרים",
+   "יישב את ההדורים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 69,
+  "text": "יצא בשן ועין",
+  "trapMeanings": [
+   "יצא בלי פגע, שלם",
+   "נקם נקמה מלאה"
+  ],
+  "wrongForms": [
+   "יצא בעין ושן",
+   "יצא בשן ויד"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 70,
+  "text": "יצא המרצע מן השק",
+  "trapMeanings": [
+   "פרץ ריב גלוי",
+   "נמצא פתרון מפתיע"
+  ],
+  "wrongForms": [
+   "יצא המרצע מן הכיס",
+   "יצא המרצה מן השק"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 71,
+  "text": "יצא הפסדו בשכרו",
+  "trapMeanings": [
+   "הפסיד יותר משהרוויח",
+   "קיבל משכורת נמוכה"
+  ],
+  "wrongForms": [
+   "יצא הפסדו במחירו",
+   "יצא רווחו בשכרו"
+  ],
+  "documentedCorruption": false,
+  "note": "שימו לב: רוביק רוזנטל מציין את \"יצא הפסדו בשכרו\" כשיבוש של \"יצא שכרו בהפסדו\", אך ברשימה הרשמית זה ביטוי נפרד עם משמעות הפוכה. צורות שגויות של #71 ו-#72 אינן משתמשות זו בזו. מסיח ראשון = פירוש #72 (מלכודת היפוך)."
+ },
+ {
+  "officialNo": 72,
+  "text": "יצא שכרו בהפסדו",
+  "trapMeanings": [
+   "השתלם לו בסופו של דבר",
+   "פוטר ולא קיבל משכורת"
+  ],
+  "wrongForms": [
+   "יצא שכרו ברווחו",
+   "יצא שכרו בחסרונו"
+  ],
+  "documentedCorruption": false,
+  "note": "מסיח ראשון = פירוש #71 (מלכודת היפוך)."
+ },
+ {
+  "officialNo": 73,
+  "text": "יצא ואוזניו מקוטפות",
+  "trapMeanings": [
+   "יצא בלי לשמוע דבר",
+   "יצא מנצח וגאה"
+  ],
+  "wrongForms": [
+   "יצא ואוזניו מקוטעות",
+   "יצא ועיניו מקוטפות"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 74,
+  "text": "יצאו לו מוניטין",
+  "trapMeanings": [
+   "התעשר, עשה הון",
+   "איבד את שמו הטוב"
+  ],
+  "wrongForms": [
+   "יצאו לו מטבעות",
+   "נכנסו לו מוניטין"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 75,
+  "text": "יצק מים על ידיו",
+  "trapMeanings": [
+   "רחץ את ידיו מן העניין",
+   "הרגיע אותו בשעת כעס"
+  ],
+  "wrongForms": [
+   "שפך מים על ידיו",
+   "יצק מים על רגליו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 76,
+  "text": "ירד לטמיון",
+  "trapMeanings": [
+   "הוטמן במקום בטוח",
+   "ירד למחתרת"
+  ],
+  "wrongForms": [
+   "ירד לתמיון",
+   "ירד לטמיונים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 77,
+  "text": "ירד לסוף דעתו",
+  "trapMeanings": [
+   "השתגע, איבד את דעתו",
+   "הסכים איתו לבסוף"
+  ],
+  "wrongForms": [
+   "ירד לסוף דרכו",
+   "ירד לסוף דאגתו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 78,
+  "text": "ישב על המדוכה",
+  "trapMeanings": [
+   "ישב בטל ונח",
+   "טחן תבלינים"
+  ],
+  "wrongForms": [
+   "ישב על המכתש",
+   "עמד על המדוכה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 79,
+  "text": "יש רגליים לדבר",
+  "trapMeanings": [
+   "הדבר מתפשט במהירות",
+   "הדבר יישכח במהרה"
+  ],
+  "wrongForms": [
+   "יש ידיים לדבר",
+   "יש רגל לדבר"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 80,
+  "text": "כאבן שאין לה הופכין",
+  "trapMeanings": [
+   "דבר יציב שאי אפשר להזיז",
+   "עקשן שאינו משנה דעתו"
+  ],
+  "wrongForms": [
+   "כאבן שאין לה מהפכין",
+   "כסלע שאין לו הופכין"
+  ],
+  "documentedCorruption": false,
+  "note": "שתי הצורות השגויות לקוחות מהמבחן לדוגמה הרשמי (2026). [הוחלף: לא לשכפל מסיחים מהשאלון הרשמי]"
+ },
+ {
+  "officialNo": 81,
+  "text": "כבשת הרש",
+  "trapMeanings": [
+   "מתנה צנועה לחבר",
+   "רכושו הרב של העשיר"
+  ],
+  "wrongForms": [
+   "כבשת הרשע",
+   "עז הרש"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 82,
+  "text": "כדרכו בקודש",
+  "trapMeanings": [
+   "בקדושה ובטהרה",
+   "בניגוד להרגלו"
+  ],
+  "wrongForms": [
+   "כדרכו בחול",
+   "כדרכו בקדושה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 83,
+  "text": "כהרף עין",
+  "trapMeanings": [
+   "בעיון רב ולאט",
+   "במבט מזלזל"
+  ],
+  "wrongForms": [
+   "כהרף לב",
+   "כהדף עין"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 84,
+  "text": "כחומר ביד היוצר",
+  "trapMeanings": [
+   "יצירתי ומקורי",
+   "עקשן שאינו מקשיב לאיש"
+  ],
+  "wrongForms": [
+   "כחומר ביד הצייר",
+   "כעפר ביד היוצר"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 85,
+  "text": "כיד המלך",
+  "trapMeanings": [
+   "בפקודה ובכוח",
+   "בקמצנות ובצמצום"
+  ],
+  "wrongForms": [
+   "כיד המלכה",
+   "כיד השר"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 86,
+  "text": "כלאחר יד",
+  "trapMeanings": [
+   "בזהירות ובשקידה",
+   "מאחורי גבו, בסתר"
+  ],
+  "wrongForms": [
+   "כלאחר רגל",
+   "כלאחר ידיים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 87,
+  "text": "כל הפוסל במומו פוסל",
+  "trapMeanings": [
+   "המבקר תמיד צודק",
+   "אדם פגום לא ייבחר לתפקיד"
+  ],
+  "wrongForms": [
+   "כל הפוסל במומו סובל",
+   "כל הפוסל בפיו פוסל"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 88,
+  "text": "כלו כל הקצין",
+  "trapMeanings": [
+   "הסוף הטוב קרוב",
+   "נגמר כל הכסף"
+  ],
+  "wrongForms": [
+   "כלו כל הקצינים",
+   "כלו כל הקציר"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 89,
+  "text": "כמי שכפאו שד",
+  "trapMeanings": [
+   "בשמחה ובהתלהבות",
+   "כמו משוגע, בטירוף"
+  ],
+  "wrongForms": [
+   "כמי שכפאו שוד",
+   "כמי שתפסו שד"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 90,
+  "text": "כפתור ופרח",
+  "trapMeanings": [
+   "קישוט מיותר ומוגזם",
+   "דבר קטן וחסר ערך"
+  ],
+  "wrongForms": [
+   "כפתור ופרחים",
+   "כפתור וורד"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 91,
+  "text": "כרחוק מזרח ממערב",
+  "trapMeanings": [
+   "דומים מאוד זה לזה",
+   "מסע ארוך ומפרך"
+  ],
+  "wrongForms": [
+   "כרחוק צפון מדרום",
+   "כקרוב מזרח ממערב"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 92,
+  "text": "לא טמן ידו בצלחת",
+  "trapMeanings": [
+   "לא נגע באוכל, צם",
+   "נמנע מלהתערב"
+  ],
+  "wrongForms": [
+   "לא טמן ידו בקערה",
+   "לא טמן רגלו בצלחת"
+  ],
+  "documentedCorruption": false,
+  "note": "מסיח \"נמנע מלהתערב\" הוא פירוש #66 – מכוון כמלכודת. צורה \"טמן ידו בצלחת\" (בלי \"לא\") לא נבחרה כי היא ביטוי #66."
+ },
+ {
+  "officialNo": 93,
+  "text": "לא יסולא בפז",
+  "trapMeanings": [
+   "חסר ערך לגמרי",
+   "אינו עשוי מזהב, מזויף"
+  ],
+  "wrongForms": [
+   "לא יסולא בכסף",
+   "לא ימולא בפז"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 94,
+  "text": "לא מדובשך ולא מעוקצך",
+  "trapMeanings": [
+   "אדם שאינו טוב ואינו רע",
+   "מקבל ממך הכול בשמחה"
+  ],
+  "wrongForms": [
+   "לא מדובשך ולא מחלבך",
+   "לא מדבורתך ולא מעוקצך"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 95,
+  "text": "לית דין ולית דיין",
+  "trapMeanings": [
+   "שיטת משפט צודקת ומסודרת",
+   "אין עם מי לדבר, בדידות"
+  ],
+  "wrongForms": [
+   "לית דין ואית דיין",
+   "לית דין ולית מאן"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 96,
+  "text": "לית מאן דפליג",
+  "trapMeanings": [
+   "יש על כך מחלוקת עזה",
+   "איש אינו מבין זאת"
+  ],
+  "wrongForms": [
+   "אית מאן דפליג",
+   "לית מאן דפליק"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 97,
+  "text": "לעג לרש",
+  "trapMeanings": [
+   "צחוק בריא ומשחרר",
+   "ביקורת על העשירים"
+  ],
+  "wrongForms": [
+   "לעג לרשע",
+   "צחוק לרש"
+  ],
+  "documentedCorruption": false,
+  "note": "לא נעשה שימוש ב\"לועג לרש\" – זו לשון הפסוק (משלי יז ה) ועלולה להיחשב תקינה."
+ },
+ {
+  "officialNo": 98,
+  "text": "לעילא ועילא",
+  "trapMeanings": [
+   "שוב ושוב, בלי הפסקה",
+   "ברמה נמוכה מאוד"
+  ],
+  "wrongForms": [
+   "לעילא ולתתא",
+   "לעולא ועולא"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 99,
+  "text": "לפנים משורת הדין",
+  "trapMeanings": [
+   "בקפדנות לפי החוק",
+   "בהפרה של החוק"
+  ],
+  "wrongForms": [
+   "לפני משורת הדין",
+   "לפנים משורת המשפט"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 100,
+  "text": "מגדל הפורח באוויר",
+  "trapMeanings": [
+   "בניין גבוה במיוחד",
+   "הצלחה מהירה וגדולה"
+  ],
+  "wrongForms": [
+   "מגדל הצף באוויר",
+   "מגדל הפורח באור"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 101,
+  "text": "מה לכוהן בבית הקברות?",
+  "trapMeanings": [
+   "למה לעסוק בדברים שמתו?",
+   "מי ידאג לכבוד המתים?"
+  ],
+  "wrongForms": [
+   "מה לכוהן בבית הכנסת?",
+   "מה ללוי בבית הקברות?"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 102,
+  "text": "מה עניין שמיטה אצל הר סיני?",
+  "trapMeanings": [
+   "מהו מקור המצווה?",
+   "מתי חלה שנת השמיטה?"
+  ],
+  "wrongForms": [
+   "מה עניין שבת אצל הר סיני?",
+   "מה עניין שמיטה אצל הר נבו?"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 103,
+  "text": "מילה בסלע, שתיקה בתרין",
+  "trapMeanings": [
+   "דיבור חשוב יותר משתיקה",
+   "מילה שנאמרה אינה נמחקת"
+  ],
+  "wrongForms": [
+   "מילה בתרין, שתיקה בסלע",
+   "מילה בסלע, שתיקה בזהב"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 104,
+  "text": "מים גנובים ימתקו",
+  "trapMeanings": [
+   "גניבה תמיד נענשת",
+   "מים מתוקים נדירים ויקרים"
+  ],
+  "wrongForms": [
+   "מים גנובים ימתיקו",
+   "יין גנוב ימתק"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 105,
+  "text": "מלא כרימון",
+  "trapMeanings": [
+   "שבע ומלא אחרי ארוחה",
+   "כעוס ועצבני, עומד להתפוצץ"
+  ],
+  "wrongForms": [
+   "מלא ברימון",
+   "מלא כתמר"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 106,
+  "text": "מן השפה ולחוץ",
+  "trapMeanings": [
+   "בגלוי ובכנות",
+   "בשפה זרה"
+  ],
+  "wrongForms": [
+   "מן השפה ולפנים",
+   "מן הפה ולחוץ"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 107,
+  "text": "מעַז יצא מתוק",
+  "trapMeanings": [
+   "אומץ מביא להצלחה",
+   "מתוק מבחוץ, מר מבפנים"
+  ],
+  "wrongForms": [
+   "מעוז יצא מתוק",
+   "מעַז יצא דבש"
+  ],
+  "documentedCorruption": false,
+  "note": "הקריאה השגויה \"מֵעֵז\" (בעל החיים במקום עַז = חזק) לא שולבה כצורה שגויה כי ההבדל הוא בניקוד בלבד."
+ },
+ {
+  "officialNo": 108,
+  "text": "משענת קנה רצוץ",
+  "trapMeanings": [
+   "תמיכה יציבה ואמינה",
+   "אדם זקן וחולה"
+  ],
+  "wrongForms": [
+   "משענת קנה רעוע",
+   "משענת עץ רצוץ"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 109,
+  "text": "נזיד עדשים",
+  "trapMeanings": [
+   "ארוחה פשוטה וזולה",
+   "מתנה נדיבה ויקרה"
+  ],
+  "wrongForms": [
+   "מרק עדשים",
+   "נזיד חיטים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 110,
+  "text": "נכנס בעובי הקורה",
+  "trapMeanings": [
+   "הסתבך בצרות",
+   "התחבא במקום צר"
+  ],
+  "wrongForms": [
+   "נכנס בעובי הקיר",
+   "נכנס בעומק הקורה"
+  ],
+  "documentedCorruption": false,
+  "note": "לא נעשה שימוש ב\"נכנס לעובי הקורה\" – צורה נפוצה שעשויה להיחשב מקובלת."
+ },
+ {
+  "officialNo": 111,
+  "text": "נכסי צאן ברזל",
+  "trapMeanings": [
+   "רכוש חקלאי ועדרי צאן",
+   "דבר קשה ונוקשה"
+  ],
+  "wrongForms": [
+   "נכסי צאן זהב",
+   "נכסי בקר ברזל"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 112,
+  "text": "נסתם הגולל",
+  "trapMeanings": [
+   "נפתח פתח לתקווה",
+   "נשמר בסוד גמור"
+  ],
+  "wrongForms": [
+   "נסתם הגורל",
+   "נפתח הגולל"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 113,
+  "text": "נעשו צהובים זה לזה",
+  "trapMeanings": [
+   "חלו ונחלשו יחד",
+   "נעשו ידידים קרובים"
+  ],
+  "wrongForms": [
+   "נעשו ירוקים זה לזה",
+   "נעשו צהובים זה מזה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 114,
+  "text": "נקטף באיבו",
+  "trapMeanings": [
+   "הצליח כבר בצעירותו",
+   "נבחר לתפקיד בגיל צעיר"
+  ],
+  "wrongForms": [
+   "נקטף בפריו",
+   "נקטף באביב"
+  ],
+  "documentedCorruption": false,
+  "note": "לא נעשה שימוש ב\"נקטע/נגדע באיבו\" – צירופים מקבילים בשימוש."
+ },
+ {
+  "officialNo": 115,
+  "text": "נשיאים ורוח וגשם אין",
+  "trapMeanings": [
+   "מנהיגים בלי חזון",
+   "שלטון של אנשים קרים"
+  ],
+  "wrongForms": [
+   "נשיאים ורוח ושלג אין",
+   "נשיאים ורעם וגשם אין"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 116,
+  "text": "נתלה באילן גדול",
+  "trapMeanings": [
+   "טיפס לעמדה בכירה",
+   "דבק בעקשנות בדעתו"
+  ],
+  "wrongForms": [
+   "נתלה בעץ גדול",
+   "נתלה באלון גדול"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 117,
+  "text": "סולתה ושמנה",
+  "trapMeanings": [
+   "אוכל שמן ולא בריא",
+   "דבר מלא ובעל משקל"
+  ],
+  "wrongForms": [
+   "סולתה ודבשה",
+   "קמחה ושמנה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 118,
+  "text": "סלע המחלוקת",
+  "trapMeanings": [
+   "הבסיס המוסכם על כולם",
+   "מכשול פיזי בדרך"
+  ],
+  "wrongForms": [
+   "סלע המריבה",
+   "אבן המחלוקת"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 119,
+  "text": "ספרא וסייפא",
+  "trapMeanings": [
+   "סופר ומשורר",
+   "איש רוח שמתנגד לכוח"
+  ],
+  "wrongForms": [
+   "שפרא וסייפא",
+   "ספרא וקשתא"
+  ],
+  "documentedCorruption": false,
+  "note": "לא נעשה שימוש בהיפוך הסדר \"סייפא וספרא\" – זה הסדר בגמרא (ע\"ז יז ע\"ב)."
+ },
+ {
+  "officialNo": 120,
+  "text": "עבד כי ימלוך",
+  "trapMeanings": [
+   "עבד נאמן לאדוניו",
+   "מנהיג צנוע שנשאר פשוט"
+  ],
+  "wrongForms": [
+   "עבד כי ישלוט",
+   "עבד כי ימלט"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 121,
+  "text": "עבד נרצע",
+  "trapMeanings": [
+   "עבד שהשתחרר לחופשי",
+   "אדם אלים ומסוכן"
+  ],
+  "wrongForms": [
+   "עבד נרצח",
+   "עבד נמכר"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 122,
+  "text": "עד חצי המלכות",
+  "trapMeanings": [
+   "עד אמצע הדרך, באופן חלקי",
+   "עד גבול הממלכה"
+  ],
+  "wrongForms": [
+   "עד כל המלכות",
+   "עד רבע המלכות"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 123,
+  "text": "עוד חזון למועד",
+  "trapMeanings": [
+   "החלום יתגשם בקרוב",
+   "יש תוכנית מוכנה לחג"
+  ],
+  "wrongForms": [
+   "עוד חזון לעתיד",
+   "עוד חלום למועד"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 124,
+  "text": "עולים בקנה אחד",
+  "trapMeanings": [
+   "מתחרים זה בזה",
+   "מסתכסכים וסותרים"
+  ],
+  "wrongForms": [
+   "עולים בקנה שווה",
+   "עולים בקנה אחר"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 125,
+  "text": "עולם כמנהגו נוהג",
+  "trapMeanings": [
+   "מנהגים משתנים מדור לדור",
+   "כל אחד נוהג כמנהג מקומו"
+  ],
+  "wrongForms": [
+   "עולם כמנהגו הולך",
+   "אדם כמנהגו נוהג"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 126,
+  "text": "עומד על כרעי תרנגולת",
+  "trapMeanings": [
+   "עומד דרוך ומוכן לפעולה",
+   "יציב ואיתן"
+  ],
+  "wrongForms": [
+   "עומד על רגלי תרנגולת",
+   "עומד על כנפי תרנגולת"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 127,
+  "text": "עורבא פרח",
+  "trapMeanings": [
+   "בשורה רעה ומבשרת רע",
+   "עזיבה פתאומית"
+  ],
+  "wrongForms": [
+   "עורבא פרע",
+   "יונה פרחה"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 128,
+  "text": "עמד בפרץ",
+  "trapMeanings": [
+   "נכנע לסכנה ונמלט",
+   "פרץ פנימה בכוח"
+  ],
+  "wrongForms": [
+   "ישב בפרץ",
+   "עמד בפרך"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 129,
+  "text": "עמד מנגד",
+  "trapMeanings": [
+   "התנגד בתוקף",
+   "עמד בראש והוביל"
+  ],
+  "wrongForms": [
+   "עמד ממול",
+   "הלך מנגד"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 130,
+  "text": "ענה אמן בעל כורחו",
+  "trapMeanings": [
+   "הסכים בהתלהבות",
+   "התפלל בקול רם"
+  ],
+  "wrongForms": [
+   "ענה אמן בעל כוחו",
+   "ענה אמת בעל כורחו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 131,
+  "text": "עניי עירך קודמים",
+  "trapMeanings": [
+   "עניים קודמים לעשירים",
+   "קודם כול עוזרים לזרים"
+  ],
+  "wrongForms": [
+   "עניי עירך אחרונים",
+   "עשירי עירך קודמים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 132,
+  "text": "עקב בצד אגודל",
+  "trapMeanings": [
+   "בעקבות מישהו, צמוד אליו",
+   "בריצה מהירה"
+  ],
+  "wrongForms": [
+   "עקב בצד בוהן",
+   "אגודל בצד עקב"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 133,
+  "text": "עשה אוזנו כאפרכסת",
+  "trapMeanings": [
+   "התעלם ולא הקשיב",
+   "דיבר בקול רם"
+  ],
+  "wrongForms": [
+   "עשה עינו כאפרכסת",
+   "עשה אוזנו כמשפך"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 134,
+  "text": "עשה לילות כימים",
+  "trapMeanings": [
+   "סבל מנדודי שינה",
+   "התבטל ונח הרבה"
+  ],
+  "wrongForms": [
+   "עשה ימים כלילות",
+   "עשה ערבים כימים"
+  ],
+  "documentedCorruption": true,
+  "note": "\"עושה ימים כלילות\" – שיבוש מתועד: האקדמיה ללשון העברית (קמפיין מרץ 2026, דווח ב-https://www.kipa.co.il/1220658-0) ורוביק רוזנטל: https://www.ruvik.co.il/%D7%A4%D7%99%D7%A0%D7%AA-%D7%A2%D7%99%D7%95%D7%9F/2014/%D7%A9%D7%99%D7%91%D7%95%D7%A9%D7%99-%D7%91%D7%99%D7%98%D7%95%D7%99%D7%99%D7%9D.aspx"
+ },
+ {
+  "officialNo": 135,
+  "text": "פה מפיק מרגליות",
+  "trapMeanings": [
+   "מדבר בגסות ובחוצפה",
+   "אדם עשיר מאוד"
+  ],
+  "wrongForms": [
+   "פה מפיק יהלומים",
+   "פה מפיח מרגליות"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 136,
+  "text": "פיו ולבו שווים",
+  "trapMeanings": [
+   "צבוע, אומר דבר וחושב אחר",
+   "פטפטן שמדבר בלי הפסקה"
+  ],
+  "wrongForms": [
+   "פיו ועינו שווים",
+   "ידו ולבו שווים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 137,
+  "text": "פסח על שתי הסעיפים",
+  "trapMeanings": [
+   "דילג על שלב חשוב",
+   "החליט במהירות ובנחרצות"
+  ],
+  "wrongForms": [
+   "פסח על שלוש הסעיפים",
+   "פסע על שתי הסעיפים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 138,
+  "text": "קוטל קנים",
+  "trapMeanings": [
+   "אדם אלים ואכזר",
+   "עובד חרוץ ויעיל"
+  ],
+  "wrongForms": [
+   "קוטף קנים",
+   "קוטל קשים"
+  ],
+  "documentedCorruption": false,
+  "note": "בשלילה (\"אינו קוטל קנים\") המשמעות היא אדם מוכשר – לכן לא נבחר מסיח \"מוכשר\"."
+ },
+ {
+  "officialNo": 139,
+  "text": "קופא על שמריו",
+  "trapMeanings": [
+   "קפוא, חולה מקור",
+   "מתקדם ומתחדש"
+  ],
+  "wrongForms": [
+   "קופץ על שמריו",
+   "קופא על ענביו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 140,
+  "text": "קופה של שרצים תלויה לו מאחוריו",
+  "trapMeanings": [
+   "נושא על גבו עול כבד",
+   "יש לו כסף רב שמור"
+  ],
+  "wrongForms": [
+   "קופה של שרצים תלויה לו מלפניו",
+   "קופה של נחשים תלויה לו מאחוריו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 141,
+  "text": "קוצו של יוד",
+  "trapMeanings": [
+   "נקודה כואבת ורגישה",
+   "העיקר והחשוב ביותר"
+  ],
+  "wrongForms": [
+   "קוצו של וו",
+   "קוצה של יוד"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 142,
+  "text": "קירח מכאן ומכאן",
+  "trapMeanings": [
+   "הצליח בשני המקומות",
+   "איבד את שיערו"
+  ],
+  "wrongForms": [
+   "קירח מכאן ומשם",
+   "קירח מכאן ולכאן"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 143,
+  "text": "קנאת סופרים תרבה חכמה",
+  "trapMeanings": [
+   "קנאה הורסת יחסים",
+   "סופרים מקנאים זה בזה תמיד"
+  ],
+  "wrongForms": [
+   "קנאת חכמים תרבה חכמה",
+   "קנאת סופרים תרבה ספרים"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 144,
+  "text": "קנה עולמו בשעה אחת",
+  "trapMeanings": [
+   "הפסיד הכול ברגע אחד",
+   "התעשר אחרי עמל של שנים"
+  ],
+  "wrongForms": [
+   "קנה עולמו בשנה אחת",
+   "קנה עולמו ביום אחד"
+  ],
+  "documentedCorruption": false,
+  "note": "רב־משמעי (חיי עולם הבא בשעה אחת; הצלחה גדולה בן רגע) – המסיחים אינם חופפים לאף מובן."
+ },
+ {
+  "officialNo": 145,
+  "text": "קרא תיגר על פלוני",
+  "trapMeanings": [
+   "התמקח איתו על המחיר",
+   "שיבח אותו בפומבי"
+  ],
+  "wrongForms": [
+   "קרא תגרה על פלוני",
+   "קרא חיגר על פלוני"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 146,
+  "text": "קרדום לחפור בו",
+  "trapMeanings": [
+   "כלי עבודה פשוט וזול",
+   "עבודה קשה ומפרכת"
+  ],
+  "wrongForms": [
+   "קרדום לחטוב בו",
+   "מעדר לחפור בו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 147,
+  "text": "קרם עור וגידים",
+  "trapMeanings": [
+   "רזה מאוד, עור ועצמות",
+   "החלים מפציעה קשה"
+  ],
+  "wrongForms": [
+   "רקם עור וגידים",
+   "קרם עור ועצמות"
+  ],
+  "documentedCorruption": true,
+  "note": "רקם/קרם עור וגידים – שיבוש מתועד: האקדמיה ללשון העברית https://x.com/HebAcademy/status/1797222954696052739 ; https://x.com/HebAcademy/status/1138358959436423168 ; לשוניאדה https://leshoniada.co.il/2022/06/10/%D7%A7%D7%A8%D7%9D-%D7%A2%D7%95%D7%A8-%D7%95%D7%92%D7%99%D7%93%D7%99%D7%9D-%D7%90%D7%95-%D7%A8%D7%A7%D7%9D-%D7%A2%D7%95%D7%A8-%D7%95%D7%92%D7%99%D7%93%D7%99%D7%9D/"
+ },
+ {
+  "officialNo": 148,
+  "text": "שככה חמתו",
+  "trapMeanings": [
+   "כעסו גבר והתלקח",
+   "החום הכבד ירד"
+  ],
+  "wrongForms": [
+   "שכחה חמתו",
+   "שכבה חמתו"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": 149,
+  "text": "שמאל דוחה וימין מקרבת",
+  "trapMeanings": [
+   "שמאל וימין לעולם לא יסכימו",
+   "יש להעניש בחומרה ולא לקרב"
+  ],
+  "wrongForms": [
+   "ימין דוחה ושמאל מקרבת",
+   "שמאל דוחה וימין מחבקת"
+  ],
+  "documentedCorruption": false,
+  "note": null
+ },
+ {
+  "officialNo": null,
+  "text": "בלב ולב",
+  "trapMeanings": [
+   "באהבה גדולה ובחום",
+   "בהתלבטות, בלב חצוי"
+  ],
+  "wrongForms": [
+   "בלב ובלב",
+   "בפה ולב"
+  ],
+  "documentedCorruption": false,
+  "note": "מסיחי המשמעות דומים לאלה שבמבחן לדוגמה הרשמי (\"ביושר, בכנות\", \"במסירות שלמה\"). [הוחלף: לא לשכפל מסיחים מהשאלון הרשמי]"
+ }
+]

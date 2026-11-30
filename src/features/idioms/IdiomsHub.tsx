@@ -49,7 +49,7 @@ export function IdiomsHub() {
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Mode to="/idioms/cards" icon={<Layers size={22} />} title="כרטיסיות" sub="להפוך ולזכור" />
         <Mode to="/idioms/match" icon={<Puzzle size={22} />} title="התאמת זוגות" sub="ניב ↔ פירוש, על זמן" />
-        <Mode to="/session?mode=topic&topic=idioms" icon={<ListChecks size={22} />} title="חידון" sub="פירוש · השלמה · זיהוי" />
+        <Mode to="/session?mode=topic&topic=idioms" icon={<ListChecks size={22} />} title="כמו במבחן" sub="פירוש · צורה נכונה" />
         <Mode to="/session?mode=sprint" icon={<Lightbulb size={22} />} title="אתגר מהיר" sub="60 שניות מעורב" />
       </div>
 

@@ -46,6 +46,10 @@ export const Idiom = z.object({
   mnemonic: z.string().nullable().optional(),
   origin: z.string().nullable().optional(),
   note: z.string().nullable().optional(),
+  /** מסיחים בסגנון המבחן: פירושים שגויים מתקבלים על הדעת */
+  trapMeanings: z.array(z.string()).optional(),
+  /** מסיחים בסגנון המבחן: צורות שגויות של הביטוי ("מהי הצורה הנכונה?") */
+  wrongForms: z.array(z.string()).optional(),
   sources: z.array(Source),
   verification: Verification,
 });

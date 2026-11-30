@@ -52,6 +52,15 @@ function buildIdioms() {
       }
     }
   }
+  // מסיחים בסגנון המבחן (פירושים שגויים + צורות שגויות)
+  const distractors = new Map<string, { trapMeanings?: string[]; wrongForms?: string[] }>();
+  const dPath = join(RESEARCH, 'idiom-distractors.json');
+  if (existsSync(dPath)) {
+    for (const d of readJson(dPath) as Loose[]) {
+      const key = d.officialNo != null ? `no:${d.officialNo}` : `t:${String(d.text).trim()}`;
+      distractors.set(key, { trapMeanings: d.trapMeanings as string[], wrongForms: d.wrongForms as string[] });
+    }
+  }
   const out: Idiom[] = [];
   for (const b of base.idioms) {
     const key = b.officialNo != null ? `no:${b.officialNo}` : `t:${String(b.text).trim()}`;
@@ -81,6 +90,8 @@ function buildIdioms() {
       mnemonic: r?.mnemonic ?? null,
       origin: r?.origin ?? null,
       note: b.note ?? null,
+      trapMeanings: distractors.get(key)?.trapMeanings,
+      wrongForms: distractors.get(key)?.wrongForms,
       sources,
       verification: r?.verification ?? { status: 'draft', note: 'פירוש טרם נאסף' },
     };
