@@ -11,6 +11,7 @@ import { masteryOf } from '@/engine/srs';
 import { topicProgress } from '@/engine/progress';
 import { SourceBadge } from '@/components/SourceBadge';
 import { Button, ProgressBar, SectionTitle, TopicIcon } from '@/components/ui';
+import { MasteryBar } from '@/components/Mastery';
 
 export function TopicPage() {
   const { topic: raw } = useParams();
@@ -59,11 +60,11 @@ export function TopicPage() {
         <div className="p-5">
           <div className="flex justify-between text-[0.9rem] text-muted">
             <span>
-              נשלטו <bdi>{prog.mastered}</bdi> מתוך <bdi>{prog.total}</bdi>
+              שולט ב-<bdi>{prog.mastered}</bdi> מתוך <bdi>{prog.total}</bdi>
             </span>
             {prog.accuracy != null && <span>דיוק אחרון {Math.round(prog.accuracy * 100)}%</span>}
           </div>
-          <ProgressBar value={prog.ratio} color={meta.colorVar} className="mt-2" />
+          <MasteryBar counts={prog.counts} label={meta.label} className="mt-2" />
           <Button className="mt-4 w-full" onClick={() => nav(`/session?mode=topic&topic=${topic}`)}>
             תרגול מעורב <ArrowLeft size={20} />
           </Button>

@@ -98,8 +98,8 @@ export function SessionPage() {
 
   const finish = useCallback(() => {
     setDone(true);
-    completeSession();
-  }, [completeSession]);
+    completeSession(mode === 'topic' ? `session:topic:${topic ?? 'idioms'}` : `session:${mode}`);
+  }, [completeSession, mode, topic]);
 
   const finalize = useCallback(
     (recs: AnswerRecord[]) => {

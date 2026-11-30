@@ -12,6 +12,7 @@ import { useProgress } from '@/store/useProgress';
 import { levelFromXp, weightedPartA } from '@/engine/scoring';
 import { readiness, topicProgress } from '@/engine/progress';
 import { Button, PageHeader, ProgressBar, Ring, SectionTitle, TopicIcon } from '@/components/ui';
+import { MasteryBar, MasteryLegend } from '@/components/Mastery';
 
 export function ProgressPage() {
   const g = useG();
@@ -58,7 +59,8 @@ export function ProgressPage() {
           <span className="tabular">{Math.round(readiness(progress) * 100)}%</span>
         </div>
         <ProgressBar value={readiness(progress)} className="mt-2" />
-        <div className="mt-5 space-y-4">
+        <MasteryLegend className="mt-4" />
+        <div className="mt-4 space-y-4">
           {progress.map((p) => (
             <div key={p.topic} className="flex items-center gap-3">
               <TopicIcon topic={p.topic} size={36} />
@@ -66,11 +68,15 @@ export function ProgressPage() {
                 <div className="flex justify-between text-[0.95rem]">
                   <span className="font-semibold">{TOPICS[p.topic].label}</span>
                   <span className="text-muted">
-                    {p.topic === 'essay' ? `${Math.round(p.ratio * 100)}%` : `${p.mastered}/${p.total} נשלטו`}
+                    {p.topic === 'essay' ? `${Math.round(p.ratio * 100)}%` : `שולט ב-${p.mastered}/${p.total}`}
                     {p.accuracy != null && ` · דיוק ${Math.round(p.accuracy * 100)}%`}
                   </span>
                 </div>
-                <ProgressBar value={p.ratio} color={TOPICS[p.topic].colorVar} className="mt-1.5" />
+                {p.topic === 'essay' ? (
+                  <ProgressBar value={p.ratio} color={TOPICS[p.topic].colorVar} className="mt-1.5" />
+                ) : (
+                  <MasteryBar counts={p.counts} label={TOPICS[p.topic].label} compact className="mt-1.5" />
+                )}
               </div>
             </div>
           ))}

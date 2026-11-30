@@ -121,3 +121,16 @@ describe('spot error tokens', () => {
     expect([...targets]).toEqual([0, 1]);
   });
 });
+
+describe('mastery counts per topic', () => {
+  it('counts every official idiom by traffic-light level', async () => {
+    const { topicProgress } = await import('./progress');
+    let s = updateItem(undefined, true, 3, 0, 1000);
+    s = updateItem(s, true, 3, 0, 1000);
+    s = updateItem(s, true, 3, 0, 1000);
+    const p = topicProgress('idioms', { [officialIdioms[0]!.id]: s }, [], { taskWords: 0, outlines: 0, written: 0 });
+    expect(p.counts.mastered).toBe(1);
+    expect(p.counts.new).toBe(officialIdioms.length - 1);
+    expect(p.counts.learning + p.counts.review).toBe(0);
+  });
+});

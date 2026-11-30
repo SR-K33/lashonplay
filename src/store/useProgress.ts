@@ -7,6 +7,7 @@ import type { AddressForm } from '@/lib/gender';
 import { maxIntervalUntil, updateItem, type ItemState } from '@/engine/srs';
 import type { Confidence } from '@/engine/types';
 import { xpForAnswer } from '@/engine/scoring';
+import type { PlanMinutes } from '@/engine/dailyPlan';
 
 export interface Attempt {
   conceptId: string;
@@ -31,6 +32,8 @@ export interface Settings {
   confidenceRequired: boolean;
   includeOfficial: boolean;
   sound: boolean;
+  /** כמה זמן יש היום — קובע את גודל התוכנית היומית */
+  planMinutes: PlanMinutes;
 }
 
 interface State {
@@ -38,13 +41,16 @@ interface State {
   settings: Settings;
   xp: number;
   bestCombo: number;
-  day: { key: string; xp: number; answers: number; sessions: number };
+  /** done — פעילויות שהסתיימו היום ('cards', 'session:<mode>', 'session:topic:<t>', 'essay:<stat>') */
+  day: { key: string; xp: number; answers: number; sessions: number; done: string[] };
   streak: { current: number; best: number; lastDay: string | null };
   items: Record<string, ItemState>;
   attempts: Attempt[];
   diagnostic: { at: number; scores: Partial<Record<Topic, number>> } | null;
   essays: Record<string, EssayDraft>;
   essayStats: { taskWords: number; outlines: number; written: number };
+  /** היום שבו נכתב חיבור על זמן לאחרונה */
+  essayLastDay: string | null;
   sprintBest: number;
   matchBest: number | null; // שניות
 }
@@ -55,7 +61,10 @@ interface Actions {
   /** רישום תשובה; מחזיר את ה-XP שנצבר */
   recordAnswer: (a: { conceptId: string; topic: Topic; correct: boolean; confidence: Confidence; combo: number }) => number;
   addXp: (n: number) => void;
-  completeSession: () => void;
+  /** kind — מזהה הפעילות לתוכנית היומית */
+  completeSession: (kind?: string) => void;
+  /** סימון פעילות כבוצעה היום בלי XP (למשל חפיסה ריקה — אין מה לתרגל) */
+  markDone: (kind: string) => void;
   setCombo: (n: number) => void;
   setDiagnostic: (scores: Partial<Record<Topic, number>>) => void;
   saveEssay: (d: EssayDraft) => void;
@@ -74,24 +83,27 @@ const initial: State = {
     confidenceRequired: true,
     includeOfficial: true,
     sound: true,
+    planMinutes: 20,
   },
   xp: 0,
   bestCombo: 0,
-  day: { key: dayKey(), xp: 0, answers: 0, sessions: 0 },
+  day: { key: dayKey(), xp: 0, answers: 0, sessions: 0, done: [] },
   streak: { current: 0, best: 0, lastDay: null },
   items: {},
   attempts: [],
   diagnostic: null,
   essays: {},
   essayStats: { taskWords: 0, outlines: 0, written: 0 },
+  essayLastDay: null,
   sprintBest: 0,
   matchBest: null,
 };
 
 /** עדכון יום ורצף ימים בכל פעילות */
-function touchDay(s: State, xpGain: number, answers = 0, sessions = 0): Pick<State, 'day' | 'streak'> {
+function touchDay(s: State, xpGain: number, answers = 0, sessions = 0, doneKind?: string): Pick<State, 'day' | 'streak'> {
   const today = dayKey();
-  const day = s.day.key === today ? { ...s.day } : { key: today, xp: 0, answers: 0, sessions: 0 };
+  const day = s.day.key === today ? { ...s.day, done: s.day.done ?? [] } : { key: today, xp: 0, answers: 0, sessions: 0, done: [] as string[] };
+  if (doneKind && !day.done.includes(doneKind)) day.done = [...day.done, doneKind];
   day.xp += xpGain;
   day.answers += answers;
   day.sessions += sessions;
@@ -125,29 +137,46 @@ export const useProgress = create<State & Actions>()(
         return xp;
       },
       addXp: (n) => set((s) => ({ xp: s.xp + n, ...touchDay(s, n) })),
-      completeSession: () => set((s) => ({ xp: s.xp + 20, ...touchDay(s, 20, 0, 1) })),
+      completeSession: (kind) => set((s) => ({ xp: s.xp + 20, ...touchDay(s, 20, 0, 1, kind) })),
+      markDone: (kind) => set((s) => ({ day: touchDay(s, 0, 0, 0, kind).day })),
       setCombo: (n) => set((s) => ({ bestCombo: Math.max(s.bestCombo, n) })),
       setDiagnostic: (scores) => set({ diagnostic: { at: Date.now(), scores } }),
       saveEssay: (d) => set((s) => ({ essays: { ...s.essays, [d.promptId]: d } })),
-      bumpEssayStat: (k) => set((s) => ({ essayStats: { ...s.essayStats, [k]: s.essayStats[k] + 1 } })),
+      bumpEssayStat: (k) =>
+        set((s) => ({
+          essayStats: { ...s.essayStats, [k]: s.essayStats[k] + 1 },
+          ...(k === 'written' ? { essayLastDay: dayKey() } : {}),
+          ...touchDay(s, 0, 0, 0, `essay:${k}`),
+        })),
       setSprintBest: (n) => set((s) => ({ sprintBest: Math.max(s.sprintBest, n) })),
       setMatchBest: (sec) => set((s) => ({ matchBest: s.matchBest == null ? sec : Math.min(s.matchBest, sec) })),
       resetAll: () => set({ ...initial, profile: get().profile, settings: get().settings }),
     }),
     {
       name: 'lashonplay-progress',
-      version: 2,
-      // v2: פנייה ברבים הוסרה — מי שבחר "רבים" עובר לזכר (אפשר לשנות בהגדרות)
-      migrate: (persisted, version) => {
-        const s = persisted as State;
-        if (version < 2 && s?.profile && (s.profile.addressForm as string) === 'p') {
-          s.profile = { ...s.profile, addressForm: 'm' };
-        }
-        return s;
-      },
+      version: 3,
+      migrate: (persisted, version) => migrateProgress(persisted, version),
     },
   ),
 );
+
+/**
+ * מיגרציות של ה-store השמור.
+ * v2: פנייה ברבים הוסרה — מי שבחר "רבים" עובר לזכר (אפשר לשנות בהגדרות).
+ * v3: תוכנית יומית — day.done, essayLastDay, settings.planMinutes.
+ */
+export function migrateProgress(persisted: unknown, version: number): State {
+  const s = persisted as State;
+  if (version < 2 && s?.profile && (s.profile.addressForm as string) === 'p') {
+    s.profile = { ...s.profile, addressForm: 'm' };
+  }
+  if (version < 3 && s) {
+    if (s.day) s.day = { ...s.day, done: s.day.done ?? [] };
+    s.essayLastDay = s.essayLastDay ?? null;
+    s.settings = { ...initial.settings, ...s.settings, planMinutes: s.settings?.planMinutes ?? 20 };
+  }
+  return s;
+}
 
 /** האם היום הנוכחי עדיין "פעיל" לרצף (לתצוגה) */
 export function streakAlive(lastDay: string | null): boolean {

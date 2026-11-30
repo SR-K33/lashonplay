@@ -1,7 +1,7 @@
 import { essayBank, officialIdioms, questionsFor } from '@/content';
 import type { Topic } from '@/content/schema';
 import { MCQ_TOPICS, TOPICS } from '@/content/topics';
-import { masteryOf, type ItemState } from './srs';
+import { masteryOf, type ItemState, type Mastery } from './srs';
 
 export interface TopicProgress {
   topic: Topic;
@@ -10,6 +10,8 @@ export interface TopicProgress {
   mastered: number;
   accuracy: number | null; // 0..1 על 30 ניסיונות אחרונים
   ratio: number; // 0..1 — מד ההתקדמות
+  /** רמזור: כמה פריטים בכל רמת שליטה (בחיבור — הכול 0) */
+  counts: Record<Mastery, number>;
 }
 
 export function topicProgress(
@@ -28,21 +30,23 @@ export function topicProgress(
       essayBank.connectives.length ? Math.min(conn / essayBank.connectives.length, 1) : 0,
     ];
     const ratio = parts.reduce((a, b) => a + b, 0) / parts.length;
-    return { topic, total: 4, seen: parts.filter((p) => p > 0).length, mastered: parts.filter((p) => p >= 1).length, accuracy: null, ratio };
+    return { topic, total: 4, seen: parts.filter((p) => p > 0).length, mastered: parts.filter((p) => p >= 1).length, accuracy: null, ratio, counts: { new: 0, learning: 0, review: 0, mastered: 0 } };
   }
   const ids = topic === 'idioms' ? officialIdioms.map((i) => i.id) : questionsFor(topic, { includeOfficial: true }).map((q) => q.id);
   let seen = 0;
   let mastered = 0;
   let partial = 0;
+  const counts: Record<Mastery, number> = { new: 0, learning: 0, review: 0, mastered: 0 };
   for (const id of ids) {
     const m = masteryOf(items[id]);
+    counts[m]++;
     if (m !== 'new') seen++;
     if (m === 'mastered') mastered++;
     partial += m === 'mastered' ? 1 : m === 'review' ? 0.5 : m === 'learning' ? 0.15 : 0;
   }
   const last = recent.filter((a) => a.topic === topic).slice(-30);
   const accuracy = last.length ? last.filter((a) => a.correct).length / last.length : null;
-  return { topic, total: ids.length, seen, mastered, accuracy, ratio: ids.length ? partial / ids.length : 0 };
+  return { topic, total: ids.length, seen, mastered, accuracy, ratio: ids.length ? partial / ids.length : 0, counts };
 }
 
 /** מוכנות כללית — ממוצע משוקלל לפי משקלי המבחן */

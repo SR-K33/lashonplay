@@ -1,0 +1,58 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { dayKey } from '@/lib/date';
+import { migrateProgress, useProgress } from './useProgress';
+
+describe('daily activity log', () => {
+  beforeEach(() => useProgress.getState().resetAll());
+
+  it('records each finished activity once per day', () => {
+    useProgress.getState().completeSession('cards');
+    useProgress.getState().completeSession('cards');
+    useProgress.getState().completeSession('session:continue');
+    expect(useProgress.getState().day.done).toEqual(['cards', 'session:continue']);
+  });
+
+  it('records essays and remembers the day of the last written essay', () => {
+    useProgress.getState().bumpEssayStat('written');
+    useProgress.getState().bumpEssayStat('outlines');
+    const s = useProgress.getState();
+    expect(s.essayLastDay).toBe(dayKey());
+    expect(s.day.done).toEqual(['essay:written', 'essay:outlines']);
+    expect(s.essayStats.written).toBe(1);
+  });
+
+  it('can mark an activity done without granting XP or a session', () => {
+    useProgress.getState().markDone('cards');
+    useProgress.getState().markDone('cards');
+    const s = useProgress.getState();
+    expect(s.day.done).toEqual(['cards']);
+    expect(s.xp).toBe(0);
+    expect(s.day.sessions).toBe(0);
+  });
+
+  it('starts a fresh log on a new day', () => {
+    useProgress.setState({ day: { key: '2020-01-01', xp: 5, answers: 1, sessions: 1, done: ['cards'] } });
+    useProgress.getState().completeSession('session:continue');
+    expect(useProgress.getState().day).toMatchObject({ key: dayKey(), done: ['session:continue'] });
+  });
+});
+
+describe('persist migration v2 → v3', () => {
+  it('fills the new fields and keeps existing progress', () => {
+    const v2 = {
+      profile: { name: 'א', addressForm: 'm', onboarded: true },
+      settings: { theme: 'system', textSize: 'md', showUnverified: true, confidenceRequired: true, includeOfficial: true, sound: true },
+      xp: 420,
+      day: { key: '2026-11-29', xp: 10, answers: 2, sessions: 1 },
+    };
+    const s = migrateProgress(v2, 2);
+    expect(s.xp).toBe(420);
+    expect(s.day.done).toEqual([]);
+    expect(s.essayLastDay).toBeNull();
+    expect(s.settings.planMinutes).toBe(20);
+  });
+  it('still moves the removed plural address form to masculine', () => {
+    const s = migrateProgress({ profile: { name: '', addressForm: 'p', onboarded: true }, settings: {}, day: { key: 'x', xp: 0, answers: 0, sessions: 0 } }, 1);
+    expect(s.profile.addressForm).toBe('m');
+  });
+});

@@ -8,15 +8,8 @@ import type { Idiom } from '@/content/schema';
 import { useProgress } from '@/store/useProgress';
 import { masteryOf, type Mastery } from '@/engine/srs';
 import { SourceBadge } from '@/components/SourceBadge';
-import { PageHeader, ProgressBar, SectionTitle } from '@/components/ui';
-
-const M_LABEL: Record<Mastery, string> = { new: 'חדש', learning: 'בלמידה', review: 'בחזרה', mastered: 'נשלט' };
-const M_CLASS: Record<Mastery, string> = {
-  new: 'bg-surface-2 text-muted',
-  learning: 'bg-[color-mix(in_srgb,var(--t-idiom)_22%,transparent)] text-ink',
-  review: 'bg-[color-mix(in_srgb,var(--t-idiom)_50%,transparent)] text-ink',
-  mastered: 'bg-marker text-marker-ink',
-};
+import { PageHeader, SectionTitle } from '@/components/ui';
+import { MASTERY_CLASS, MASTERY_LABEL, MasteryBar } from '@/components/Mastery';
 
 export function IdiomsHub() {
   const items = useProgress((s) => s.items);
@@ -35,15 +28,10 @@ export function IdiomsHub() {
       <PageHeader title="ניבים וביטויים" subtitle="כל 149 הניבים מהרשימה הרשמית · 15% מהציון" />
 
       <div className="card p-4">
-        <div className="flex justify-between font-display font-semibold">
-          <span>
-            נשלטו <bdi>{counts.mastered}</bdi>/149
-          </span>
-          <span className="text-[0.9rem] text-muted">
-            בלמידה {counts.learning + counts.review} · חדשים {counts.new}
-          </span>
-        </div>
-        <ProgressBar value={(counts.mastered + counts.review * 0.5) / 149} color="var(--t-idiom)" className="mt-2" />
+        <p className="font-display font-semibold">
+          שולט ב-<bdi>{counts.mastered}</bdi> מתוך <bdi>149</bdi>
+        </p>
+        <MasteryBar counts={counts} label="ניבים" className="mt-2" />
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -58,20 +46,18 @@ export function IdiomsHub() {
         <Search size={18} className="text-muted" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="חיפוש ניב או פירוש" className="min-h-12 flex-1 bg-transparent outline-none" />
       </label>
-      <div className="mb-3 flex flex-wrap gap-2 text-[0.8rem]">
-        {(Object.keys(M_LABEL) as Mastery[]).map((m) => (
-          <span key={m} className={clsx('rounded-full px-2.5 py-0.5 font-semibold', M_CLASS[m])}>
-            {M_LABEL[m]}
-          </span>
-        ))}
-      </div>
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {filtered.map((i) => {
           const m = masteryOf(items[i.id]);
           return (
             <li key={i.id}>
-              <button type="button" onClick={() => setOpen(i)} className="card flex min-h-12 w-full items-center gap-3 px-3 py-2 text-start transition-colors hover:bg-surface-2">
-                <span className={clsx('grid h-8 w-9 shrink-0 place-items-center rounded-[8px] font-display text-[0.8rem] font-bold tabular', M_CLASS[m])}>{i.officialNo}</span>
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                aria-label={`ניב ${i.officialNo}: ${i.text} — ${MASTERY_LABEL[m]}`}
+                className="card flex min-h-12 w-full items-center gap-3 px-3 py-2 text-start transition-colors hover:bg-surface-2"
+              >
+                <span className={clsx('grid h-8 w-9 shrink-0 place-items-center rounded-[8px] font-display text-[0.8rem] font-bold tabular', MASTERY_CLASS[m])}>{i.officialNo}</span>
                 <span className="flex-1 font-semibold leading-snug">{i.text}</span>
                 {i.verification.status === 'needs_review' && <span className="h-2 w-2 rounded-full bg-warning" title="פירוש טרם אומת" />}
               </button>

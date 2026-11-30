@@ -4,7 +4,8 @@ import { motion } from 'motion/react';
 import { ArrowLeft, Layers, Puzzle, Target, Undo2, Zap } from 'lucide-react';
 import { blueprint } from '@/content';
 import { TOPICS, TOPIC_ORDER } from '@/content/topics';
-import { dayKey, daysUntil } from '@/lib/date';
+import { daysUntil } from '@/lib/date';
+import { TodayPlan } from './TodayPlan';
 import { useG } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
 import { mistakeIds, readiness, topicProgress } from '@/engine/progress';
@@ -14,8 +15,6 @@ import { Button, ProgressBar, Ring, SectionTitle, TopicIcon } from '@/components
 import { ActiveRoomBanner } from '@/features/social/MyRooms';
 import { HomeSocialBanner } from '@/features/social/HomeSocialBanner';
 
-const DAILY_GOAL_XP = 60;
-
 export function HomePage() {
   const g = useG();
   const nav = useNavigate();
@@ -23,7 +22,6 @@ export function HomePage() {
   const items = useProgress((s) => s.items);
   const attempts = useProgress((s) => s.attempts);
   const essayStats = useProgress((s) => s.essayStats);
-  const day = useProgress((s) => s.day);
   const diagnostic = useProgress((s) => s.diagnostic);
 
   const progress = useMemo(() => TOPIC_ORDER.map((t) => topicProgress(t, items, attempts, essayStats)), [items, attempts, essayStats]);
@@ -32,8 +30,6 @@ export function HomePage() {
   const mistakes = mistakeIds(items).length;
   const now = Date.now();
   const dueIdioms = officialIdioms.filter((i) => isDue(items[i.id], now)).length;
-  const todayXp = day.key === dayKey() ? day.xp : 0;
-  const goal = Math.min(todayXp / DAILY_GOAL_XP, 1);
   const hour = new Date().getHours();
   const greet = hour < 12 ? 'בוקר טוב' : hour < 18 ? 'צהריים טובים' : 'ערב טוב';
 
@@ -91,21 +87,8 @@ export function HomePage() {
         </div>
       </motion.section>
 
-      {/* יעד יומי */}
-      <section className="card mt-4 flex items-center gap-4 p-4">
-        <Ring value={goal} size={52} stroke={6} color="var(--correct)">
-          <Target size={20} className="text-correct" />
-        </Ring>
-        <div className="flex-1">
-          <p className="font-display font-semibold">יעד יומי</p>
-          <ProgressBar value={goal} color="var(--correct)" className="mt-1.5" label="יעד יומי" />
-        </div>
-        <p className="font-display font-semibold tabular text-muted">
-          <bdi>
-            {Math.min(todayXp, DAILY_GOAL_XP)}/{DAILY_GOAL_XP}
-          </bdi>
-        </p>
-      </section>
+      {/* התוכנית של היום — מחליפה את יעד ה-XP */}
+      <TodayPlan progress={progress} />
 
       {/* פעולות מהירות */}
       <SectionTitle>{g(['מה בא לך היום?', 'מה בא לך היום?', 'מה בא לכם היום?'])}</SectionTitle>
