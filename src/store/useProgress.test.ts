@@ -55,6 +55,14 @@ describe('simulations', () => {
   });
 });
 
+describe('resetAll (sign-out / switching accounts)', () => {
+  it('also removes an unfinished simulation draft so the next user cannot see it', () => {
+    localStorage.setItem('lashonplay-sim-draft', JSON.stringify({ v: 1, startedAt: Date.now(), essay: { promptId: 'p', text: 'טקסט אישי' } }));
+    useProgress.getState().resetAll();
+    expect(localStorage.getItem('lashonplay-sim-draft')).toBeNull();
+  });
+});
+
 describe('persist migration v3 → v4', () => {
   it('adds an empty simulation list', () => {
     const s = migrateProgress({ profile: { name: '', addressForm: 'm', onboarded: true }, settings: {}, xp: 7, day: { key: 'x', xp: 0, answers: 0, sessions: 0, done: [] } }, 3);

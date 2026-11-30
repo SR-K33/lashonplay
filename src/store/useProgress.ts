@@ -9,6 +9,7 @@ import type { Confidence } from '@/engine/types';
 import { xpForAnswer } from '@/engine/scoring';
 import type { PlanMinutes } from '@/engine/dailyPlan';
 import type { SimKind, SimTimer } from '@/engine/sim';
+import { clearDraft } from '@/features/sim/simDraft';
 
 /** תוצאה של סימולציה (חלק א' או מלאה) — הבסיס ל"ציון צפוי" */
 export interface SimRecord {
@@ -172,7 +173,11 @@ export const useProgress = create<State & Actions>()(
         })),
       setSprintBest: (n) => set((s) => ({ sprintBest: Math.max(s.sprintBest, n) })),
       setMatchBest: (sec) => set((s) => ({ matchBest: s.matchBest == null ? sec : Math.min(s.matchBest, sec) })),
-      resetAll: () => set({ ...initial, profile: get().profile, settings: get().settings }),
+      resetAll: () => {
+        // התנתקות / מעבר חשבון: גם סימולציה שבאמצע (כולל טקסט חיבור) לא נשארת למשתמש הבא
+        clearDraft();
+        set({ ...initial, profile: get().profile, settings: get().settings });
+      },
     }),
     {
       name: 'lashonplay-progress',
