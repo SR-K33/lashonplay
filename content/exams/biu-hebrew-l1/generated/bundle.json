@@ -1,5 +1,5 @@
 {
- "version": "2026-11-30T14:14:53.372Z",
+ "version": "2026-11-30T15:08:26.448Z",
  "blueprint": {
   "examId": "biu-hebrew-l1",
   "examDate": "2026-12-13",
@@ -4523,7 +4523,7 @@
    ],
    "verification": {
     "status": "source_verified",
-    "note": "המשמעות מאומתת בשני מקורות. שימו לב לנוסח: שני המקורות כותבים \"לעילא ולעילא\" (בלמ\"ד), ואילו ברשימה הרשמית מופיע \"לעילא ועילא\". שמרתי את הנוסח הרשמי – כדאי לוודא מול קובץ ההדרכה שזה אכן הנוסח המדויק."
+    "note": "המשמעות מאומתת בשני מקורות. חשוב לשים לב לנוסח: שני המקורות כותבים \"לעילא ולעילא\" (בלמ\"ד), ואילו ברשימה הרשמית מופיע \"לעילא ועילא\". שמרתי את הנוסח הרשמי – כדאי לוודא מול קובץ ההדרכה שזה אכן הנוסח המדויק."
    }
   },
   {
@@ -5206,7 +5206,7 @@
    ],
    "verification": {
     "status": "source_verified",
-    "note": "שני המקורות מגדירים את \"צהובים זה לזה\" כיחסי שנאה. שימו לב: בניבונכון יש גם ערך \"פנים צהובים\" במשמעות הפוכה (פנים שמחות) – חשוב שהמסיחים לא יבלבלו בין השניים."
+    "note": "שני המקורות מגדירים את \"צהובים זה לזה\" כיחסי שנאה. לתשומת לב: בניבונכון יש גם ערך \"פנים צהובים\" במשמעות הפוכה (פנים שמחות) – חשוב שהמסיחים לא יבלבלו בין השניים."
    }
   },
   {
@@ -7281,7 +7281,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.kdei",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "לציון מטרה כותבים 'כדי' ולא 'בכדי'.",
      "origin": "original",
      "source": {
@@ -7317,7 +7317,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.kdei",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "לציון מטרה כותבים 'כדי'; 'בכדי' במשמעות 'בשביל' אינו תקני.",
      "origin": "original",
      "source": {
@@ -7350,7 +7350,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.kdei",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "'לא בכדי' (= לא לחינם) הוא ביטוי תקין. בשאר המשפטים 'בכדי' משמש לציון מטרה, ושם צריך 'כדי'.",
      "origin": "original",
      "source": {
@@ -7386,7 +7386,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.hayot_she",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "צירוף הסיבה התקין הוא 'היות ש־'; 'היות ו־' אינו תקני.",
      "origin": "original",
      "source": {
@@ -7422,7 +7422,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.hayot_she",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "'היות ו־' אינו תקני; כותבים 'היות ש־' (או 'מכיוון ש־').",
      "origin": "original",
      "source": {
@@ -7455,7 +7455,7 @@
      "subtopic": "conditionals",
      "ruleId": "rule.shib.im_condition",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "פסוקית תנאי נפתחת ב'אם'. 'במידה ו־', 'באם' ו'היה ו־' אינם תקניים.",
      "origin": "original",
      "source": {
@@ -7495,7 +7495,7 @@
      "subtopic": "conditionals",
      "ruleId": "rule.shib.im_condition",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "לתנאי משתמשים ב'אם'. 'במידה ו־' שגוי גם בגלל הו' וגם משום שאין כאן מידה.",
      "origin": "original",
      "source": {
@@ -7528,7 +7528,7 @@
      "subtopic": "conditionals",
      "ruleId": "rule.shib.im_condition",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "הגשה באיחור היא עניין של כן או לא, לא של מידה, ולכן גם 'במידה ש־' אינו מתאים. כאן צריך 'אם'.",
      "origin": "original",
      "source": {
@@ -7564,7 +7564,7 @@
      "subtopic": "conditionals",
      "ruleId": "rule.shib.ilu",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "זה תנאי בטל (הדוברת לא ידעה), ולכן פותחים ב'אילו'. 'אם' מיועדת לתנאי שעוד יכול להתקיים.",
      "origin": "original",
      "source": {
@@ -7600,7 +7600,7 @@
      "subtopic": "conditionals",
      "ruleId": "rule.shib.ilu",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "המשחק כבר לא נגמר בתיקו — זה תנאי בטל, ולכן פותחים ב'אילו' (או 'לו').",
      "origin": "original",
      "source": {
@@ -7633,7 +7633,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.kshe",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "פסוקית זמן (עונה על 'מתי?') נפתחת ב'כש־' — אין להשמיט את הכ'.",
      "origin": "original",
      "source": {
@@ -7665,7 +7665,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.kshe",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "זו פסוקית זמן, ולכן צריך 'כש־' ולא 'ש־' לבדה.",
      "origin": "original",
      "source": {
@@ -7698,7 +7698,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.kshe",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "מדובר ברגע מסוים ומוגדר, ולכן פותחים ב'כש־' או ב'כאשר'. 'מתי ש־' מתאים רק לזמן לא־מוגדר ('מתי שתרצו').",
      "origin": "original",
      "source": {
@@ -7731,7 +7731,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.nireh_she",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "לפתיחת פסוקית כותבים 'נראה ש־'. 'כנראה' הוא תואר פועל שמשתלב בתוך המשפט ('המשלוח כנראה יתעכב').",
      "origin": "original",
      "source": {
@@ -7763,7 +7763,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.nireh_she",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "במקום 'כנראה ש־' כותבים 'נראה ש־' (או: 'החנות כנראה תיסגר...').",
      "origin": "original",
      "source": {
@@ -7796,7 +7796,7 @@
      "subtopic": "other",
      "ruleId": "rule.shib.ze_et_ze",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "לפעולה הדדית ממליצים על 'זה... זה'; כששני הצדדים בנקבה — 'זו לזו'.",
      "origin": "original",
      "source": {
@@ -7832,7 +7832,7 @@
      "subtopic": "other",
      "ruleId": "rule.shib.ze_et_ze",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "להבעת הדדיות מומלץ 'זה את זה' במקום 'אחד את השני'.",
      "origin": "original",
      "source": {
@@ -7865,7 +7865,7 @@
      "subtopic": "other",
      "ruleId": "rule.shib.ze_et_ze",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "כשיש זכר ונקבה חוזרים על צורת הזכר: 'זה את זה' (לא 'זה את זו').",
      "origin": "original",
      "source": {
@@ -7901,7 +7901,7 @@
      "subtopic": "agreement",
      "ruleId": "rule.shib.agreement_nismach",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "הפועל מתאים לנסמך 'תוצאות' (נקבה רבות), ולא ל'בחינה'.",
      "origin": "original",
      "source": {
@@ -7937,7 +7937,7 @@
      "subtopic": "agreement",
      "ruleId": "rule.shib.agreement_nismach",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "הגרעין הוא 'מחיר' (זכר יחיד), ולכן 'עלה' — לא לפי 'הדירות'.",
      "origin": "original",
      "source": {
@@ -7973,7 +7973,7 @@
      "subtopic": "agreement",
      "ruleId": "rule.shib.agreement_nismach",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "הפועל מתאים לנסמך 'רשימת' (נקבה יחידה), ולא ל'משתתפים'.",
      "origin": "original",
      "source": {
@@ -8006,7 +8006,7 @@
      "subtopic": "agreement",
      "ruleId": "rule.shib.agreement_nismach",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "הגרעין הוא 'דמי' (זכר רבים), ולכן 'ישולמו' — לא לפי 'ההרשמה'.",
      "origin": "original",
      "source": {
@@ -8039,7 +8039,7 @@
      "subtopic": "word_order",
      "ruleId": "rule.shib.two_nismachim",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "לא מצמידים שני נסמכים ('צפון', 'מרכז') לסומך אחד; כותבים 'בצפון הארץ ובמרכזה'.",
      "origin": "original",
      "source": {
@@ -8071,7 +8071,7 @@
      "subtopic": "word_order",
      "ruleId": "rule.shib.two_nismachim",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "שתי מילות יחס לא חולקות שם אחד; כותבים 'לפני הישיבה ואחריה'. 'ואחרי' לבדה פירושה 'ואחריי' (אחרי המדבר).",
      "origin": "original",
      "source": {
@@ -8107,7 +8107,7 @@
      "subtopic": "word_order",
      "ruleId": "rule.shib.two_nismachim",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "לא מצמידים שני נסמכים לסומך אחד; משלימים את הצירוף הראשון ומפנים אליו בכינוי: 'ותלמידיו'.",
      "origin": "original",
      "source": {
@@ -8140,7 +8140,7 @@
      "subtopic": "word_order",
      "ruleId": "rule.shib.smichut_definite",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "בצירוף סמיכות ה' הידיעה באה רק לפני הסומך: 'מכונת הכביסה'.",
      "origin": "original",
      "source": {
@@ -8176,7 +8176,7 @@
      "subtopic": "word_order",
      "ruleId": "rule.shib.smichut_definite",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "בצירוף סמיכות מיודעים רק את הסומך: 'מבני הנוער'.",
      "origin": "original",
      "source": {
@@ -8209,7 +8209,7 @@
      "subtopic": "word_order",
      "ruleId": "rule.shib.adj_after_smichut",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "אין מפרידים בין הנסמך לסומך; שם התואר בא אחרי הצירוף כולו: 'מכונת קפה חדשה'.",
      "origin": "original",
      "source": {
@@ -8245,7 +8245,7 @@
      "subtopic": "word_order",
      "ruleId": "rule.shib.adj_after_smichut",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "שם התואר 'החדשים' בא אחרי הצירוף 'תלמידי בית הספר' ומתאים לנסמך 'תלמידי' ברבים.",
      "origin": "original",
      "source": {
@@ -8281,7 +8281,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.dates",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "את היום בחודש מציינים במספר מונה בלשון זכר: 'בעשרה בחודש'.",
      "origin": "original",
      "source": {
@@ -8317,7 +8317,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.dates",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "תאריך מציינים במספר מונה בלשון זכר; 'עשרים וחמישי בחודש' אינה צורה תקנית.",
      "origin": "original",
      "source": {
@@ -8350,7 +8350,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.dates",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "התאריך מובע במספר מונה בלשון זכר: 'אחד בספטמבר' (לא 'ראשון' ולא 'אחת').",
      "origin": "original",
      "source": {
@@ -8386,7 +8386,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.pi",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "אחרי 'פי' המספר בא בלשון זכר: 'פי שלושה'.",
      "origin": "original",
      "source": {
@@ -8422,7 +8422,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.pi",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "אחרי 'פי' המספר בא בלשון זכר: 'פי שניים'.",
      "origin": "original",
      "source": {
@@ -8455,7 +8455,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.pi",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "אחרי 'פי' המספר בא בלשון זכר: 'פי אחד עשר'.",
      "origin": "original",
      "source": {
@@ -8491,7 +8491,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.number_gender",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "'קבוצה' נקבה — 'שלוש קבוצות'; 'שופט' זכר — 'שבעה שופטים'.",
      "origin": "original",
      "source": {
@@ -8527,7 +8527,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.number_gender",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "לפני שם עצם באה צורת הנסמך: 'שתי שנים'.",
      "origin": "original",
      "source": {
@@ -8560,7 +8560,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.number_gender",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "המספר מונה את האלפים, ו'אלף' הוא זכר — לכן 'עשרים וחמישה אלף', גם לפני 'דירות'.",
      "origin": "original",
      "source": {
@@ -8592,7 +8592,7 @@
      "subtopic": "forms",
      "ruleId": "rule.shib.nehalim",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "צורת הרבים של 'נוהל' היא 'נהלים' (נְהָלִים).",
      "origin": "original",
      "source": {
@@ -8628,7 +8628,7 @@
      "subtopic": "forms",
      "ruleId": "rule.shib.nehalim",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "בנפרד אומרים 'נהלים', אבל בסמיכות חוזרת התנועה o ונכתבת ו': 'נוהלי הבטיחות'.",
      "origin": "original",
      "source": {
@@ -8664,7 +8664,7 @@
      "subtopic": "forms",
      "ruleId": "rule.shib.nehalim",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "צורת הרבים של 'נוהל' היא 'נהלים'.",
      "origin": "original",
      "source": {
@@ -8697,7 +8697,7 @@
      "subtopic": "prepositions",
      "ruleId": "rule.shib.bet_instrument",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "לציון הכלי שבו עושים פעולה משתמשים ב־ב': 'בעט', 'בעיפרון'.",
      "origin": "original",
      "source": {
@@ -8733,7 +8733,7 @@
      "subtopic": "prepositions",
      "ruleId": "rule.shib.bet_instrument",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "הסכין היא הכלי, ולכן 'פרס בסכין'; 'עם' מציינת שיתוף.",
      "origin": "original",
      "source": {
@@ -8766,7 +8766,7 @@
      "subtopic": "prepositions",
      "ruleId": "rule.shib.repeat_preposition",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "רצוי לחזור על מילת היחס לפני כל איבר: 'במקצועיות ובמסירות'.",
      "origin": "original",
      "source": {
@@ -8802,7 +8802,7 @@
      "subtopic": "prepositions",
      "ruleId": "rule.shib.two_verbs",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "'מאזינים' דורש ל' ו'מתעניינים' דורש ב', ולכן כל פועל מקבל משלים משלו: 'מאזינים לפודקאסטים... ומתעניינים בהם'.",
      "origin": "original",
      "source": {
@@ -8838,7 +8838,7 @@
      "subtopic": "prepositions",
      "ruleId": "rule.shib.two_verbs",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "'אוהבים' דורש 'את' ו'דואגים' דורש ל', ולכן: 'אוהבים את הכלב ודואגים לו'.",
      "origin": "original",
      "source": {
@@ -8874,7 +8874,7 @@
      "subtopic": "other",
      "ruleId": "rule.shib.unlinked_relative",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "פסוקית זיקה נפתחת ב'ש־': 'הדירה שגרנו בה'. המבנה 'הדירה בה גרנו' נפסל בהחלטת האקדמיה.",
      "origin": "original",
      "source": {
@@ -8906,7 +8906,7 @@
      "subtopic": "other",
      "ruleId": "rule.shib.unlinked_relative",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "פסוקית זיקה צריכה 'ש־': 'המאמר שהתבססנו עליו'.",
      "origin": "original",
      "source": {
@@ -8939,7 +8939,7 @@
      "subtopic": "ambiguity",
      "ruleId": "rule.shib.relative_ambiguity",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט שאין בו דו־משמעות",
+     "prompt": "באיזה משפט אין דו־משמעות?",
      "explanation": "בשני המשפטים האחרים 'שחזרה' יכולה להתייחס גם לנכדה וגם לשכנה. רק בפיצול המשפט ברור מי חזרה.",
      "origin": "original",
      "source": {
@@ -8975,7 +8975,7 @@
      "subtopic": "ambiguity",
      "ruleId": "rule.shib.relative_ambiguity",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט שאין בו דו־משמעות",
+     "prompt": "באיזה משפט אין דו־משמעות?",
      "explanation": "ב'שנדחתה' (נקבה) אחרי 'העובד' (זכר) ברור שנדחתה הבקשה. בשני האחרים הפסוקית יכולה להתייחס לשני השמות.",
      "origin": "original",
      "source": {
@@ -9011,7 +9011,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.af_al_pi_she",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "בפתיחת פסוקית ויתור כותבים 'אף על פי ש־' או 'אף ש־'; 'על אף' בא רק לפני שם עצם.",
      "origin": "original",
      "source": {
@@ -9047,7 +9047,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.af_al_pi_she",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט התקין",
+     "prompt": "איזה משפט תקין?",
      "explanation": "לפני פסוקית כותבים 'אף על פי ש־' (או 'אף ש־'); 'על אף' בא לפני שם עצם ('על אף המאמץ').",
      "origin": "original",
      "source": {
@@ -9148,7 +9148,7 @@
      },
      "verification": {
       "status": "source_verified",
-      "note": "שימו לב: לפני \"אלא\" של ניגוד הפסיק רשות (\"רשאי הכותב\"), ולא חובה. במבנה \"אין... אלא\" – אסור."
+      "note": "לתשומת לב: לפני \"אלא\" של ניגוד הפסיק רשות (\"רשאי הכותב\"), ולא חובה. במבנה \"אין... אלא\" – אסור."
      }
     },
     {
@@ -9401,7 +9401,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-list",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "ברשימה מפרידים בפסיק בין הפריטים, אבל לפני הפריט האחרון המחובר ב־ו' לא שמים פסיק.",
      "origin": "original",
      "source": {
@@ -9438,7 +9438,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-list",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "פסיק בא בין פריטי הרשימה שאין ביניהם ו', ולא לפני הפריט האחרון. אין פסיק בין הפועל \"הוצגו\" לבין מה שהוצג.",
      "origin": "original",
      "source": {
@@ -9475,7 +9475,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-list",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "גם ברשימה של אפשרויות מפרידים בפסיק, ולפני הפריט האחרון המחובר ב\"או\" לא שמים פסיק.",
      "origin": "original",
      "source": {
@@ -9512,7 +9512,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-no-split",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "זהו משפט פשוט: לא מפרידים בפסיק בין הנושא (\"הוועדה המקצועית של המכללה\") לנשוא, וגם לא בין הפועל למושא.",
      "origin": "original",
      "source": {
@@ -9549,7 +9549,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-no-split",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "הנושא (\"החוקרים מאוניברסיטת חיפה ומהטכניון\") צמוד לנשוא \"גילו\" בלי פסיק, ואין פסיק לפני ו' המחברת שני חלקים.",
      "origin": "original",
      "source": {
@@ -9586,7 +9586,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-contrast",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "במבנה ההדגשה \"אין/אינו... אלא...\" (במשמעות \"רק\") לא שמים פסיק לפני \"אלא\". גם בין הנושא לנשוא אין פסיק.",
      "origin": "original",
      "source": {
@@ -9623,7 +9623,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-contrast",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "כשיש ניגוד (\"לא... אלא...\") מותר לשים פסיק לפני \"אלא\" כדי להדגיש אותו. אין פסיק בין הנושא \"הספרייה\" לנשוא.",
      "origin": "original",
      "source": {
@@ -9660,7 +9660,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-apposition",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "\"הסטודנטית הצעירה בכיתה\" היא תמורה – תיאור נוסף של נועה לוי – ולכן היא מוקפת בפסיקים משני צדיה.",
      "origin": "original",
      "source": {
@@ -9697,7 +9697,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-apposition",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "כשבא שם תפקיד (\"ראש המחלקה\") ואחריו שם פרטי, לא מפרידים ביניהם בפסיקים. וגם אין פסיק לפני הנשוא \"פתחה\".",
      "origin": "original",
      "source": {
@@ -9734,7 +9734,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-parenthetical",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "\"לדעת רוב החוקרים\" הוא ביטוי מוסגר (הערת אגב), ולכן הוא מופרד בפסיקים משני צדיו – לא בפסיק אחד בלבד.",
      "origin": "original",
      "source": {
@@ -9771,7 +9771,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-parenthetical",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "פנייה אל אדם (\"יואב\") מופרדת בפסיק משאר המשפט, ובסוף השאלה בא סימן שאלה.",
      "origin": "original",
      "source": {
@@ -9808,7 +9808,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-subordinate",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "לפני פסוקית הבאה אחרי המשפט העיקרי (כאן \"שהבחינה...\") בדרך כלל לא שמים פסיק, בייחוד כשהיא קצרה.",
      "origin": "original",
      "source": {
@@ -9845,7 +9845,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-subordinate",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "אחרי פסוקית הפותחת את המשפט (\"אם ירד גשם מחר\") אפשר לשים פסיק. לא מפרידים בפסיק בין \"אם\" לפסוקית, וגם לא בין הפועל למושא.",
      "origin": "original",
      "source": {
@@ -9882,7 +9882,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-subordinate",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "יש רק הר כרמל אחד, ולכן \"שמתנשא מעל חיפה\" רק מוסיף מידע (פסוקית זיקה לא מצמצמת) – מקיפים אותה בפסיקים משני צדיה.",
      "origin": "original",
      "source": {
@@ -9919,7 +9919,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-subordinate",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "לפני פסוקית הפותחת ב\"(כל) מי ש\" לא שמים פסיק, ואין פסיק בין הפועל \"תשלח\" למושא.",
      "origin": "original",
      "source": {
@@ -9956,7 +9956,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-subordinate",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "לפני פסוקית סיבה קצרה הבאה אחרי המשפט העיקרי (\"משום ש...\") בדרך כלל לא שמים פסיק.",
      "origin": "original",
      "source": {
@@ -9993,7 +9993,7 @@
      "subtopic": "comma",
      "ruleId": "rule.punct.comma-parenthetical",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "הדוגמאות שאחרי \"כמו\" מופרדות מהמשפט בפסיק, וברשימת הדוגמאות אין פסיק לפני הפריט האחרון המחובר ב־ו'.",
      "origin": "original",
      "source": {
@@ -10030,7 +10030,7 @@
      "subtopic": "dash",
      "ruleId": "rule.punct.dash",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "לפני \"ואילו\" המחבר שני משפטים בא פסיק, וקו מפריד בא במקום הפועל שהושמט (\"השתתפו\").",
      "origin": "original",
      "source": {
@@ -10067,7 +10067,7 @@
      "subtopic": "dash",
      "ruleId": "rule.punct.dash",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "פסיק בא לפני \"ואילו\", וקו מפריד מסמן את המקום שבו הושמט הפועל \"עסקה\". אין פסיק בין הנושא לנשוא.",
      "origin": "original",
      "source": {
@@ -10104,7 +10104,7 @@
      "subtopic": "dash",
      "ruleId": "rule.punct.dash",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "לפני מילה מסכמת (\"כל אלה\") אחרי רשימה בא קו מפריד. ברשימה עצמה אין פסיק לפני ו' האחרונה.",
      "origin": "original",
      "source": {
@@ -10141,7 +10141,7 @@
      "subtopic": "colon",
      "ruleId": "rule.punct.colon",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "נקודתיים באות לפני פירוט שקדמה לו מילה כוללת (\"שלושה תחומים\"). ברשימה עצמה אין פסיק לפני ו' האחרונה.",
      "origin": "original",
      "source": {
@@ -10178,7 +10178,7 @@
      "subtopic": "colon",
      "ruleId": "rule.punct.colon",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "הנקודתיים באות מייד אחרי המילה הכוללת (\"ציוד בסיסי\") ולפני הפירוט, ובפירוט אין פסיק לפני ו' האחרונה.",
      "origin": "original",
      "source": {
@@ -10215,7 +10215,7 @@
      "subtopic": "colon",
      "ruleId": "rule.punct.colon",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "נקודתיים באות לפני משפט שמסביר את מה שנאמר לפניו – כאן \"איש לא התנגד לה\" מסביר מהי הסיבה.",
      "origin": "original",
      "source": {
@@ -10252,7 +10252,7 @@
      "subtopic": "colon",
      "ruleId": "rule.punct.colon",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "לפני דיבור ישיר באות נקודתיים, והדיבור הישיר כולו מוקף מירכאות.",
      "origin": "original",
      "source": {
@@ -10289,7 +10289,7 @@
      "subtopic": "quotes",
      "ruleId": "rule.punct.quotes",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "שם של יצירה (סרט) מוקף מירכאות, והתמורה \"סרטו הראשון של הבמאי\" מוקפת פסיקים.",
      "origin": "original",
      "source": {
@@ -10326,7 +10326,7 @@
      "subtopic": "quotes",
      "ruleId": "rule.punct.quotes",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "\"מבט חדש\" הוא שם של כתב עת, ולכן הוא במירכאות. אות השימוש ב' אינה חלק מהשם, ולכן היא באה לפני המירכאות.",
      "origin": "original",
      "source": {
@@ -10363,7 +10363,7 @@
      "subtopic": "quotes",
      "ruleId": "rule.punct.quotes",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "שם הרומן במירכאות. סימן השאלה שייך למשפט כולו ולא לשם הספר, ולכן הוא בא מחוץ למירכאות.",
      "origin": "original",
      "source": {
@@ -10400,7 +10400,7 @@
      "subtopic": "quotes",
      "ruleId": "rule.punct.quotes",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "רק שם השיר (\"רחוב הנמל\") מוקף מירכאות – לא המילה \"השיר\" ולא שאר המשפט.",
      "origin": "original",
      "source": {
@@ -10437,7 +10437,7 @@
      "subtopic": "period",
      "ruleId": "rule.punct.period",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "זו שאלה עקיפה בתוך משפט מוסר, ולכן בסופה באה נקודה ולא סימן שאלה.",
      "origin": "original",
      "source": {
@@ -10474,7 +10474,7 @@
      "subtopic": "period",
      "ruleId": "rule.punct.period",
      "difficulty": 2,
-     "prompt": "לפניכם כותרת של עבודה סמינריונית. בחרו את הכתיבה הנכונה",
+     "prompt": "לפניך כותרת של עבודה סמינריונית. מהי הכתיבה הנכונה?",
      "explanation": "בסוף כותרת (למשל בעמוד השער של עבודה) לא שמים נקודה.",
      "origin": "original",
      "source": {
@@ -10511,7 +10511,7 @@
      "subtopic": "question",
      "ruleId": "rule.punct.question",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "זו שאלה ישירה, ולכן בסופה בא סימן שאלה. אין פסיק אחרי מילת השאלה.",
      "origin": "original",
      "source": {
@@ -10548,7 +10548,7 @@
      "subtopic": "question",
      "ruleId": "rule.punct.question",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "לפני ציטוט באות נקודתיים. סימן השאלה שייך לשאלה המצוטטת, ולכן הוא בתוך המירכאות, ואחריו לא באה נקודה.",
      "origin": "original",
      "source": {
@@ -10585,7 +10585,7 @@
      "subtopic": "parentheses",
      "ruleId": "rule.punct.parentheses",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "לפני סוגריים לא שמים פסיק. ההוספה בסוגריים אינה משפט עצמאי, ולכן הנקודה של המשפט באה אחרי הסוגר.",
      "origin": "original",
      "source": {
@@ -10622,7 +10622,7 @@
      "subtopic": "parentheses",
      "ruleId": "rule.punct.parentheses",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט המפוסק נכון",
+     "prompt": "איזה משפט מפוסק נכון?",
      "explanation": "כשבתוך הסוגריים יש משפט שלם העומד לעצמו, הנקודה שלו באה בתוך הסוגריים. לפני סוגריים לא שמים פסיק.",
      "origin": "original",
      "source": {
@@ -10659,7 +10659,7 @@
      "subtopic": "gershayim",
      "ruleId": "rule.punct.gershayim",
      "difficulty": 1,
-     "prompt": "בחרו את הכתיבה הנכונה",
+     "prompt": "מהי הכתיבה הנכונה?",
      "explanation": "גרשיים בראשי תיבות באים לפני האות האחרונה של הקיצור.",
      "origin": "original",
      "source": {
@@ -10673,7 +10673,7 @@
       "note": ""
      },
      "type": "choose_correct",
-     "stem": "השגריר חזר אתמול מארצות הברית (כתבו בראשי תיבות)",
+     "stem": "השגריר חזר אתמול מארצות הברית (לכתוב בראשי תיבות)",
      "options": [
       {
        "id": "a",
@@ -10696,7 +10696,7 @@
      "subtopic": "gershayim",
      "ruleId": "rule.punct.gershayim",
      "difficulty": 1,
-     "prompt": "בחרו את הכתיבה הנכונה",
+     "prompt": "מהי הכתיבה הנכונה?",
      "explanation": "בראשי תיבות הגרשיים באים לפני האות האחרונה: מנכ\"ל.",
      "origin": "original",
      "source": {
@@ -10710,7 +10710,7 @@
       "note": ""
      },
      "type": "choose_correct",
-     "stem": "המנהל הכללי של החברה התפטר (כתבו בראשי תיבות)",
+     "stem": "המנהל הכללי של החברה התפטר (לכתוב בראשי תיבות)",
      "options": [
       {
        "id": "a",
@@ -10733,7 +10733,7 @@
      "subtopic": "gershayim",
      "ruleId": "rule.punct.gershayim",
      "difficulty": 2,
-     "prompt": "בחרו את הכתיבה הנכונה",
+     "prompt": "מהי הכתיבה הנכונה?",
      "explanation": "בנטייה (למשל ברבים) הגרשיים נשארים במקומם המקורי – לפני האות האחרונה של ראשי התיבות.",
      "origin": "original",
      "source": {
@@ -10747,7 +10747,7 @@
       "note": ""
      },
      "type": "choose_correct",
-     "stem": "בכנס השתתפו עשרה מנהלים כלליים (כתבו בראשי תיבות ברבים)",
+     "stem": "בכנס השתתפו עשרה מנהלים כלליים (לכתוב בראשי תיבות ברבים)",
      "options": [
       {
        "id": "a",
@@ -10770,7 +10770,7 @@
      "subtopic": "gershayim",
      "ruleId": "rule.punct.gershayim",
      "difficulty": 1,
-     "prompt": "בחרו את הכתיבה הנכונה",
+     "prompt": "מהי הכתיבה הנכונה?",
      "explanation": "הקיצור המקובל של \"דוקטור\" הוא ד\"ר, ולא מקצרים בנקודות.",
      "origin": "original",
      "source": {
@@ -10784,7 +10784,7 @@
       "note": ""
      },
      "type": "choose_correct",
-     "stem": "דוקטור רונית שגיא תרצה היום על תולדות העיר (כתבו בקיצור)",
+     "stem": "דוקטור רונית שגיא תרצה היום על תולדות העיר (לכתוב בקיצור)",
      "options": [
       {
        "id": "a",
@@ -10807,7 +10807,7 @@
      "subtopic": "gershayim",
      "ruleId": "rule.punct.gershayim",
      "difficulty": 2,
-     "prompt": "בחרו את הכתיבה הנכונה",
+     "prompt": "מהי הכתיבה הנכונה?",
      "explanation": "קיצור של מילה אחת מסמנים בגרש אחרי האות האחרונה שנכתבה, ולא בנקודה.",
      "origin": "original",
      "source": {
@@ -10821,7 +10821,7 @@
       "note": ""
      },
      "type": "choose_correct",
-     "stem": "ראו בספר עמוד 34 (כתבו את המילה \"עמוד\" בקיצור)",
+     "stem": "ראו בספר עמוד 34 (לכתוב את המילה \"עמוד\" בקיצור)",
      "options": [
       {
        "id": "a",
@@ -10844,7 +10844,7 @@
      "subtopic": "gershayim",
      "ruleId": "rule.punct.gershayim",
      "difficulty": 2,
-     "prompt": "בחרו את הכתיבה הנכונה",
+     "prompt": "מהי הכתיבה הנכונה?",
      "explanation": "מספר באותיות בתאריך עברי נכתב בגרשיים לפני האות האחרונה, כמו ראשי תיבות.",
      "origin": "original",
      "source": {
@@ -10858,7 +10858,7 @@
       "note": ""
      },
      "type": "choose_correct",
-     "stem": "החגיגה תתקיים בחמישה עשר בשבט (כתבו את התאריך באותיות)",
+     "stem": "החגיגה תתקיים בחמישה עשר בשבט (לכתוב את התאריך באותיות)",
      "options": [
       {
        "id": "a",
@@ -10881,7 +10881,7 @@
      "subtopic": "gershayim",
      "ruleId": "rule.punct.gershayim",
      "difficulty": 2,
-     "prompt": "בחרו את הכתיבה הנכונה",
+     "prompt": "מהי הכתיבה הנכונה?",
      "explanation": "קיצורי יחידות מידה כמו קילומטר נכתבים בגרשיים לפני האות האחרונה: ק\"מ.",
      "origin": "original",
      "source": {
@@ -10895,7 +10895,7 @@
       "note": ""
      },
      "type": "choose_correct",
-     "stem": "המרחק מהעיר לכפר הוא עשרים קילומטר (כתבו את היחידה בקיצור)",
+     "stem": "המרחק מהעיר לכפר הוא עשרים קילומטר (לכתוב את היחידה בקיצור)",
      "options": [
       {
        "id": "a",
@@ -10918,7 +10918,7 @@
      "subtopic": "gershayim",
      "ruleId": "rule.punct.gershayim",
      "difficulty": 3,
-     "prompt": "בחרו את הכתיבה הנכונה",
+     "prompt": "מהי הכתיבה הנכונה?",
      "explanation": "נוהגים לסמן בגרשיים גם ראשי תיבות שמקורם בלועזית, והגרשיים באים לפני האות האחרונה: נאט\"ו.",
      "origin": "original",
      "source": {
@@ -10932,7 +10932,7 @@
       "note": ""
      },
      "type": "choose_correct",
-     "stem": "נציגי ברית נאטו נפגשו בבריסל (כתבו את שם הארגון)",
+     "stem": "נציגי ברית נאטו נפגשו בבריסל (לכתוב את שם הארגון)",
      "options": [
       {
        "id": "a",
@@ -11497,7 +11497,7 @@
      "subtopic": "vowel_u",
      "ruleId": "rule.spell.u-vav",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל u (קובוץ) תמיד נכתב ב-ו: שולחן.",
      "origin": "original",
      "source": {
@@ -11534,7 +11534,7 @@
      "subtopic": "vowel_u",
      "ruleId": "rule.spell.u-vav",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל u נכתב תמיד ב-ו, והמילה מסתיימת ב-ה: קופסה.",
      "origin": "original",
      "source": {
@@ -11571,7 +11571,7 @@
      "subtopic": "vowel_u",
      "ruleId": "rule.spell.u-vav",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "u נכתב ב-ו, ו-י העיצורית שליד ה-ו נכתבת פעם אחת בלבד: מצוין.",
      "origin": "original",
      "source": {
@@ -11608,7 +11608,7 @@
      "subtopic": "vowel_u",
      "ruleId": "rule.spell.u-vav",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "בבניין הופעל צליל u נכתב ב-ו אחת: הופל.",
      "origin": "original",
      "source": {
@@ -11645,7 +11645,7 @@
      "subtopic": "vowel_u",
      "ruleId": "rule.spell.u-vav",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל u (קובוץ, דֻּבְדְּבָן) נכתב ב-ו; צליל e שאחריו בלי אות נוספת: דובדבן.",
      "origin": "original",
      "source": {
@@ -11682,7 +11682,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-vav",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל o (חולם) נכתב בדרך כלל ב-ו: אוזן.",
      "origin": "original",
      "source": {
@@ -11719,7 +11719,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-vav",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל o נכתב ב-ו (למצוא), ואין י אחרי ה-ל כי בא אחריה שווא נח.",
      "origin": "original",
      "source": {
@@ -11756,7 +11756,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-vav",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל o בפועל (יִגְמֹר) נכתב ב-ו; אין י אחרי ה-י הראשונה כי בא שווא נח.",
      "origin": "original",
      "source": {
@@ -11793,7 +11793,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-no-vav",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "כשאחרי צליל o באה א שקטה, לא כותבים ו: זאת.",
      "origin": "original",
      "source": {
@@ -11830,7 +11830,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-no-vav",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "אחרי צליל o באה א שקטה – לכן אין ו: ראש.",
      "origin": "original",
      "source": {
@@ -11867,7 +11867,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-no-vav",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "בפעלים שהשורש שלהם מתחיל ב-א, צליל o שלפני ה-א נכתב בלי ו. בסוף המילה יש פתח (תֹּאכַל), ולכן גם שם אין ו: תאכל.",
      "origin": "original",
      "source": {
@@ -11904,7 +11904,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-hataf-kamats",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "חטף־קמץ באמצע המילה נכתב ב-ו, ו-y בסיומת -ayim נכתבת ביי: צוהריים.",
      "origin": "original",
      "source": {
@@ -11941,7 +11941,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-hataf-kamats",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "חטף־קמץ שאינו בתחילת המילה נכתב ב-ו: מוחרת.",
      "origin": "original",
      "source": {
@@ -11978,7 +11978,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-vav",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל o (חולם, תּוֹכְנָה) נכתב ב-ו: תוכנה.",
      "origin": "original",
      "source": {
@@ -12015,7 +12015,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-yod",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל i שאין אחריו שווא נח נכתב ב-י: גיבור.",
      "origin": "original",
      "source": {
@@ -12052,7 +12052,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-yod",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל i בלי שווא נח אחריו נכתב ב-י אחת: ביקורת.",
      "origin": "original",
      "source": {
@@ -12089,7 +12089,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-yod",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל i שאחריו אות דגושה (לא שווא נח) נכתב ב-י: כיתה.",
      "origin": "original",
      "source": {
@@ -12126,7 +12126,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-yod",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל i שאין אחריו שווא נח נכתב ב-י: אישה.",
      "origin": "original",
      "source": {
@@ -12163,7 +12163,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-no-yod-shva",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "אחרי צליל i בא שווא נח (מִשְׂרָד) – לכן אין י: משרד.",
      "origin": "original",
      "source": {
@@ -12200,7 +12200,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-no-yod-shva",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "אחרי ה-i שבראש המילה בא שווא נח (דִּמְיוֹן) – לכן אין י אחרי ה-ד.",
      "origin": "original",
      "source": {
@@ -12237,7 +12237,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-no-yod-shva",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "בהתפעל בא שווא נח אחרי ה-i (הִתְ־) – לכן לא כותבים י: התלבש.",
      "origin": "original",
      "source": {
@@ -12274,7 +12274,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-exceptions",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "בנטיית המילה בת לא כותבים י: בתו. 'ביתו' פירושה 'הבית שלו'.",
      "origin": "original",
      "source": {
@@ -12311,7 +12311,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-exceptions",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "לפני הרצף יו (שנשמע yo) לא מסמנים את ה-i ב-י נוספת: נטיות.",
      "origin": "original",
      "source": {
@@ -12348,7 +12348,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-exceptions",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "בבניין הפעיל, כשאין שווא אחרי ה-ה, לא כותבים י אחרי ה-ה: הציג.",
      "origin": "original",
      "source": {
@@ -12385,7 +12385,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.piallon",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "במשקל פִּעָלוֹן ה-י נשמרת גם בנטיות: זיכרון – זיכרונות.",
      "origin": "original",
      "source": {
@@ -12422,7 +12422,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.piallon",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "במילים לועזיות כותבים י גם לפני שווא נח: מיליון.",
      "origin": "original",
      "source": {
@@ -12459,7 +12459,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-no-yod",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל e נכתב בדרך כלל בלי י: אזור.",
      "origin": "original",
      "source": {
@@ -12496,7 +12496,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-no-yod",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל e (צירי) נכתב בדרך כלל בלי י: ממד.",
      "origin": "original",
      "source": {
@@ -12533,7 +12533,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-no-yod",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל e נכתב בלי י, וצליל o ב-ו: אפוא.",
      "origin": "original",
      "source": {
@@ -12570,7 +12570,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-yod-root",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "במילה כיצד ה-e נכתבת עם י – זו אחת המילים שבהן ה-י שייכת למילה.",
      "origin": "original",
      "source": {
@@ -12607,7 +12607,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-compensatory",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "צליל e שבא במקום חיריק לפני א (שאינה מקבלת דגש) נכתב ב-י: ריאיון.",
      "origin": "original",
      "source": {
@@ -12644,7 +12644,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-compensatory",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "לפני ה (שאינה מקבלת דגש) צליל e נכתב ב-י: ליהנות.",
      "origin": "original",
      "source": {
@@ -12681,7 +12681,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-compensatory",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "לפני א צליל e נכתב ב-י: תיאור.",
      "origin": "original",
      "source": {
@@ -12718,7 +12718,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-other-yod",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "בריכה היא אחת המילים שבהן ה-e נכתבת עם י. 'ברכה' היא מילה אחרת (איחול).",
      "origin": "original",
      "source": {
@@ -12755,7 +12755,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-other-yod",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "במשקל היכר נכתבת י, וגם כשנוספת סיומת: היכרות.",
      "origin": "original",
      "source": {
@@ -12792,7 +12792,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-other-yod",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "בעתיד נפעל בגוף 'אני' כותבים י אחרי ה-א: אימנע.",
      "origin": "original",
      "source": {
@@ -12829,7 +12829,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "ו שנשמעת v באמצע המילה נכתבת פעמיים: זווית.",
      "origin": "original",
      "source": {
@@ -12866,7 +12866,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "v באמצע המילה – וו; וחיריק לפני שווא נח – בלי י: תקווה.",
      "origin": "original",
      "source": {
@@ -12903,7 +12903,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "ו עיצורית בתחילת המילה נכתבת פעם אחת: ועד.",
      "origin": "original",
      "source": {
@@ -12940,7 +12940,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "v באמצע המילה נכתבת בשתי ווים: עכשווי.",
      "origin": "original",
      "source": {
@@ -12977,7 +12977,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "ו עיצורית בסוף המילה נכתבת פעם אחת: סתיו.",
      "origin": "original",
      "source": {
@@ -13014,7 +13014,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "כשה-v צמודה ל-ו אחרת (אם קריאה), לא מכפילים אותה: מכוון.",
      "origin": "original",
      "source": {
@@ -13051,7 +13051,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-double",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "י שנשמעת y באמצע המילה נכתבת פעמיים: בניין.",
      "origin": "original",
      "source": {
@@ -13088,7 +13088,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-double",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "y באמצע המילה – יי, ולא יותר משתי יודים: צייר.",
      "origin": "original",
      "source": {
@@ -13125,7 +13125,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-double",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "y באמצע המילה נכתבת ביי: קיימת.",
      "origin": "original",
      "source": {
@@ -13162,7 +13162,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-double",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "y באמצע המילה – יי; וחיריק לפני שווא נח (הִתְ־) – בלי י: התחייבות.",
      "origin": "original",
      "source": {
@@ -13199,7 +13199,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-double",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "y בסוף המילה נכתבת פעמיים: עליי.",
      "origin": "original",
      "source": {
@@ -13236,7 +13236,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-single",
      "difficulty": 1,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "אחרי אות שימוש (ה) כותבים י אחת: היום.",
      "origin": "original",
      "source": {
@@ -13273,7 +13273,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-single",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "בשם הפועל עם ל כותבים שתי יודים: לייעל.",
      "origin": "original",
      "source": {
@@ -13310,7 +13310,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-single",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "ו עיצורית בתחילת מילה – אחת, ו-י ליד אם קריאה – אחת: ודאי.",
      "origin": "original",
      "source": {
@@ -13347,7 +13347,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-single",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "במשקל בַּיִת (כמו מים, לילה) כותבים י אחת: שמים.",
      "origin": "original",
      "source": {
@@ -13384,7 +13384,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.special",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "יישוב נכתב בשתי יודים: אחת ל-y ואחת לצליל i.",
      "origin": "original",
      "source": {
@@ -13421,7 +13421,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.special",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "חוש הראייה (רְאִיָּה) נכתב ראייה; 'ראיה' (רְאָיָה) היא הוכחה.",
      "origin": "original",
      "source": {
@@ -13458,7 +13458,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.special",
      "difficulty": 3,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "הוכחה (רְאָיָה) נכתבת ראיה; 'ראייה' היא חוש הראייה.",
      "origin": "original",
      "source": {
@@ -13495,7 +13495,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.special",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "שֵׁנָה (מנוחה) נכתבת עם י – להבדיל משָׁנָה (12 חודשים).",
      "origin": "original",
      "source": {
@@ -13532,7 +13532,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.special",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "מילת השאלה אֵילוּ נכתבת עם י – להבדיל מ'אלו' (these).",
      "origin": "original",
      "source": {
@@ -13569,7 +13569,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.kol",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "כשהמילה עומדת לבדה (לא צמודה למילה שאחריה) כותבים כול: הכול.",
      "origin": "original",
      "source": {
@@ -13606,7 +13606,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.kol",
      "difficulty": 2,
-     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
+     "prompt": "איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?",
      "explanation": "כשהמילה צמודה למילה שאחריה (נסמך) כותבים כל בלי ו.",
      "origin": "original",
      "source": {

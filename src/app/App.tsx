@@ -21,6 +21,8 @@ import { FriendsPage } from '@/features/social/FriendsPage';
 import { CreateRoomPage } from '@/features/social/CreateRoomPage';
 import { RoomPage } from '@/features/social/RoomPage';
 import { GroupPage } from '@/features/social/GroupPage';
+import { DailyPage } from '@/features/social/DailyPage';
+import { DuelPage } from '@/features/social/DuelPage';
 import { AccountPage } from '@/features/social/AccountPage';
 import { useProgressReporter, useProgressSync } from '@/social/useSocial';
 
@@ -41,6 +43,8 @@ const router = createBrowserRouter([
   { path: '/play/new', element: <Gate><CreateRoomPage /></Gate> },
   { path: '/room/:id', element: <Gate><RoomPage /></Gate> },
   { path: '/group/:id', element: <Gate><GroupPage /></Gate> },
+  { path: '/daily/:groupId', element: <Gate><DailyPage /></Gate> },
+  { path: '/duel/:id', element: <Gate><DuelPage /></Gate> },
   { path: '/account', element: <AccountPage /> },
   {
     path: '/',

@@ -12,6 +12,7 @@ import { isDue } from '@/engine/srs';
 import { officialIdioms } from '@/content';
 import { Button, ProgressBar, Ring, SectionTitle, TopicIcon } from '@/components/ui';
 import { ActiveRoomBanner } from '@/features/social/MyRooms';
+import { HomeSocialBanner } from '@/features/social/HomeSocialBanner';
 
 const DAILY_GOAL_XP = 60;
 
@@ -39,6 +40,7 @@ export function HomePage() {
   return (
     <div>
       <ActiveRoomBanner />
+      <HomeSocialBanner />
       {/* ברכה + ספירה לאחור */}
       <motion.section
         initial={{ opacity: 0, y: 8 }}

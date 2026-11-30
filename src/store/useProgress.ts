@@ -73,7 +73,7 @@ const initial: State = {
     showUnverified: true,
     confidenceRequired: true,
     includeOfficial: true,
-    sound: false,
+    sound: true,
   },
   xp: 0,
   bestCombo: 0,

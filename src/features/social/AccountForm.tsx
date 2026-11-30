@@ -135,7 +135,7 @@ export function AccountForm({ initialMode = 'create', convert = false, onDone }:
           </div>
           {mode === 'create' && (
             <p className={clsx('mt-1 text-[0.85rem]', uErr || avail === false ? 'text-wrong' : 'text-muted')}>
-              {uErr ?? (avail === false ? 'השם הזה תפוס' : 'איתו תתחברו מכל מכשיר. אותיות, ספרות, נקודה, מקף או קו תחתון.')}
+              {uErr ?? (avail === false ? 'השם הזה תפוס' : 'איתו מתחברים מכל מכשיר. אותיות, ספרות, נקודה, מקף או קו תחתון.')}
             </p>
           )}
         </div>

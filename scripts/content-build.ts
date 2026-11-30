@@ -155,6 +155,26 @@ function toExamFormat(q: Loose, topic: Topic): Loose {
   return { ...q, topic };
 }
 
+/* ---------- ניסוח ניטרלי (החלטת בעל המוצר: בלי פנייה ברבים) ----------
+ * השאלות משותפות לכל המשתמשים (חדרים, אתגר יומי, דו-קרב) — לכן ניסוח שאלה סתמי, לא פנייה בגוף שני.
+ * לא חל על התוכן הרשמי (content/private) — שם הנוסח מועתק מהחוברת.
+ */
+const NEUTRAL: [RegExp, string][] = [
+  [/^לפניכם (.+?)\. בחרו את הכתיבה הנכונה$/, 'לפניך $1. מהי הכתיבה הנכונה?'],
+  [/^בחרו את המשפט התקין$/, 'איזה משפט תקין?'],
+  [/^בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד$/, 'איזה משפט כתוב נכון לפי כללי הכתיב חסר הניקוד?'],
+  [/^בחרו את המשפט המפוסק נכון$/, 'איזה משפט מפוסק נכון?'],
+  [/^בחרו את הכתיבה הנכונה$/, 'מהי הכתיבה הנכונה?'],
+  [/^בחרו את המשפט שאין בו דו־משמעות$/, 'באיזה משפט אין דו־משמעות?'],
+];
+function neutralPrompt(q: Loose): Loose {
+  if (typeof q.prompt !== 'string') return q;
+  let prompt = q.prompt.trim();
+  for (const [re, to] of NEUTRAL) prompt = prompt.replace(re, to);
+  if (/(^|\s)(בחרו|סמנו|לפניכם|כתבו|מצאו)(\s|$)/.test(prompt)) problems.push(`${String(q.id)}: ניסוח בפנייה ברבים — "${prompt}"`);
+  return { ...q, prompt };
+}
+
 /* ---------- בנקי שאלות ---------- */
 function buildBank(file: string, topic: Topic) {
   const raw = tryRead(join(RESEARCH, file)) as { rules?: Loose[]; questions?: Loose[] } | null;
@@ -170,7 +190,7 @@ function buildBank(file: string, topic: Topic) {
   for (const q of raw.questions ?? []) {
     const rule = q.ruleId ? ruleById.get(String(q.ruleId)) : undefined;
     const source = (q.source as Source | undefined) ?? rule?.source ?? { ...OFFICIAL_GUIDE, tier: 'draft', name: 'מקורי' };
-    const p = Question.safeParse({ ...toExamFormat(q, topic), origin: 'original', source });
+    const p = Question.safeParse({ ...neutralPrompt(toExamFormat(q, topic)), origin: 'original', source });
     if (p.success) questions.push(p.data);
     else problems.push(`${file} q ${String(q.id)}: ${z.prettifyError(p.error)}`);
   }

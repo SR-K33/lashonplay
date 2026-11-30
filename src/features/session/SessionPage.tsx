@@ -14,6 +14,7 @@ import type { AnswerRecord, Confidence, PracticeItem, SessionMode } from '@/engi
 import { Button, ProgressBar } from '@/components/ui';
 import { ChoiceView, SpotView, spotTokens, type Phase } from './QuestionViews';
 import { FeedbackPanel } from './FeedbackPanel';
+import { sfx } from '@/lib/sound';
 import { SessionSummary } from './SessionSummary';
 
 const SPRINT_SECONDS = 60;
@@ -126,6 +127,8 @@ export function SessionPage() {
       setComboState(newCombo);
       setCombo(newCombo);
       const xp = recordAnswer({ conceptId: item.conceptId, topic: item.topic, correct, confidence, combo: newCombo });
+      if (correct) sfx.correct();
+      else sfx.wrong();
       const rec: AnswerRecord = { key: item.key, conceptId: item.conceptId, topic: item.topic, correct, confidence, xp };
       const recs = [...records, rec];
       setRecords(recs);

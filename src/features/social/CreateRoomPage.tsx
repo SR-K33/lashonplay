@@ -2,35 +2,13 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import clsx from 'clsx';
 import { ArrowRight, Gamepad2 } from 'lucide-react';
-import type { Topic } from '@/content/schema';
-import { buildSession } from '@/engine/session';
-import { defaultRng, shuffle } from '@/engine/random';
-import type { PracticeItem } from '@/engine/types';
-import { createRoom, friendlyError, myGroups, type Group, type RoomKey, type RoomQuestion } from '@/social/api';
+import { buildShared, SHARED_TOPICS, type SharedTopic } from '@/social/questions';
+import { createRoom, friendlyError, myGroups, type Group } from '@/social/api';
 import { useSocial } from '@/social/useSocial';
 import { Button } from '@/components/ui';
 
-type RoomTopic = 'mixed' | Exclude<Topic, 'essay'>;
-const TOPICS: [RoomTopic, string][] = [
-  ['mixed', 'מעורב'],
-  ['idioms', 'ניבים'],
-  ['shibbushim', 'שיבושים'],
-  ['spelling', 'כתיב'],
-  ['punctuation', 'פיסוק'],
-];
-
-/**
- * בונה שאלות לחדר מהמאגר המקומי.
- * במשחק משותף: רק תוכן מאומת, ובלי השאלון הרשמי (פרטי) — לפי מדיניות התוכן.
- */
-function buildRoomItems(topic: RoomTopic, count: number): PracticeItem[] {
-  const ctx = { items: {}, showUnverified: false, includeOfficial: false, now: Date.now(), rng: defaultRng };
-  const raw =
-    topic === 'mixed'
-      ? buildSession({ mode: 'sprint' }, ctx)
-      : buildSession({ mode: 'topic', topic, size: count * 2 }, ctx);
-  return shuffle(raw.filter((i) => i.kind === 'choice')).slice(0, count);
-}
+type RoomTopic = SharedTopic;
+const TOPICS = SHARED_TOPICS;
 
 export function CreateRoomPage() {
   const nav = useNavigate();
@@ -39,6 +17,7 @@ export function CreateRoomPage() {
   const [topic, setTopic] = useState<RoomTopic>('mixed');
   const [count, setCount] = useState(10);
   const [seconds, setSeconds] = useState(20);
+  const [mode, setMode] = useState<'classic' | 'survival'>('classic');
   const [groups, setGroups] = useState<Group[]>([]);
   const [groupId, setGroupId] = useState<string | null>(useSocial.getState().activeGroupId);
   const [busy, setBusy] = useState(false);
@@ -58,19 +37,9 @@ export function CreateRoomPage() {
     setBusy(true);
     setErr(null);
     try {
-      const items = buildRoomItems(topic, count);
-      if (items.length < 3) throw new Error('not enough');
-      const questions: RoomQuestion[] = [];
-      const keys: RoomKey[] = [];
-      for (const it of items) {
-        if (it.kind !== 'choice') continue;
-        questions.push({ topic: it.topic, prompt: it.prompt, stem: it.stem ?? null, options: it.options });
-        keys.push({
-          correct: it.correctId,
-          explanation: { text: it.idiom?.meaning ?? it.explanation ?? null, idiom: it.idiom?.text ?? null },
-        });
-      }
-      const room = await createRoom({ topic, seconds, questions, keys, nickname, groupId });
+      const { questions, keys } = buildShared(topic, count);
+      if (questions.length < 3) throw new Error('not enough');
+      const room = await createRoom({ topic, seconds, questions, keys, nickname, groupId, mode });
       nav(`/room/${room.id}`, { replace: true });
     } catch (e) {
       setErr(e instanceof Error && e.message === 'not enough' ? 'אין מספיק שאלות מאומתות בנושא הזה.' : friendlyError(e));
@@ -98,6 +67,16 @@ export function CreateRoomPage() {
               {l}
             </Chip>
           ))}
+        </div>
+      </Field>
+      <Field label="סוג משחק">
+        <div className="flex flex-wrap gap-2">
+          <Chip on={mode === 'classic'} onClick={() => setMode('classic')}>
+            קלאסי
+          </Chip>
+          <Chip on={mode === 'survival'} onClick={() => setMode('survival')}>
+            הישרדות — טעות אחת ובחוץ
+          </Chip>
         </div>
       </Field>
       <Field label="מספר שאלות">

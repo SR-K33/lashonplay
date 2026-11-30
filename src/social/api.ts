@@ -27,8 +27,12 @@ export function friendlyError(e: unknown): string {
   if (/bad username/.test(m)) return 'שם משתמש לא תקין.';
   if (/Invalid login credentials/i.test(m)) return 'שם משתמש או סיסמה שגויים.';
   if (/Password should be at least|weak password/i.test(m)) return 'הסיסמה קצרה מדי — לפחות 6 תווים.';
-  if (/rate limit|too many/i.test(m)) return 'יותר מדי ניסיונות. חכו כמה דקות ונסו שוב.';
-  return 'משהו השתבש. נסו שוב.';
+  if (/already nudged/.test(m)) return 'כבר שלחת לו/לה תזכורת היום.';
+  if (/already played/.test(m)) return 'כבר שיחקת את זה.';
+  if (/expired/.test(m)) return 'פג תוקף האתגר.';
+  if (/eliminated/.test(m)) return 'יצאת מהמשחק — אפשר להמשיך לצפות.';
+  if (/rate limit|too many/i.test(m)) return 'יותר מדי ניסיונות. כדאי לחכות כמה דקות ולנסות שוב.';
+  return 'משהו השתבש. כדאי לנסות שוב.';
 }
 
 /* ===== התחברות בכינוי ===== */
@@ -207,6 +211,7 @@ export interface Room {
   current_index: number;
   question_started_at: string | null;
   created_at: string;
+  mode: 'classic' | 'survival';
 }
 export interface RoomPlayer {
   room_id: string;
@@ -215,6 +220,8 @@ export interface RoomPlayer {
   score: number;
   correct_count: number;
   last_answered_idx: number;
+  streak: number;
+  eliminated: boolean;
 }
 export interface RoomQuestion {
   topic: string;
@@ -227,7 +234,7 @@ export interface RoomKey {
   explanation: { text?: string | null; idiom?: string | null } | null;
 }
 
-export async function createRoom(args: { topic: string; seconds: number; questions: RoomQuestion[]; keys: RoomKey[]; nickname: string; groupId: string | null }) {
+export async function createRoom(args: { topic: string; seconds: number; questions: RoomQuestion[]; keys: RoomKey[]; nickname: string; groupId: string | null; mode?: 'classic' | 'survival' }) {
   const { data, error } = await sb().rpc('create_room', {
     p_topic: args.topic,
     p_seconds: args.seconds,
@@ -235,6 +242,7 @@ export async function createRoom(args: { topic: string; seconds: number; questio
     p_keys: args.keys,
     p_nickname: args.nickname,
     p_group: args.groupId,
+    p_mode: args.mode ?? 'classic',
   });
   if (error) throw error;
   const row = (Array.isArray(data) ? data[0] : data) as { id: string; code: string };
@@ -319,4 +327,117 @@ export function subscribeRoom(roomId: string, onChange: () => void): RealtimeCha
 }
 export function unsubscribe(ch: RealtimeChannel) {
   void supabase?.removeChannel(ch);
+}
+
+/* ===== פיד פעילות ===== */
+export type EventKind = 'joined' | 'idioms' | 'streak' | 'readiness' | 'daily' | 'duel' | 'room_win' | 'nudge';
+export interface FeedEvent {
+  id: number;
+  kind: EventKind;
+  payload: Record<string, unknown>;
+  created_at: string;
+  user_id: string;
+  nickname: string;
+  reactions: Record<string, number>;
+  mine: string[];
+}
+export const REACTIONS = ['👏', '🔥', '💪', '😮'] as const;
+
+export async function groupFeed(groupId: string): Promise<FeedEvent[]> {
+  const { data, error } = await sb().rpc('group_feed', { p_group: groupId, p_limit: 40 });
+  if (error) throw error;
+  return data as FeedEvent[];
+}
+export async function react(eventId: number, emoji: string) {
+  const { error } = await sb().rpc('react', { p_event: eventId, p_emoji: emoji });
+  if (error) throw error;
+}
+export async function nudge(groupId: string, to: string) {
+  const { error } = await sb().rpc('nudge', { p_group: groupId, p_to: to });
+  if (error) throw error;
+}
+export function subscribeGroup(groupId: string, onChange: () => void): RealtimeChannel {
+  return sb()
+    .channel(`group:${groupId}`)
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'group_events', filter: `group_id=eq.${groupId}` }, onChange)
+    .subscribe();
+}
+
+/* ===== אתגר יומי ===== */
+export interface SharedQuestion extends RoomQuestion {}
+export interface DailyState {
+  day: string;
+  questions: SharedQuestion[];
+  result: { correct: number; total: number; ms: number; answers: (string | null)[] } | null;
+  keys: RoomKey[] | null;
+}
+export interface GroupStatus {
+  members: number;
+  today_done: number;
+  group_streak: number;
+  week_xp: number;
+  weekly_goal: number;
+}
+export async function ensureDaily(groupId: string, questions: SharedQuestion[], keys: RoomKey[]): Promise<DailyState> {
+  const { data, error } = await sb().rpc('ensure_daily', { p_group: groupId, p_questions: questions, p_keys: keys });
+  if (error) throw error;
+  return data as DailyState;
+}
+export async function submitDaily(groupId: string, answers: (string | null)[], ms: number): Promise<{ correct: number; total: number; keys: RoomKey[] }> {
+  const { data, error } = await sb().rpc('submit_daily', { p_group: groupId, p_answers: answers, p_ms: Math.round(ms) });
+  if (error) throw error;
+  return data as { correct: number; total: number; keys: RoomKey[] };
+}
+export async function dailyBoard(groupId: string) {
+  const { data, error } = await sb().rpc('daily_board', { p_group: groupId });
+  if (error) throw error;
+  return data as { user_id: string; nickname: string; correct: number; total: number; ms: number; is_me: boolean }[];
+}
+export async function groupStatus(groupId: string): Promise<GroupStatus> {
+  const { data, error } = await sb().rpc('group_status', { p_group: groupId });
+  if (error) throw error;
+  return data as GroupStatus;
+}
+
+/* ===== דו-קרב ===== */
+export interface DuelRow {
+  id: string;
+  group_id: string | null;
+  topic: string;
+  created_at: string;
+  expires_at: string;
+  i_am_challenger: boolean;
+  other_nickname: string;
+  my_correct: number | null;
+  my_ms: number | null;
+  other_correct: number | null;
+  other_ms: number | null;
+  total: number;
+}
+export async function createDuel(opponent: string, groupId: string | null, topic: string, questions: SharedQuestion[], keys: RoomKey[]): Promise<string> {
+  const { data, error } = await sb().rpc('create_duel', { p_opponent: opponent, p_group: groupId, p_topic: topic, p_questions: questions, p_keys: keys });
+  if (error) throw error;
+  return data as string;
+}
+export async function submitDuel(duelId: string, answers: (string | null)[], ms: number): Promise<{ correct: number; total: number; keys: RoomKey[] }> {
+  const { data, error } = await sb().rpc('submit_duel', { p_duel: duelId, p_answers: answers, p_ms: Math.round(ms) });
+  if (error) throw error;
+  return data as { correct: number; total: number; keys: RoomKey[] };
+}
+export async function myDuels(): Promise<DuelRow[]> {
+  const { data, error } = await sb().rpc('my_duels');
+  if (error) throw error;
+  return data as DuelRow[];
+}
+export async function getDuel(duelId: string): Promise<{ id: string; topic: string; questions: SharedQuestion[]; expires_at: string; played: boolean; keys: RoomKey[] | null; my_answers: (string | null)[] | null }> {
+  const { data, error } = await sb().rpc('get_duel', { p_duel: duelId });
+  if (error) throw error;
+  return data as { id: string; topic: string; questions: SharedQuestion[]; expires_at: string; played: boolean; keys: RoomKey[] | null; my_answers: (string | null)[] | null };
+}
+
+/* ===== משחק חי — גרף תשובות ===== */
+export async function roomAnswerStats(roomId: string, idx: number): Promise<Record<string, number>> {
+  const { data, error } = await sb().rpc('room_answer_stats', { p_room: roomId, p_idx: idx });
+  if (error) throw error;
+  return Object.fromEntries((data as { choice: string; n: number }[]).map((r) => [r.choice, r.n]));
 }
