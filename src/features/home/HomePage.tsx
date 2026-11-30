@@ -6,6 +6,7 @@ import { blueprint } from '@/content';
 import { TOPICS, TOPIC_ORDER } from '@/content/topics';
 import { daysUntil } from '@/lib/date';
 import { TodayPlan } from './TodayPlan';
+import { StandingCard } from './StandingCard';
 import { useG } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
 import { mistakeIds, readiness, topicProgress } from '@/engine/progress';
@@ -69,7 +70,7 @@ export function HomePage() {
               <div className="grid h-[74px] w-[74px] place-items-center rounded-full bg-bg">
                 <div className="text-center leading-tight">
                   <div className="font-display text-[1.35rem] font-bold tabular">{Math.round(ready * 100)}%</div>
-                  <div className="text-[0.7rem] text-muted">מוכנות</div>
+                  <div className="text-[0.7rem] text-muted">כיסוי חומר</div>
                 </div>
               </div>
             </Ring>
@@ -89,6 +90,9 @@ export function HomePage() {
 
       {/* התוכנית של היום — מחליפה את יעד ה-XP */}
       <TodayPlan progress={progress} />
+
+      {/* איפה אני עומד — ציון צפוי מסימולציות, לא מ-XP */}
+      <StandingCard />
 
       {/* פעולות מהירות */}
       <SectionTitle>{g(['מה בא לך היום?', 'מה בא לך היום?', 'מה בא לכם היום?'])}</SectionTitle>

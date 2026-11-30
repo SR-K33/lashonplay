@@ -57,6 +57,7 @@ function snapshot() {
     essays: s.essays,
     essayStats: s.essayStats,
     essayLastDay: s.essayLastDay,
+    sims: s.sims,
     sprintBest: s.sprintBest,
     matchBest: s.matchBest,
   };

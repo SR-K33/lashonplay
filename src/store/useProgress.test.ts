@@ -37,6 +37,32 @@ describe('daily activity log', () => {
   });
 });
 
+describe('simulations', () => {
+  beforeEach(() => useProgress.getState().resetAll());
+  it('keeps every simulation and logs it as today’s activity', () => {
+    const rec = { id: 's1', at: 1, kind: 'a' as const, timer: 'off' as const, scores: { idioms: 1 }, partA: 15, answered: 5, seconds: 60, itemIds: ['idiom.001'] };
+    useProgress.getState().addSim(rec);
+    useProgress.getState().addSim({ ...rec, id: 's2', kind: 'full' });
+    const s = useProgress.getState();
+    expect(s.sims.map((x) => x.id)).toEqual(['s1', 's2']);
+    expect(s.day.done).toEqual(['sim:a', 'sim:full']);
+  });
+  it('never stores the same simulation twice', () => {
+    const rec = { id: 'dup', at: 1, kind: 'a' as const, timer: 'off' as const, scores: {}, partA: 0, answered: 0, seconds: 1, itemIds: [] };
+    useProgress.getState().addSim(rec);
+    useProgress.getState().addSim({ ...rec, at: 2 });
+    expect(useProgress.getState().sims).toHaveLength(1);
+  });
+});
+
+describe('persist migration v3 → v4', () => {
+  it('adds an empty simulation list', () => {
+    const s = migrateProgress({ profile: { name: '', addressForm: 'm', onboarded: true }, settings: {}, xp: 7, day: { key: 'x', xp: 0, answers: 0, sessions: 0, done: [] } }, 3);
+    expect(s.sims).toEqual([]);
+    expect(s.xp).toBe(7);
+  });
+});
+
 describe('persist migration v2 → v3', () => {
   it('fills the new fields and keeps existing progress', () => {
     const v2 = {

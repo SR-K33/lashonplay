@@ -65,7 +65,8 @@ export function WritingPad() {
   const ss = String(secs % 60).padStart(2, '0');
 
   // XP ו"חיבור שנכתב" — פעם אחת לכל נושא בביקור, גם אם לוחצים "סיימתי" שוב אחרי עריכה
-  const rewarded = useRef(new Set<string>());
+  // הגעה מסימולציה מלאה: החיבור כבר נספר שם — הבדיקה כאן בלי ספירה ו-XP נוספים
+  const rewarded = useRef(new Set<string>(params.get('from') === 'sim' && params.get('prompt') ? [params.get('prompt')!] : []));
   const finish = () => {
     setRunning(false);
     setReview(true);

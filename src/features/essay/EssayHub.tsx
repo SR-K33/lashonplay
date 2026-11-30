@@ -7,6 +7,7 @@ import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
 import { SourceBadge } from '@/components/SourceBadge';
 import { PageHeader, Pill, SectionTitle } from '@/components/ui';
+import { EssayCounter } from '@/features/home/StandingCard';
 
 export function EssayHub() {
   const g = useG();
@@ -35,6 +36,8 @@ export function EssayHub() {
           </li>
         </ol>
       </div>
+
+      <EssayCounter className="mt-4" />
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <Tool to="/essay/task-words" icon={<Highlighter size={22} />} title="פענוח משימה" sub={g(['סמן בטוש את מילות המשימה', 'סמני בטוש את מילות המשימה', 'סמנו בטוש את מילות המשימה'])} done={stats.taskWords} />

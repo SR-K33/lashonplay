@@ -7,6 +7,7 @@ import { HomePage } from '@/features/home/HomePage';
 import { PracticeHub } from '@/features/practice/PracticeHub';
 import { TopicPage } from '@/features/practice/TopicPage';
 import { SessionPage } from '@/features/session/SessionPage';
+import { SimPage } from '@/features/sim/SimPage';
 import { IdiomsHub } from '@/features/idioms/IdiomsHub';
 import { Flashcards } from '@/features/idioms/Flashcards';
 import { MatchGame } from '@/features/idioms/MatchGame';
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
   { path: '/welcome', element: <Onboarding /> },
   // מסכי משחק במסך מלא (בלי ניווט)
   { path: '/session', element: <Gate><SessionPage /></Gate> },
+  { path: '/sim', element: <Gate><SimPage /></Gate> },
   { path: '/idioms/cards', element: <Gate><Flashcards /></Gate> },
   { path: '/idioms/match', element: <Gate><MatchGame /></Gate> },
   { path: '/essay/task-words', element: <Gate><TaskWordsGame /></Gate> },

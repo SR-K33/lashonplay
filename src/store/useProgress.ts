@@ -8,6 +8,21 @@ import { maxIntervalUntil, updateItem, type ItemState } from '@/engine/srs';
 import type { Confidence } from '@/engine/types';
 import { xpForAnswer } from '@/engine/scoring';
 import type { PlanMinutes } from '@/engine/dailyPlan';
+import type { SimKind, SimTimer } from '@/engine/sim';
+
+/** תוצאה של סימולציה (חלק א' או מלאה) — הבסיס ל"ציון צפוי" */
+export interface SimRecord {
+  id: string;
+  at: number;
+  kind: SimKind;
+  timer: SimTimer;
+  scores: Partial<Record<Topic, number>>;
+  partA: number; // 0–50
+  answered: number;
+  seconds: number;
+  essayPromptId?: string;
+  itemIds: string[]; // conceptId — כדי שהסימולציה הבאה תהיה שונה
+}
 
 export interface Attempt {
   conceptId: string;
@@ -51,6 +66,7 @@ interface State {
   essayStats: { taskWords: number; outlines: number; written: number };
   /** היום שבו נכתב חיבור על זמן לאחרונה */
   essayLastDay: string | null;
+  sims: SimRecord[];
   sprintBest: number;
   matchBest: number | null; // שניות
 }
@@ -65,6 +81,7 @@ interface Actions {
   completeSession: (kind?: string) => void;
   /** סימון פעילות כבוצעה היום בלי XP (למשל חפיסה ריקה — אין מה לתרגל) */
   markDone: (kind: string) => void;
+  addSim: (r: SimRecord) => void;
   setCombo: (n: number) => void;
   setDiagnostic: (scores: Partial<Record<Topic, number>>) => void;
   saveEssay: (d: EssayDraft) => void;
@@ -95,6 +112,7 @@ const initial: State = {
   essays: {},
   essayStats: { taskWords: 0, outlines: 0, written: 0 },
   essayLastDay: null,
+  sims: [],
   sprintBest: 0,
   matchBest: null,
 };
@@ -139,6 +157,10 @@ export const useProgress = create<State & Actions>()(
       addXp: (n) => set((s) => ({ xp: s.xp + n, ...touchDay(s, n) })),
       completeSession: (kind) => set((s) => ({ xp: s.xp + 20, ...touchDay(s, 20, 0, 1, kind) })),
       markDone: (kind) => set((s) => ({ day: touchDay(s, 0, 0, 0, kind).day })),
+      addSim: (r) =>
+        set((s) =>
+          (s.sims ?? []).some((x) => x.id === r.id) ? {} : { sims: [...(s.sims ?? []), r].slice(-50), ...touchDay(s, 0, 0, 0, `sim:${r.kind}`) },
+        ),
       setCombo: (n) => set((s) => ({ bestCombo: Math.max(s.bestCombo, n) })),
       setDiagnostic: (scores) => set({ diagnostic: { at: Date.now(), scores } }),
       saveEssay: (d) => set((s) => ({ essays: { ...s.essays, [d.promptId]: d } })),
@@ -154,7 +176,7 @@ export const useProgress = create<State & Actions>()(
     }),
     {
       name: 'lashonplay-progress',
-      version: 3,
+      version: 4,
       migrate: (persisted, version) => migrateProgress(persisted, version),
     },
   ),
@@ -164,6 +186,7 @@ export const useProgress = create<State & Actions>()(
  * מיגרציות של ה-store השמור.
  * v2: פנייה ברבים הוסרה — מי שבחר "רבים" עובר לזכר (אפשר לשנות בהגדרות).
  * v3: תוכנית יומית — day.done, essayLastDay, settings.planMinutes.
+ * v4: סימולציות — sims.
  */
 export function migrateProgress(persisted: unknown, version: number): State {
   const s = persisted as State;
@@ -175,6 +198,7 @@ export function migrateProgress(persisted: unknown, version: number): State {
     s.essayLastDay = s.essayLastDay ?? null;
     s.settings = { ...initial.settings, ...s.settings, planMinutes: s.settings?.planMinutes ?? 20 };
   }
+  if (version < 4 && s) s.sims = s.sims ?? [];
   return s;
 }
 
