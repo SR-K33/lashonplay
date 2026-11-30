@@ -20,7 +20,9 @@ import { Onboarding } from '@/features/onboarding/Onboarding';
 import { FriendsPage } from '@/features/social/FriendsPage';
 import { CreateRoomPage } from '@/features/social/CreateRoomPage';
 import { RoomPage } from '@/features/social/RoomPage';
-import { useProgressReporter } from '@/social/useSocial';
+import { GroupPage } from '@/features/social/GroupPage';
+import { AccountPage } from '@/features/social/AccountPage';
+import { useProgressReporter, useProgressSync } from '@/social/useSocial';
 
 function Gate({ children }: { children: React.ReactNode }) {
   const onboarded = useProgress((s) => s.profile.onboarded);
@@ -38,6 +40,8 @@ const router = createBrowserRouter([
   { path: '/essay/write', element: <Gate><WritingPad /></Gate> },
   { path: '/play/new', element: <Gate><CreateRoomPage /></Gate> },
   { path: '/room/:id', element: <Gate><RoomPage /></Gate> },
+  { path: '/group/:id', element: <Gate><GroupPage /></Gate> },
+  { path: '/account', element: <AccountPage /> },
   {
     path: '/',
     element: <Gate><AppLayout /></Gate>,
@@ -76,6 +80,7 @@ function ThemeSync() {
 
 function Reporter() {
   useProgressReporter();
+  useProgressSync();
   return null;
 }
 

@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { socialEnabled } from '@/social/api';
+import { signOutAndClear, useSocial } from '@/social/useSocial';
 import clsx from 'clsx';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { contentVersion, hasOfficialPack, idioms } from '@/content';
@@ -140,6 +142,9 @@ export function ProgressPage() {
         {hasOfficialPack && <Toggle label="לכלול את השאלון הרשמי (זמין מקומית בלבד)" on={s.settings.includeOfficial} onChange={(v) => s.setSettings({ includeOfficial: v })} />}
       </div>
 
+      <SectionTitle>חשבון</SectionTitle>
+      <AccountSection />
+
       <SectionTitle>על התוכן</SectionTitle>
       <div className="card p-5 text-[0.95rem]">
         <p>
@@ -170,6 +175,66 @@ export function ProgressPage() {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function AccountSection() {
+  const nav = useNavigate();
+  const username = useSocial((s) => s.username);
+  const nickname = useSocial((s) => s.nickname);
+  const userId = useSocial((s) => s.userId);
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (!socialEnabled) return null;
+  if (!userId || !username) {
+    return (
+      <div className="card p-5 text-[0.95rem]">
+        <p>{userId ? 'נכנסת עם כינוי בלבד — ההתקדמות קשורה לדפדפן הזה.' : 'אין חשבון מחובר — ההתקדמות שמורה רק במכשיר הזה.'}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link to={userId ? '/friends' : '/account'} className="inline-flex min-h-11 items-center rounded-[12px] bg-primary px-4 font-semibold text-primary-ink">
+            {userId ? 'שמירת חשבון' : 'יצירת חשבון'}
+          </Link>
+          {!userId && (
+            <Link to="/account?mode=login" className="inline-flex min-h-11 items-center rounded-[12px] border border-line px-4 font-semibold">
+              התחברות
+            </Link>
+          )}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="card p-5 text-[0.95rem]">
+      <p>
+        מחובר/ת: <b>{nickname}</b> · <bdi dir="ltr">@{username}</bdi>
+      </p>
+      <p className="mt-1 text-muted">ההתקדמות נשמרת בשרת אוטומטית וחוזרת בכל התחברות.</p>
+      {!confirm ? (
+        <Button variant="secondary" size="md" className="mt-3" onClick={() => setConfirm(true)}>
+          יציאה מהחשבון
+        </Button>
+      ) : (
+        <div className="mt-3">
+          <p className="text-[0.9rem]">ההתקדמות תישמר בשרת והמכשיר יתנקה. כדי לחזור — שם משתמש וסיסמה.</p>
+          <div className="mt-2 flex gap-2">
+            <Button
+              size="md"
+              disabled={busy}
+              onClick={async () => {
+                setBusy(true);
+                await signOutAndClear();
+                nav('/welcome', { replace: true });
+              }}
+            >
+              {busy ? 'שומר…' : 'כן, לצאת'}
+            </Button>
+            <Button size="md" variant="secondary" onClick={() => setConfirm(false)}>
+              ביטול
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

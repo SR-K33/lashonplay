@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import clsx from 'clsx';
 import { ArrowLeft } from 'lucide-react';
@@ -68,6 +68,9 @@ export function Onboarding() {
         <Button variant="secondary" onClick={() => start(false)}>
           {pick(form, ['דלג — ישר לתרגול', 'דלגי — ישר לתרגול', 'דלגו — ישר לתרגול'])}
         </Button>
+        <Link to="/account?mode=login" className="mt-1 text-center font-semibold text-primary underline-offset-4 hover:underline">
+          כבר יש לי חשבון — התחברות
+        </Link>
       </div>
     </div>
   );

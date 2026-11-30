@@ -1,4 +1,5 @@
 import { createClient, type RealtimeChannel, type SupabaseClient } from '@supabase/supabase-js';
+import { usernameToEmail } from './username';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
@@ -22,6 +23,11 @@ export function friendlyError(e: unknown): string {
   if (/time is up|question closed/.test(m)) return 'הזמן לשאלה הזו נגמר.';
   if (/Anonymous sign-ins are disabled/i.test(m)) return 'כניסה עם כינוי עדיין לא הופעלה בשרת.';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'אין חיבור לשרת. בדקו את האינטרנט.';
+  if (/username taken/.test(m)) return 'שם המשתמש הזה כבר תפוס.';
+  if (/bad username/.test(m)) return 'שם משתמש לא תקין.';
+  if (/Invalid login credentials/i.test(m)) return 'שם משתמש או סיסמה שגויים.';
+  if (/Password should be at least|weak password/i.test(m)) return 'הסיסמה קצרה מדי — לפחות 6 תווים.';
+  if (/rate limit|too many/i.test(m)) return 'יותר מדי ניסיונות. חכו כמה דקות ונסו שוב.';
   return 'משהו השתבש. נסו שוב.';
 }
 
@@ -32,26 +38,89 @@ export async function currentUserId(): Promise<string | null> {
   return data.session?.user.id ?? null;
 }
 
-export async function signInWithNickname(nickname: string): Promise<string> {
+/* ===== חשבון: שם משתמש + סיסמה ===== */
+export async function isAnonymousSession(): Promise<boolean> {
+  if (!supabase) return false;
+  const { data } = await supabase.auth.getSession();
+  return !!data.session?.user.is_anonymous;
+}
+
+export async function usernameAvailable(username: string): Promise<boolean> {
+  const { data, error } = await sb().rpc('username_available', { p_username: username });
+  if (error) throw error;
+  return data as boolean;
+}
+
+/**
+ * יצירת חשבון. אם יש כבר כניסה בכינוי (אנונימית) — ממירים אותה לחשבון ושומרים את כל מה שהיה.
+ */
+export async function createAccount(username: string, password: string, nickname: string): Promise<string> {
   const c = sb();
-  let uid = await currentUserId();
-  if (!uid) {
-    const { data, error } = await c.auth.signInAnonymously();
+  if (!(await usernameAvailable(username))) throw new Error('username taken');
+  const email = usernameToEmail(username);
+  const { data: s } = await c.auth.getSession();
+  let uid: string;
+  if (s.session?.user.is_anonymous) {
+    const { data, error } = await c.auth.updateUser({ email, password });
     if (error) throw error;
+    uid = data.user.id;
+  } else {
+    if (s.session) await c.auth.signOut();
+    const { data, error } = await c.auth.signUp({ email, password });
+    if (error) throw error;
+    if (!data.session) throw new Error('signup needs confirmation');
     uid = data.user!.id;
   }
-  const { error } = await c.rpc('upsert_profile', { p_nickname: nickname });
+  const { error } = await c.rpc('set_username', { p_username: username, p_nickname: nickname });
   if (error) throw error;
   return uid;
 }
 
-export async function reportProgress(p: { delta: number; total: number; streak: number; idioms: number; accuracy: number | null }) {
+export async function signInAccount(username: string, password: string): Promise<{ uid: string; nickname: string }> {
+  const c = sb();
+  const { data: s } = await c.auth.getSession();
+  if (s.session) await c.auth.signOut();
+  const { data, error } = await c.auth.signInWithPassword({ email: usernameToEmail(username), password });
+  if (error) throw error;
+  const uid = data.user.id;
+  const { data: p } = await c.from('profiles').select('nickname').eq('id', uid).single();
+  return { uid, nickname: (p as { nickname: string } | null)?.nickname ?? username };
+}
+
+export async function signOutAccount() {
+  await supabase?.auth.signOut();
+}
+
+/* ===== סנכרון התקדמות ===== */
+export async function pullProgress(uid: string): Promise<{ data: unknown; xp: number; updated_at: string } | null> {
+  const { data, error } = await sb().from('user_progress').select('data,xp,updated_at').eq('user_id', uid).maybeSingle();
+  if (error) throw error;
+  return data as { data: unknown; xp: number; updated_at: string } | null;
+}
+export async function pushProgress(uid: string, data: unknown, xp: number) {
+  const { error } = await sb()
+    .from('user_progress')
+    .upsert({ user_id: uid, data, xp, updated_at: new Date().toISOString() });
+  if (error) throw error;
+}
+
+export async function reportProgress(p: {
+  delta: number;
+  total: number;
+  streak: number;
+  idioms: number;
+  accuracy: number | null;
+  topics: Record<string, number>;
+  readiness: number;
+}) {
   const { error } = await sb().rpc('report_progress', {
     p_xp_delta: Math.max(0, Math.round(p.delta)),
     p_total_xp: Math.round(p.total),
     p_streak: p.streak,
     p_idioms_mastered: p.idioms,
     p_accuracy: p.accuracy,
+    p_topics: p.topics,
+    p_readiness: p.readiness,
   });
   if (error) throw error;
 }
@@ -71,7 +140,25 @@ export interface LeaderRow {
   streak: number;
   idioms_mastered: number;
   accuracy: number | null;
+  topic_progress: Record<string, number> | null;
+  readiness: number | null;
+  last_active_at: string | null;
+  is_owner: boolean;
   is_me: boolean;
+}
+
+/** חדרים פעילים בקבוצה (כל חבר רואה אותם) */
+export async function groupActiveRooms(groupId: string): Promise<(Room & { players: number })[]> {
+  const since = new Date(Date.now() - 6 * 3600_000).toISOString();
+  const { data, error } = await sb()
+    .from('rooms')
+    .select('*, room_players(count)')
+    .eq('group_id', groupId)
+    .neq('status', 'finished')
+    .gte('created_at', since)
+    .order('created_at', { ascending: false });
+  if (error) throw error;
+  return (data as (Room & { room_players: { count: number }[] })[]).map((r) => ({ ...r, players: r.room_players[0]?.count ?? 0 }));
 }
 
 export async function myGroups(): Promise<Group[]> {
