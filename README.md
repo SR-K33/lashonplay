@@ -7,6 +7,21 @@
 
 🔗 **באוויר:** https://lashonplay.vercel.app
 
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/01-home.jpg" width="250" alt="דף הבית: ספירה לאחור למבחן, מוכנות, יעד יומי ותזכורות לאתגר ולדו־קרב"><br><sub>דף הבית — מוכנות, יעד יומי ותזכורות</sub></td>
+    <td align="center"><img src="docs/screenshots/04-practice.jpg" width="250" alt="שאלת תרגול עם משוב, הסבר, כלל ומקור"><br><sub>תרגול — משוב מיידי עם כלל ומקור</sub></td>
+    <td align="center"><img src="docs/screenshots/05-idiom-card-dark.jpg" width="250" alt="כרטיסיית ניב במצב כהה: פירוש, דוגמה וטיפ לזכירה"><br><sub>כרטיסיית ניב — פירוש, דוגמה וטיפ (מצב כהה)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/02-group.jpg" width="250" alt="עמוד קבוצה: יעד שבועי, אתגר יומי ודו־קרב"><br><sub>קבוצת לימוד — יעד שבועי ואתגר יומי</sub></td>
+    <td align="center"><img src="docs/screenshots/03-group-progress.jpg" width="250" alt="התקדמות כל חבר בקבוצה לפי נושא"><br><sub>התקדמות כל חבר לפי נושא</sub></td>
+    <td align="center"><img src="docs/screenshots/06-live-reveal-dark.jpg" width="250" alt="משחק חי: חשיפת תשובה עם גרף בחירות וטבלת ניקוד"><br><sub>משחק חי — גרף תשובות וניקוד (מצב כהה)</sub></td>
+  </tr>
+</table>
+
+<sub>צילומי המסך עם נתוני הדגמה (שמות בדויים).</sub>
+
 ## מה יש בפנים
 
 - **תרגול אישי מותאם** — חזרה מרווחת (SRS) שמשקללת גם את רמת הביטחון בתשובה ונדחסת עד יום המבחן; מחברת טעויות; מבחן מיפוי.

@@ -208,7 +208,7 @@ function AccountSection() {
   return (
     <div className="card p-5 text-[0.95rem]">
       <p>
-        מחובר/ת: <b>{nickname}</b> · <bdi dir="ltr">@{username}</bdi>
+        החשבון: <b>{nickname}</b> · <bdi dir="ltr">@{username}</bdi>
       </p>
       <p className="mt-1 text-muted">ההתקדמות נשמרת בשרת אוטומטית וחוזרת בכל התחברות.</p>
       {!confirm ? (

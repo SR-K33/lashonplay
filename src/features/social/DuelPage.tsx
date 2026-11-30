@@ -107,7 +107,7 @@ export function DuelPage() {
                   </bdi>{' '}
                   נכונות
                 </p>
-                <p className="mt-1 text-muted">מחכים ש{row.other_nickname} ישחק/תשחק — התוצאה תופיע כאן ובפיד הקבוצה.</p>
+                <p className="mt-1 text-muted">מחכים לתור של {row.other_nickname} — התוצאה תופיע כאן ובפיד הקבוצה.</p>
               </>
             )}
           </motion.div>

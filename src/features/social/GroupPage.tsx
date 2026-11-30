@@ -40,17 +40,17 @@ function daysLabel(n: number): string {
   return n === 0 ? 'אין רצף' : n === 1 ? 'יום אחד' : n === 2 ? 'יומיים' : `${n} ימים`;
 }
 function lastActive(iso: string | null): string {
-  if (!iso) return 'עוד לא תרגל/ה';
-  if (new Date().toDateString() === new Date(iso).toDateString()) return 'תרגל/ה היום';
+  if (!iso) return 'עוד בלי תרגול';
+  if (new Date().toDateString() === new Date(iso).toDateString()) return 'תרגול היום ✓';
   const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
   return d <= 1 ? 'אתמול' : `לפני ${d} ימים`;
 }
 const TOPIC_CHAMPION: Record<Topic, string> = {
-  idioms: 'אלוף/ת הניבים',
-  shibbushim: 'אלוף/ת השיבושים',
-  spelling: 'אלוף/ת הכתיב',
-  punctuation: 'אלוף/ת הפיסוק',
-  essay: 'אלוף/ת החיבור',
+  idioms: 'מקום ראשון בניבים',
+  shibbushim: 'מקום ראשון בשיבושים',
+  spelling: 'מקום ראשון בכתיב',
+  punctuation: 'מקום ראשון בפיסוק',
+  essay: 'מקום ראשון בחיבור',
 };
 
 export function GroupPage() {
@@ -360,7 +360,7 @@ export function GroupPage() {
                 </Ring>
                 <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-1.5 truncate font-display text-[1.05rem] font-bold">
-                    {r.is_owner && <Crown size={15} className="text-warning" aria-label="פתח/ה את הקבוצה" />}
+                    {r.is_owner && <Crown size={15} className="text-warning" aria-label="בעלי הקבוצה" />}
                     {r.nickname} {r.is_me && <span className="text-[0.8rem] font-normal text-muted">({g(['אתה', 'את'])})</span>}
                   </p>
                   <p className="flex flex-wrap gap-x-3 text-[0.8rem] text-muted">

@@ -27,7 +27,7 @@ export function friendlyError(e: unknown): string {
   if (/bad username/.test(m)) return 'שם משתמש לא תקין.';
   if (/Invalid login credentials/i.test(m)) return 'שם משתמש או סיסמה שגויים.';
   if (/Password should be at least|weak password/i.test(m)) return 'הסיסמה קצרה מדי — לפחות 6 תווים.';
-  if (/already nudged/.test(m)) return 'כבר שלחת לו/לה תזכורת היום.';
+  if (/already nudged/.test(m)) return 'כבר נשלחה תזכורת היום.';
   if (/already played/.test(m)) return 'כבר שיחקת את זה.';
   if (/expired/.test(m)) return 'פג תוקף האתגר.';
   if (/eliminated/.test(m)) return 'יצאת מהמשחק — אפשר להמשיך לצפות.';
