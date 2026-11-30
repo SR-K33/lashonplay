@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft, ChevronDown, Highlighter, Link2, ListOrdered, NotebookPen } from 'lucide-react';
 import clsx from 'clsx';
-import { essayBank } from '@/content';
+import { essayBank, officialEssayPrompts } from '@/content';
 import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
 import { SourceBadge } from '@/components/SourceBadge';
@@ -38,7 +38,7 @@ export function EssayHub() {
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <Tool to="/essay/task-words" icon={<Highlighter size={22} />} title="פענוח משימה" sub={g(['סמן בטוש את מילות המשימה', 'סמני בטוש את מילות המשימה', 'סמנו בטוש את מילות המשימה'])} done={stats.taskWords} />
-        <Tool to="/essay/outline" icon={<ListOrdered size={22} />} title="בונה שלד" sub="סדרו פסקאות לחיבור הגיוני" done={stats.outlines} />
+        <Tool to="/essay/outline" icon={<ListOrdered size={22} />} title="בונה שלד" sub={g(['סדר פסקאות לחיבור הגיוני', 'סדרי פסקאות לחיבור הגיוני', 'סדרו פסקאות לחיבור הגיוני'])} done={stats.outlines} />
         <Tool to="/session?mode=connectives" icon={<Link2 size={22} />} title="מילות קישור" sub={`${essayBank.connectives.length} מילים לפי סוג הקשר`} />
         <Tool to="/essay/write" icon={<NotebookPen size={22} />} title="כתיבה על זמן" sub="טיימר, מונה מילים ובדיקה עצמית" done={stats.written} />
       </div>
@@ -78,7 +78,7 @@ export function EssayHub() {
           <SectionTitle>הטיוטות שלי</SectionTitle>
           <ul className="space-y-2">
             {Object.values(essays).map((e) => {
-              const p = essayBank.prompts.find((x) => x.id === e.promptId);
+              const p = [...officialEssayPrompts, ...essayBank.prompts].find((x) => x.id === e.promptId);
               const words = e.text.trim() ? e.text.trim().split(/\s+/).length : 0;
               return (
                 <li key={e.promptId}>

@@ -11,6 +11,7 @@ import { idiomItem } from './idioms';
 import { shuffle, type Rng } from './random';
 import { isDue, type ItemState } from './srs';
 import type { PracticeItem, SessionMode } from './types';
+import { connectiveLabel } from './connectives';
 
 export interface BuildCtx {
   items: Record<string, ItemState>;
@@ -183,7 +184,7 @@ function connectiveItems(n: number, ctx: BuildCtx): PracticeItem[] {
         subtopic: 'connectives',
         kind: 'choice' as const,
         prompt: 'איזה קשר לוגי מבטאת מילת הקישור?',
-        stem: c.word,
+        stem: connectiveLabel(c.word),
         options: shuffle(
           [c.relation, ...others].map((r) => ({ id: r, text: r })),
           ctx.rng,

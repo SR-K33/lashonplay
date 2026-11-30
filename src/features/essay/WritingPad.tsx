@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import clsx from 'clsx';
-import { Check, Pause, Play, X } from 'lucide-react';
+import { AlertTriangle, Check, Pause, Play, X } from 'lucide-react';
+import { connectiveLabel, findConnectives } from '@/engine/connectives';
 import { essayBank, officialEssayPrompts } from '@/content';
 import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
@@ -63,14 +64,48 @@ export function WritingPad() {
   const mm = String(Math.floor(secs / 60)).padStart(2, '0');
   const ss = String(secs % 60).padStart(2, '0');
 
+  // XP ו"חיבור שנכתב" — פעם אחת לכל נושא בביקור, גם אם לוחצים "סיימתי" שוב אחרי עריכה
+  const rewarded = useRef(new Set<string>());
   const finish = () => {
     setRunning(false);
     setReview(true);
-    if (words >= 200) {
+    if (words >= 200 && !rewarded.current.has(promptId)) {
+      rewarded.current.add(promptId);
       bump('written');
       addXp(50);
     }
   };
+
+  // בדיקות אוטומטיות — מבנה בלבד (אורך, פסקאות, מילות קישור), לא תוכן
+  const usedConnectives = useMemo(() => findConnectives(text, essayBank.connectives), [text]);
+  const relations = new Set(usedConnectives.map((c) => c.relation));
+  const autoChecks: { ok: boolean; title: string; detail: string }[] = [
+    {
+      ok: pages >= 1.5 && pages <= 2.2,
+      title: 'אורך',
+      detail:
+        pages < 1.5
+          ? `~${pages.toFixed(1)} עמודים — היעד הרשמי עמוד וחצי עד שני עמודים (כ־${Math.round(1.5 * WORDS_PER_PAGE)}–${2 * WORDS_PER_PAGE} מילים לפי ההערכה שלנו). חסרות כ־${Math.max(0, Math.round(1.5 * WORDS_PER_PAGE) - words)} מילים.`
+          : pages > 2.2
+            ? `~${pages.toFixed(1)} עמודים — יותר מהיעד (עד שני עמודים). כדאי לקצר.`
+            : `~${pages.toFixed(1)} עמודים — בטווח היעד.`,
+    },
+    {
+      ok: paragraphs >= 4,
+      title: 'פסקאות',
+      detail:
+        paragraphs >= 4
+          ? `${paragraphs} פסקאות — יש מקום לפתיחה, לפחות שתי פסקאות גוף וסיום.`
+          : `${paragraphs === 1 ? 'פסקה אחת' : `${paragraphs} פסקאות`} — מומלץ לפחות 4: פתיחה, פסקת גוף לכל רעיון, וסיום. בין פסקאות משאירים שורה ריקה.`,
+    },
+    {
+      ok: usedConnectives.length >= 4 && relations.size >= 2,
+      title: 'מילות קישור',
+      detail: usedConnectives.length
+        ? `${usedConnectives.length} מילות קישור מ־${relations.size} סוגי קשר${usedConnectives.length < 4 || relations.size < 2 ? ' — כדאי לגוון ולקשר בין כל הפסקאות.' : '.'}`
+        : 'לא נמצאו מילות קישור מהרשימה. הן מראות את הקשר בין הרעיונות (סיבה, ניגוד, מסקנה...).',
+    },
+  ];
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 pb-8">
@@ -128,7 +163,7 @@ export function WritingPad() {
           <div className="text-muted">פסקאות</div>
         </div>
         <div className="card p-2">
-          <div className="font-display text-[1.2rem] font-bold tabular">~{pages.toFixed(1)}</div>
+          <div className="font-display text-[1.2rem] font-bold tabular"><bdi dir="ltr">~{pages.toFixed(1)}</bdi></div>
           <div className="text-muted">עמודים*</div>
         </div>
       </div>
@@ -142,7 +177,48 @@ export function WritingPad() {
           <Check size={19} /> סיימתי — לבדיקה עצמית
         </Button>
       ) : (
-        <div className="card mt-5 p-4">
+        <div className="mt-5 space-y-3">
+        <div className="card p-4">
+          <p className="font-display text-[1.1rem] font-bold">בדיקה אוטומטית</p>
+          <p className="text-[0.85rem] text-muted">בודקת מבנה בלבד — לא את התוכן ולא את הלשון.</p>
+          <ul className="mt-3 space-y-3">
+            {autoChecks.map((c) => (
+              <li key={c.title} className="flex items-start gap-3">
+                <span
+                  className={clsx('mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full', c.ok ? 'bg-correct text-white' : 'bg-warning text-bg')}
+                  aria-label={c.ok ? 'תקין' : 'כדאי לשפר'}
+                >
+                  {c.ok ? <Check size={15} /> : <AlertTriangle size={14} />}
+                </span>
+                <span>
+                  <b>{c.title}:</b> {c.detail}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {usedConnectives.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="מילות הקישור שנמצאו">
+              {usedConnectives.map((c) => (
+                <li key={c.id} className="rounded-full bg-surface-2 px-2.5 py-0.5 text-[0.85rem]">
+                  {connectiveLabel(c.word)} <span className="text-muted">· {c.relation}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {prompt && prompt.taskWords.length > 0 && (
+            <div className="mt-4 border-t border-line pt-3">
+              <p className="font-semibold">{g(['ודא שענית על כל מילות המשימה:', 'ודאי שענית על כל מילות המשימה:', 'ודאו שעניתם על כל מילות המשימה:'])}</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {prompt.taskWords.map((w) => (
+                  <li key={w} className="rounded-[8px] bg-marker px-2 py-0.5 font-semibold text-marker-ink">
+                    {w}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+        <div className="card p-4">
           <p className="font-display text-[1.1rem] font-bold">בדיקה עצמית</p>
           <p className="text-[0.9rem] text-muted">{g(['סמן כל מה שמתקיים בחיבור שלך.', 'סמני כל מה שמתקיים בחיבור שלך.', 'סמנו כל מה שמתקיים בחיבור שלכם.'])} הרשימה מבוססת על הנחיות הכתיבה הרשמיות.</p>
           <ul className="mt-3 space-y-1">
@@ -176,6 +252,7 @@ export function WritingPad() {
           <Button variant="secondary" className="mt-3 w-full" onClick={() => setReview(false)}>
             חזרה לעריכה
           </Button>
+        </div>
         </div>
       )}
     </div>

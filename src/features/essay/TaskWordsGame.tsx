@@ -113,16 +113,43 @@ export function TaskWordsGame() {
                   !checked && on && 'bg-marker text-marker-ink',
                   !checked && !on && 'hover:bg-surface-2',
                   checked && isT && on && 'bg-marker text-marker-ink',
-                  checked && isT && !on && 'bg-[color-mix(in_srgb,var(--marker)_45%,transparent)] underline decoration-dashed decoration-2 underline-offset-4',
-                  checked && !isT && on && 'text-wrong line-through',
+                  checked && isT && !on && 'bg-correct-soft font-semibold text-correct outline-2 outline-offset-1 outline-correct outline-dashed',
+                  checked && !isT && on && 'text-wrong line-through decoration-2',
                 )}
+                aria-label={checked ? `${tk.t}${isT && on ? ' — סימנת נכון' : isT ? ' — מילת משימה שפוספסה' : on ? ' — לא מילת משימה' : ''}` : undefined}
               >
                 {tk.t}
               </button>
             );
           })}
         </p>
+        {checked && (
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-3 text-[0.85rem] text-muted" aria-label="מקרא">
+            <li className="flex items-center gap-1.5">
+              <span className="rounded-[4px] bg-marker px-1 text-marker-ink">מילה</span> סימנת נכון
+            </li>
+            <li className="flex items-center gap-1.5">
+              <span className="rounded-[4px] bg-correct-soft px-1 font-semibold text-correct outline-2 outline-offset-1 outline-correct outline-dashed">מילה</span> היה צריך לסמן
+            </li>
+            <li className="flex items-center gap-1.5">
+              <span className="text-wrong line-through decoration-2">מילה</span> לא מילת משימה
+            </li>
+          </ul>
+        )}
       </div>
+
+      {checked && (
+        <div className="card mt-3 p-4">
+          <p className="font-display font-semibold">מילות המשימה בנושא הזה</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {prompt.taskWords.map((w) => (
+              <li key={w} className="rounded-[8px] bg-marker px-2 py-0.5 font-semibold text-marker-ink">
+                {w}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {!checked ? (
         <Button className="mt-5 w-full" disabled={marked.size === 0} onClick={check}>
@@ -132,7 +159,7 @@ export function TaskWordsGame() {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-5 space-y-3">
           <div className="card p-4">
             <p className="font-display text-[1.1rem] font-bold">
-              {score >= 0.9 ? 'פענוח מדויק!' : score >= 0.5 ? g(['כמעט — שים לב לחלקים המקווקווים', 'כמעט — שימי לב לחלקים המקווקווים', 'כמעט — שימו לב לחלקים המקווקווים']) : 'פספסת חלק מהמשימה'}
+              {score >= 0.9 ? 'פענוח מדויק!' : score >= 0.5 ? g(['כמעט — שים לב למילים במסגרת הירוקה', 'כמעט — שימי לב למילים במסגרת הירוקה', 'כמעט — שימו לב למילים במסגרת הירוקה']) : 'פספסת חלק מהמשימה — המילים במסגרת הירוקה'}
             </p>
             <p className="mt-1 text-[0.95rem] text-muted">
               סימנת נכון <bdi>{hits}</bdi> מתוך <bdi>{target.size}</bdi> מילות משימה{extra ? ` · ${extra} מילים מיותרות` : ''}
