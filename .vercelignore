@@ -1,0 +1,6 @@
+# לעולם לא עולים ל-Vercel: חומרי מקור וטקסט רשמי מילולי
+materials/
+content/private/
+content/research/_*.txt
+*.pdf
+.env.local
