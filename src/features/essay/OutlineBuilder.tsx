@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import clsx from 'clsx';
-import { RotateCcw, Undo2, X } from 'lucide-react';
+import { MoveVertical, RotateCcw, Undo2, X } from 'lucide-react';
+import { gradeOutline } from '@/engine/outline';
 import { essayBank } from '@/content';
 import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
@@ -22,22 +23,29 @@ export function OutlineBuilder() {
   const cards = useMemo(() => (exercise ? shuffle(exercise.cards) : []), [exercise]);
   const [order, setOrder] = useState<string[]>([]);
   const [checked, setChecked] = useState(false);
+  const [view, setView] = useState<'mine' | 'correct'>('mine');
 
   if (!exercise) return <p className="p-10 text-center">אין תרגילים זמינים.</p>;
   const prompt = essayBank.prompts.find((p) => p.id === exercise.promptId);
   const byId = new Map(exercise.cards.map((c) => [c.id, c]));
-  const correctCount = order.filter((id, i) => exercise.correctOrder[i] === id).length;
+  const grade = gradeOutline(order, exercise.correctOrder);
+  const myPos = new Map(order.map((id, i) => [id, i + 1]));
+  const total = exercise.correctOrder.length;
+  const moves = grade.toMove.length;
 
   const check = () => {
     setChecked(true);
+    setView('mine');
     bump('outlines');
-    addXp(correctCount === exercise.correctOrder.length ? 25 : 10);
+    addXp(grade.perfect ? 25 : 10);
   };
   const reset = (next = false) => {
     if (next) setEx((x) => x + 1);
     setOrder([]);
     setChecked(false);
+    setView('mine');
   };
+  const shown = checked && view === 'correct' ? exercise.correctOrder : order;
 
   return (
     <div className="mx-auto min-h-dvh max-w-2xl px-4 pb-12">
@@ -61,11 +69,44 @@ export function OutlineBuilder() {
         ])}
       </p>
 
-      {/* הסדר שנבנה */}
+      {/* אחרי בדיקה: סיכום + מעבר בין הסדר שלי לסדר הנכון */}
+      {checked && (
+        <div className="mt-3 space-y-3">
+          <div className="card p-4" role="status">
+            <p className="font-display text-[1.1rem] font-bold">
+              {grade.perfect ? 'שלד מושלם! 🎉' : `${grade.inOrder.size} מתוך ${total} פסקאות בסדר הנכון`}
+            </p>
+            {!grade.perfect && (
+              <p className="mt-1 text-[0.95rem] text-muted">
+                כדי לתקן מספיק להזיז {moves === 1 ? 'פסקה אחת' : `${moves} פסקאות`} — {moves === 1 ? 'היא מסומנת' : 'הן מסומנות'} באדום, עם המקום הנכון.
+              </p>
+            )}
+          </div>
+          {!grade.perfect && (
+            <div role="tablist" aria-label="תצוגת הסדר" className="grid grid-cols-2 gap-1 rounded-[14px] bg-surface-2 p-1">
+              {(['mine', 'correct'] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  role="tab"
+                  aria-selected={view === v}
+                  onClick={() => setView(v)}
+                  className={clsx('min-h-11 rounded-[10px] font-semibold transition-colors', view === v ? 'bg-surface shadow-sm' : 'text-muted')}
+                >
+                  {v === 'mine' ? 'הסדר שלי' : 'הסדר הנכון'}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* הסדר שנבנה / הסדר הנכון */}
       <ol className="mt-3 space-y-2">
-        {order.map((id, i) => {
+        {shown.map((id, i) => {
           const c = byId.get(id)!;
-          const ok = exercise.correctOrder[i] === id;
+          const showingCorrect = checked && view === 'correct';
+          const misplaced = checked && !grade.inOrder.has(id);
           return (
             <motion.li
               layout
@@ -73,12 +114,21 @@ export function OutlineBuilder() {
               className={clsx(
                 'flex items-start gap-3 rounded-[14px] border-2 p-3',
                 !checked && 'border-primary bg-[color-mix(in_srgb,var(--primary)_6%,var(--surface))]',
-                checked && ok && 'border-correct bg-correct-soft',
-                checked && !ok && 'border-wrong bg-wrong-soft',
+                checked && !showingCorrect && !misplaced && 'border-correct bg-correct-soft',
+                checked && !showingCorrect && misplaced && 'border-wrong bg-wrong-soft',
+                showingCorrect && 'border-line bg-surface',
               )}
             >
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink font-display text-[0.85rem] font-bold text-bg">{i + 1}</span>
               <div className="flex-1">
+                {checked && !showingCorrect && misplaced && (
+                  <p className="mb-1 inline-flex items-center gap-1 rounded-full bg-wrong px-2.5 py-0.5 text-[0.8rem] font-bold text-white">
+                    <MoveVertical size={14} aria-hidden /> המקום הנכון: {grade.correctPos.get(id)}
+                  </p>
+                )}
+                {showingCorrect && misplaced && (
+                  <p className="mb-1 inline-flex rounded-full bg-wrong-soft px-2.5 py-0.5 text-[0.8rem] font-semibold text-wrong">אצלך במקום {myPos.get(id)}</p>
+                )}
                 <p>{c.text}</p>
                 {checked && (
                   <p className="mt-1 text-[0.85rem] text-muted">
@@ -116,9 +166,6 @@ export function OutlineBuilder() {
         </Button>
       ) : (
         <div className="mt-5 space-y-3">
-          <p className="card p-4 font-display text-[1.1rem] font-bold">
-            {correctCount === exercise.correctOrder.length ? 'שלד מושלם! ' : `${correctCount} מתוך ${exercise.correctOrder.length} במקום הנכון.`}
-          </p>
           <p className="text-[0.85rem] text-muted">תרגיל מקורי שנכתב לאפליקציה (טרם אומת מול מקור).</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Button onClick={() => reset(true)}>תרגיל הבא</Button>
