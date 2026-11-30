@@ -7,6 +7,7 @@ import { masteryOf } from '@/engine/srs';
 import { readiness, topicProgress } from '@/engine/progress';
 import { streakAlive, useProgress } from '@/store/useProgress';
 import { pullProgress, pushProgress, reportProgress, signOutAccount, socialEnabled } from './api';
+import { mergeProgress, type ProgressSnapshot } from './mergeProgress';
 
 interface SocialState {
   userId: string | null;
@@ -41,7 +42,7 @@ export const useSocial = create<SocialState>()(
 /* ===== סנכרון ההתקדמות המלאה ===== */
 
 /** מה נשמר בשרת — כל מצב הלמידה (בלי פעולות) */
-function snapshot() {
+function snapshot(): ProgressSnapshot {
   const s = useProgress.getState();
   return {
     v: 1,
@@ -66,11 +67,63 @@ function snapshot() {
 let applyingRemote = false;
 
 /**
+ * ממזג את מה שבשרת (מכשיר אחר של אותו משתמש) לתוך המכשיר הזה.
+ * takeProfile — בהתחברות הפרופיל מהשרת גובר; בסנכרון שוטף העדפות המכשיר נשארות.
+ */
+function applyRemote(data: unknown, opts: { takeProfile: boolean }) {
+  if (!data || typeof data !== 'object') return;
+  const remote = data as Partial<ProgressSnapshot>;
+  const local = useProgress.getState();
+  const before = local.xp;
+  // ההיסטוריה המלאה במכשיר (עד 3000) — snapshot() חותך ל-800 רק לשרת
+  const { v: _v, ...merged } = mergeProgress({ ...snapshot(), attempts: local.attempts }, remote);
+  applyingRemote = true;
+  useProgress.setState({
+    ...merged,
+    profile: opts.takeProfile ? { ...local.profile, ...(remote.profile ?? {}), onboarded: true } : local.profile,
+  });
+  applyingRemote = false;
+  // XP שהגיע ממכשיר אחר כבר דווח לדירוג משם — לא לדווח אותו שוב
+  const gained = merged.xp - before;
+  if (gained > 0) {
+    const last = useSocial.getState().lastReportedXp;
+    useSocial.getState().setLastReported((last ?? before) + gained);
+  }
+}
+
+let inFlight: Promise<void> | null = null;
+let again = false;
+
+/**
+ * סנכרון דו־כיווני: מושכים מהשרת, ממזגים, ומעלים את התוצאה הממוזגת.
+ * כך מכשיר שלא היה מעודכן לא דורס את מה שנעשה במכשיר אחר.
+ */
+export function syncNow(uid: string): Promise<void> {
+  if (inFlight) {
+    again = true;
+    return inFlight;
+  }
+  inFlight = (async () => {
+    try {
+      do {
+        again = false;
+        const remote = await pullProgress(uid);
+        if (remote) applyRemote(remote.data, { takeProfile: false });
+        await pushProgress(uid, snapshot(), useProgress.getState().xp);
+      } while (again);
+    } finally {
+      inFlight = null;
+    }
+  })();
+  return inFlight;
+}
+
+/**
  * אחרי התחברות/הרשמה. ההתקדמות המקומית עוברת לחשבון רק אם היא "שלו":
  *  - prev.userId ריק (תרגול במכשיר בלי חשבון) או זהה ל-uid (משתמש בכינוי שהומר לחשבון).
  * אם במכשיר הייתה התקדמות של חשבון אחר — היא לא עוברת: המכשיר מתאפס לפני הסנכרון.
  *  - create: חשבון חדש — מעלים את המקומי (אם הוא שלו).
- *  - login: אם בשרת יש התקדמות — היא נטענת; אחרת מעלים את המקומי (אם הוא שלו).
+ *  - login: ההתקדמות מהשרת ממוזגת עם המקומית (אם היא שלו), והתוצאה מועלית.
  */
 export async function syncAfterLogin(uid: string, opts: { mode: 'create' | 'login'; prev: { userId: string | null } }) {
   const localIsTheirs = !opts.prev.userId || opts.prev.userId === uid;
@@ -83,17 +136,10 @@ export async function syncAfterLogin(uid: string, opts: { mode: 'create' | 'logi
   }
   const remote = opts.mode === 'create' ? null : await pullProgress(uid);
   if (remote && remote.data && typeof remote.data === 'object') {
-    applyingRemote = true;
-    const data = remote.data as Partial<ReturnType<typeof snapshot>>;
-    useProgress.setState({
-      ...data,
-      profile: { ...useProgress.getState().profile, ...(data.profile ?? {}), onboarded: true },
-    } as Partial<ReturnType<typeof useProgress.getState>>);
-    applyingRemote = false;
+    applyRemote(remote.data, { takeProfile: true });
     useSocial.getState().setLastReported(useProgress.getState().xp);
-  } else {
-    await pushProgress(uid, snapshot(), useProgress.getState().xp);
   }
+  await pushProgress(uid, snapshot(), useProgress.getState().xp);
 }
 
 /** יציאה: שומרים בשרת ומנקים את המכשיר — כדי שמשתמש הבא לא יקבל התקדמות לא שלו */
@@ -101,7 +147,7 @@ export async function signOutAndClear() {
   const uid = useSocial.getState().userId;
   if (uid) {
     try {
-      await pushProgress(uid, snapshot(), useProgress.getState().xp);
+      await syncNow(uid);
     } catch {
       /* גם אם נכשל — ממשיכים ביציאה */
     }
@@ -112,22 +158,39 @@ export async function signOutAndClear() {
   useProgress.getState().setProfile({ name: '', onboarded: false });
 }
 
-/** גיבוי אוטומטי לשרת — כמה שניות אחרי כל שינוי */
+const POLL_MS = 60_000;
+
+/**
+ * סנכרון אוטומטי עם השרת: בפתיחה, בחזרה לאפליקציה, כל דקה כשהיא פתוחה,
+ * וכמה שניות אחרי כל שינוי.
+ */
 export function useProgressSync() {
   const userId = useSocial((s) => s.userId);
   useEffect(() => {
     if (!socialEnabled || !userId) return;
+    const run = () => void syncNow(userId).catch(() => undefined);
+    const visible = () => typeof document === 'undefined' || document.visibilityState === 'visible';
     let t: ReturnType<typeof setTimeout> | undefined;
     const unsub = useProgress.subscribe(() => {
       if (applyingRemote) return;
       clearTimeout(t);
-      t = setTimeout(() => {
-        void pushProgress(userId, snapshot(), useProgress.getState().xp).catch(() => undefined);
-      }, 4000);
+      t = setTimeout(run, 4000);
     });
+    const onVisible = () => {
+      if (visible()) run();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('online', run);
+    const poll = setInterval(() => {
+      if (visible()) run();
+    }, POLL_MS);
+    run();
     return () => {
       clearTimeout(t);
+      clearInterval(poll);
       unsub();
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('online', run);
     };
   }, [userId]);
 }
