@@ -1,0 +1,77 @@
+import { useEffect } from 'react';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
+import { MotionConfig } from 'motion/react';
+import { useProgress } from '@/store/useProgress';
+import { AppLayout } from './AppLayout';
+import { HomePage } from '@/features/home/HomePage';
+import { PracticeHub } from '@/features/practice/PracticeHub';
+import { TopicPage } from '@/features/practice/TopicPage';
+import { SessionPage } from '@/features/session/SessionPage';
+import { IdiomsHub } from '@/features/idioms/IdiomsHub';
+import { Flashcards } from '@/features/idioms/Flashcards';
+import { MatchGame } from '@/features/idioms/MatchGame';
+import { MistakesPage } from '@/features/mistakes/MistakesPage';
+import { EssayHub } from '@/features/essay/EssayHub';
+import { TaskWordsGame } from '@/features/essay/TaskWordsGame';
+import { OutlineBuilder } from '@/features/essay/OutlineBuilder';
+import { WritingPad } from '@/features/essay/WritingPad';
+import { ProgressPage } from '@/features/progress/ProgressPage';
+import { Onboarding } from '@/features/onboarding/Onboarding';
+
+function Gate({ children }: { children: React.ReactNode }) {
+  const onboarded = useProgress((s) => s.profile.onboarded);
+  return onboarded ? <>{children}</> : <Navigate to="/welcome" replace />;
+}
+
+const router = createBrowserRouter([
+  { path: '/welcome', element: <Onboarding /> },
+  // מסכי משחק במסך מלא (בלי ניווט)
+  { path: '/session', element: <Gate><SessionPage /></Gate> },
+  { path: '/idioms/cards', element: <Gate><Flashcards /></Gate> },
+  { path: '/idioms/match', element: <Gate><MatchGame /></Gate> },
+  { path: '/essay/task-words', element: <Gate><TaskWordsGame /></Gate> },
+  { path: '/essay/outline', element: <Gate><OutlineBuilder /></Gate> },
+  { path: '/essay/write', element: <Gate><WritingPad /></Gate> },
+  {
+    path: '/',
+    element: <Gate><AppLayout /></Gate>,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'practice', element: <PracticeHub /> },
+      { path: 'practice/:topic', element: <TopicPage /> },
+      { path: 'idioms', element: <IdiomsHub /> },
+      { path: 'mistakes', element: <MistakesPage /> },
+      { path: 'essay', element: <EssayHub /> },
+      { path: 'progress', element: <ProgressPage /> },
+      { path: '*', element: <Navigate to="/" replace /> },
+    ],
+  },
+]);
+
+function ThemeSync() {
+  const theme = useProgress((s) => s.settings.theme);
+  const textSize = useProgress((s) => s.settings.textSize);
+  useEffect(() => {
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      const dark = theme === 'dark' || (theme === 'system' && mq.matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    };
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, [theme]);
+  useEffect(() => {
+    document.documentElement.dataset.textSize = textSize;
+  }, [textSize]);
+  return null;
+}
+
+export function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <ThemeSync />
+      <RouterProvider router={router} />
+    </MotionConfig>
+  );
+}

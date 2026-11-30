@@ -1,0 +1,761 @@
+{
+ "source": {
+  "tier": "official",
+  "name": "דפי ההדרכה בר-אילן נובמבר 2026",
+  "url": null,
+  "locator": "עמ' 7–8"
+ },
+ "idioms": [
+  {
+   "id": "idiom.001",
+   "officialNo": 1,
+   "text": "אבנים שחקו מים"
+  },
+  {
+   "id": "idiom.002",
+   "officialNo": 2,
+   "text": "אותיות של קידוש לבנה"
+  },
+  {
+   "id": "idiom.003",
+   "officialNo": 3,
+   "text": "אחד בפה ואחד בלב"
+  },
+  {
+   "id": "idiom.004",
+   "officialNo": 4,
+   "text": "אחרי מות קדושים אמור"
+  },
+  {
+   "id": "idiom.005",
+   "officialNo": 5,
+   "text": "אין הנחתום מעיד על עיסתו"
+  },
+  {
+   "id": "idiom.006",
+   "officialNo": 6,
+   "text": "אין הנידון דומה לראיה"
+  },
+  {
+   "id": "idiom.007",
+   "officialNo": 7,
+   "text": "אין הקומץ משביע את הארי"
+  },
+  {
+   "id": "idiom.008",
+   "officialNo": 8,
+   "text": "איפָה ואיפָה"
+  },
+  {
+   "id": "idiom.009",
+   "officialNo": 9,
+   "text": "איש אשכולות"
+  },
+  {
+   "id": "idiom.010",
+   "officialNo": 10,
+   "text": "איתרע מזלו"
+  },
+  {
+   "id": "idiom.011",
+   "officialNo": 11,
+   "text": "אל יתהלל חוגר כמפתח"
+  },
+  {
+   "id": "idiom.012",
+   "officialNo": 12,
+   "text": "אני ואפסי עוד"
+  },
+  {
+   "id": "idiom.013",
+   "officialNo": 13,
+   "text": "באו לעמק השווה"
+  },
+  {
+   "id": "idiom.014",
+   "officialNo": 14,
+   "text": "באו מים עד נפש"
+  },
+  {
+   "id": "idiom.015",
+   "officialNo": 15,
+   "text": "בארבע עיניים"
+  },
+  {
+   "id": "idiom.016",
+   "officialNo": 16,
+   "text": "בור סוּד שאינו מאבד טיפה"
+  },
+  {
+   "id": "idiom.017",
+   "officialNo": 17,
+   "text": "בור ששתית ממנו, אל תזרוק בו אבן"
+  },
+  {
+   "id": "idiom.018",
+   "officialNo": 18,
+   "text": "בטל בשישים"
+  },
+  {
+   "id": "idiom.019",
+   "officialNo": 19,
+   "text": "בירך על המוגמר"
+  },
+  {
+   "id": "idiom.020",
+   "officialNo": 20,
+   "text": "בכייה לדורות"
+  },
+  {
+   "id": "idiom.021",
+   "officialNo": 21,
+   "text": "בלא כחל ובלא סרק"
+  },
+  {
+   "id": "idiom.022",
+   "officialNo": 22,
+   "text": "בלשון סגי נהור"
+  },
+  {
+   "id": "idiom.023",
+   "officialNo": 23,
+   "text": "בעידנא דריתחא"
+  },
+  {
+   "id": "idiom.024",
+   "officialNo": 24,
+   "text": "ברחל בתך הקטנה"
+  },
+  {
+   "id": "idiom.025",
+   "officialNo": 25,
+   "text": "ברכה לבטלה"
+  },
+  {
+   "id": "idiom.026",
+   "officialNo": 26,
+   "text": "בשבע עיניים"
+  },
+  {
+   "id": "idiom.027",
+   "officialNo": 27,
+   "text": "גבה הר ביניהם"
+  },
+  {
+   "id": "idiom.028",
+   "officialNo": 28,
+   "text": "גדיים נעשו תיישים"
+  },
+  {
+   "id": "idiom.029",
+   "officialNo": 29,
+   "text": "גילה טפח וכיסה טפחיים"
+  },
+  {
+   "id": "idiom.030",
+   "officialNo": 30,
+   "text": "גירסא דינקותא"
+  },
+  {
+   "id": "idiom.031",
+   "officialNo": 31,
+   "text": "גמר אומר"
+  },
+  {
+   "id": "idiom.032",
+   "officialNo": 32,
+   "text": "גמר עליו את ההלל"
+  },
+  {
+   "id": "idiom.033",
+   "officialNo": 33,
+   "text": "דברים בגו"
+  },
+  {
+   "id": "idiom.034",
+   "officialNo": 34,
+   "text": "דברים כדורבונות"
+  },
+  {
+   "id": "idiom.035",
+   "officialNo": 35,
+   "text": "דמו בראשו"
+  },
+  {
+   "id": "idiom.036",
+   "officialNo": 36,
+   "text": "דן ברותחין"
+  },
+  {
+   "id": "idiom.037",
+   "officialNo": 37,
+   "text": "דקדוקי עניות"
+  },
+  {
+   "id": "idiom.038",
+   "officialNo": 38,
+   "text": "הגדיש את הסאה"
+  },
+  {
+   "id": "idiom.039",
+   "officialNo": 39,
+   "text": "הוסיף נופך משלו"
+  },
+  {
+   "id": "idiom.040",
+   "officialNo": 40,
+   "text": "הוסיף שמן למדורה"
+  },
+  {
+   "id": "idiom.041",
+   "officialNo": 41,
+   "text": "הלך החבל אחר הדלי"
+  },
+  {
+   "id": "idiom.042",
+   "officialNo": 42,
+   "text": "הניח מעותיו על קרן הצבי"
+  },
+  {
+   "id": "idiom.043",
+   "officialNo": 43,
+   "text": "העלה חרס בידו"
+  },
+  {
+   "id": "idiom.044",
+   "officialNo": 44,
+   "text": "הפך את היוצרות"
+  },
+  {
+   "id": "idiom.045",
+   "officialNo": 45,
+   "text": "הפרוץ מרובה על העומד"
+  },
+  {
+   "id": "idiom.046",
+   "officialNo": 46,
+   "text": "הציץ ונפגע"
+  },
+  {
+   "id": "idiom.047",
+   "officialNo": 47,
+   "text": "הקדיח את תבשילו ברבים"
+  },
+  {
+   "id": "idiom.048",
+   "officialNo": 48,
+   "text": "הקדים רפואה למכה"
+  },
+  {
+   "id": "idiom.049",
+   "officialNo": 49,
+   "text": "הקהה את שיניו"
+  },
+  {
+   "id": "idiom.050",
+   "officialNo": 50,
+   "text": "הרים ראש"
+  },
+  {
+   "id": "idiom.051",
+   "officialNo": 51,
+   "text": "השתכר אל צרור נקוב"
+  },
+  {
+   "id": "idiom.052",
+   "officialNo": 52,
+   "text": "התאבק בעפר רגליו"
+  },
+  {
+   "id": "idiom.053",
+   "officialNo": 53,
+   "text": "התחמם כנגד אורו"
+  },
+  {
+   "id": "idiom.054",
+   "officialNo": 54,
+   "text": "חוכא ואטלולא"
+  },
+  {
+   "id": "idiom.055",
+   "officialNo": 55,
+   "text": "חומץ בן יין"
+  },
+  {
+   "id": "idiom.056",
+   "officialNo": 56,
+   "text": "חיפש בנרות"
+  },
+  {
+   "id": "idiom.057",
+   "officialNo": 57,
+   "text": "חלק הארי"
+  },
+  {
+   "id": "idiom.058",
+   "officialNo": 58,
+   "text": "חמור נושא ספרים"
+  },
+  {
+   "id": "idiom.059",
+   "officialNo": 59,
+   "text": "חמתה מרובה מצילתה"
+  },
+  {
+   "id": "idiom.060",
+   "officialNo": 60,
+   "text": "חסד של אמת"
+  },
+  {
+   "id": "idiom.061",
+   "officialNo": 61,
+   "text": "חרב פיפיות"
+  },
+  {
+   "id": "idiom.062",
+   "officialNo": 62,
+   "text": "טובל ושרץ בידו"
+  },
+  {
+   "id": "idiom.063",
+   "officialNo": 63,
+   "text": "טחן קמח טחון"
+  },
+  {
+   "id": "idiom.064",
+   "officialNo": 64,
+   "text": "טיהר את השרץ בק\"ן טעמים"
+  },
+  {
+   "id": "idiom.065",
+   "officialNo": 65,
+   "text": "טלית שכולה תכלת"
+  },
+  {
+   "id": "idiom.066",
+   "officialNo": 66,
+   "text": "טמן ידו בצלחת"
+  },
+  {
+   "id": "idiom.067",
+   "officialNo": 67,
+   "text": "יודע צדיק נפש בהמתו"
+  },
+  {
+   "id": "idiom.068",
+   "officialNo": 68,
+   "text": "יישר את ההדורים"
+  },
+  {
+   "id": "idiom.069",
+   "officialNo": 69,
+   "text": "יצא בשן ועין"
+  },
+  {
+   "id": "idiom.070",
+   "officialNo": 70,
+   "text": "יצא המרצע מן השק"
+  },
+  {
+   "id": "idiom.071",
+   "officialNo": 71,
+   "text": "יצא הפסדו בשכרו"
+  },
+  {
+   "id": "idiom.072",
+   "officialNo": 72,
+   "text": "יצא שכרו בהפסדו"
+  },
+  {
+   "id": "idiom.073",
+   "officialNo": 73,
+   "text": "יצא ואוזניו מקוטפות"
+  },
+  {
+   "id": "idiom.074",
+   "officialNo": 74,
+   "text": "יצאו לו מוניטין"
+  },
+  {
+   "id": "idiom.075",
+   "officialNo": 75,
+   "text": "יצק מים על ידיו"
+  },
+  {
+   "id": "idiom.076",
+   "officialNo": 76,
+   "text": "ירד לטמיון"
+  },
+  {
+   "id": "idiom.077",
+   "officialNo": 77,
+   "text": "ירד לסוף דעתו"
+  },
+  {
+   "id": "idiom.078",
+   "officialNo": 78,
+   "text": "ישב על המדוכה"
+  },
+  {
+   "id": "idiom.079",
+   "officialNo": 79,
+   "text": "יש רגליים לדבר"
+  },
+  {
+   "id": "idiom.080",
+   "officialNo": 80,
+   "text": "כאבן שאין לה הופכין"
+  },
+  {
+   "id": "idiom.081",
+   "officialNo": 81,
+   "text": "כבשת הרש"
+  },
+  {
+   "id": "idiom.082",
+   "officialNo": 82,
+   "text": "כדרכו בקודש"
+  },
+  {
+   "id": "idiom.083",
+   "officialNo": 83,
+   "text": "כהרף עין"
+  },
+  {
+   "id": "idiom.084",
+   "officialNo": 84,
+   "text": "כחומר ביד היוצר"
+  },
+  {
+   "id": "idiom.085",
+   "officialNo": 85,
+   "text": "כיד המלך"
+  },
+  {
+   "id": "idiom.086",
+   "officialNo": 86,
+   "text": "כלאחר יד"
+  },
+  {
+   "id": "idiom.087",
+   "officialNo": 87,
+   "text": "כל הפוסל במומו פוסל"
+  },
+  {
+   "id": "idiom.088",
+   "officialNo": 88,
+   "text": "כלו כל הקצין"
+  },
+  {
+   "id": "idiom.089",
+   "officialNo": 89,
+   "text": "כמי שכפאו שד"
+  },
+  {
+   "id": "idiom.090",
+   "officialNo": 90,
+   "text": "כפתור ופרח"
+  },
+  {
+   "id": "idiom.091",
+   "officialNo": 91,
+   "text": "כרחוק מזרח ממערב"
+  },
+  {
+   "id": "idiom.092",
+   "officialNo": 92,
+   "text": "לא טמן ידו בצלחת"
+  },
+  {
+   "id": "idiom.093",
+   "officialNo": 93,
+   "text": "לא יסולא בפז"
+  },
+  {
+   "id": "idiom.094",
+   "officialNo": 94,
+   "text": "לא מדובשך ולא מעוקצך"
+  },
+  {
+   "id": "idiom.095",
+   "officialNo": 95,
+   "text": "לית דין ולית דיין"
+  },
+  {
+   "id": "idiom.096",
+   "officialNo": 96,
+   "text": "לית מאן דפליג"
+  },
+  {
+   "id": "idiom.097",
+   "officialNo": 97,
+   "text": "לעג לרש"
+  },
+  {
+   "id": "idiom.098",
+   "officialNo": 98,
+   "text": "לעילא ועילא"
+  },
+  {
+   "id": "idiom.099",
+   "officialNo": 99,
+   "text": "לפנים משורת הדין"
+  },
+  {
+   "id": "idiom.100",
+   "officialNo": 100,
+   "text": "מגדל הפורח באוויר"
+  },
+  {
+   "id": "idiom.101",
+   "officialNo": 101,
+   "text": "מה לכוהן בבית הקברות?"
+  },
+  {
+   "id": "idiom.102",
+   "officialNo": 102,
+   "text": "מה עניין שמיטה אצל הר סיני?"
+  },
+  {
+   "id": "idiom.103",
+   "officialNo": 103,
+   "text": "מילה בסלע, שתיקה בתרין"
+  },
+  {
+   "id": "idiom.104",
+   "officialNo": 104,
+   "text": "מים גנובים ימתקו"
+  },
+  {
+   "id": "idiom.105",
+   "officialNo": 105,
+   "text": "מלא כרימון"
+  },
+  {
+   "id": "idiom.106",
+   "officialNo": 106,
+   "text": "מן השפה ולחוץ"
+  },
+  {
+   "id": "idiom.107",
+   "officialNo": 107,
+   "text": "מעַז יצא מתוק"
+  },
+  {
+   "id": "idiom.108",
+   "officialNo": 108,
+   "text": "משענת קנה רצוץ"
+  },
+  {
+   "id": "idiom.109",
+   "officialNo": 109,
+   "text": "נזיד עדשים"
+  },
+  {
+   "id": "idiom.110",
+   "officialNo": 110,
+   "text": "נכנס בעובי הקורה"
+  },
+  {
+   "id": "idiom.111",
+   "officialNo": 111,
+   "text": "נכסי צאן ברזל"
+  },
+  {
+   "id": "idiom.112",
+   "officialNo": 112,
+   "text": "נסתם הגולל"
+  },
+  {
+   "id": "idiom.113",
+   "officialNo": 113,
+   "text": "נעשו צהובים זה לזה"
+  },
+  {
+   "id": "idiom.114",
+   "officialNo": 114,
+   "text": "נקטף באיבו"
+  },
+  {
+   "id": "idiom.115",
+   "officialNo": 115,
+   "text": "נשיאים ורוח וגשם אין"
+  },
+  {
+   "id": "idiom.116",
+   "officialNo": 116,
+   "text": "נתלה באילן גדול"
+  },
+  {
+   "id": "idiom.117",
+   "officialNo": 117,
+   "text": "סולתה ושמנה"
+  },
+  {
+   "id": "idiom.118",
+   "officialNo": 118,
+   "text": "סלע המחלוקת"
+  },
+  {
+   "id": "idiom.119",
+   "officialNo": 119,
+   "text": "ספרא וסייפא"
+  },
+  {
+   "id": "idiom.120",
+   "officialNo": 120,
+   "text": "עבד כי ימלוך"
+  },
+  {
+   "id": "idiom.121",
+   "officialNo": 121,
+   "text": "עבד נרצע"
+  },
+  {
+   "id": "idiom.122",
+   "officialNo": 122,
+   "text": "עד חצי המלכות"
+  },
+  {
+   "id": "idiom.123",
+   "officialNo": 123,
+   "text": "עוד חזון למועד"
+  },
+  {
+   "id": "idiom.124",
+   "officialNo": 124,
+   "text": "עולים בקנה אחד"
+  },
+  {
+   "id": "idiom.125",
+   "officialNo": 125,
+   "text": "עולם כמנהגו נוהג"
+  },
+  {
+   "id": "idiom.126",
+   "officialNo": 126,
+   "text": "עומד על כרעי תרנגולת"
+  },
+  {
+   "id": "idiom.127",
+   "officialNo": 127,
+   "text": "עורבא פרח"
+  },
+  {
+   "id": "idiom.128",
+   "officialNo": 128,
+   "text": "עמד בפרץ"
+  },
+  {
+   "id": "idiom.129",
+   "officialNo": 129,
+   "text": "עמד מנגד"
+  },
+  {
+   "id": "idiom.130",
+   "officialNo": 130,
+   "text": "ענה אמן בעל כורחו"
+  },
+  {
+   "id": "idiom.131",
+   "officialNo": 131,
+   "text": "עניי עירך קודמים"
+  },
+  {
+   "id": "idiom.132",
+   "officialNo": 132,
+   "text": "עקב בצד אגודל"
+  },
+  {
+   "id": "idiom.133",
+   "officialNo": 133,
+   "text": "עשה אוזנו כאפרכסת"
+  },
+  {
+   "id": "idiom.134",
+   "officialNo": 134,
+   "text": "עשה לילות כימים"
+  },
+  {
+   "id": "idiom.135",
+   "officialNo": 135,
+   "text": "פה מפיק מרגליות"
+  },
+  {
+   "id": "idiom.136",
+   "officialNo": 136,
+   "text": "פיו ולבו שווים"
+  },
+  {
+   "id": "idiom.137",
+   "officialNo": 137,
+   "text": "פסח על שתי הסעיפים"
+  },
+  {
+   "id": "idiom.138",
+   "officialNo": 138,
+   "text": "קוטל קנים"
+  },
+  {
+   "id": "idiom.139",
+   "officialNo": 139,
+   "text": "קופא על שמריו"
+  },
+  {
+   "id": "idiom.140",
+   "officialNo": 140,
+   "text": "קופה של שרצים תלויה לו מאחוריו"
+  },
+  {
+   "id": "idiom.141",
+   "officialNo": 141,
+   "text": "קוצו של יוד"
+  },
+  {
+   "id": "idiom.142",
+   "officialNo": 142,
+   "text": "קירח מכאן ומכאן"
+  },
+  {
+   "id": "idiom.143",
+   "officialNo": 143,
+   "text": "קנאת סופרים תרבה חכמה"
+  },
+  {
+   "id": "idiom.144",
+   "officialNo": 144,
+   "text": "קנה עולמו בשעה אחת"
+  },
+  {
+   "id": "idiom.145",
+   "officialNo": 145,
+   "text": "קרא תיגר על פלוני"
+  },
+  {
+   "id": "idiom.146",
+   "officialNo": 146,
+   "text": "קרדום לחפור בו"
+  },
+  {
+   "id": "idiom.147",
+   "officialNo": 147,
+   "text": "קרם עור וגידים"
+  },
+  {
+   "id": "idiom.148",
+   "officialNo": 148,
+   "text": "שככה חמתו"
+  },
+  {
+   "id": "idiom.149",
+   "officialNo": 149,
+   "text": "שמאל דוחה וימין מקרבת"
+  },
+  {
+   "id": "idiom.bonus.001",
+   "officialNo": null,
+   "text": "בלב ולב",
+   "note": "מופיע בשאלון לדוגמה 2026 אך לא ברשימת 149"
+  }
+ ]
+}

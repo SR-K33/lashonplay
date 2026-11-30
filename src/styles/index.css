@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ===== טוקנים — "דיו וטוש" (DESIGN_SYSTEM.md §3) ===== */
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f2eee6;
+  --border: #e3ddd1;
+  --ink: #17163a;
+  --ink-muted: #5a5875;
+  --primary: #4433e6;
+  --primary-strong: #3324c4;
+  --primary-ink: #ffffff;
+  --marker: #ffe14d;
+  --marker-ink: #17163a;
+  --correct: #0e8a4b;
+  --correct-soft: #e3f5ea;
+  --wrong: #d93a3f;
+  --wrong-soft: #fde8e8;
+  --warning: #b86e00;
+  --warning-soft: #fff3dc;
+  --focus: #4433e6;
+  --shadow: 0 1px 2px rgb(23 22 58 / 0.06), 0 6px 20px rgb(23 22 58 / 0.06);
+
+  --t-shib: #ff6a4d;
+  --t-idiom: #8b5cf6;
+  --t-spell: #11a69a;
+  --t-punct: #f2a516;
+  --t-essay: #3b7bf6;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0e0e18;
+  --surface: #171726;
+  --surface-2: #21213a;
+  --border: #2e2e4a;
+  --ink: #f2f0fa;
+  --ink-muted: #a6a4c4;
+  --primary: #8e82ff;
+  --primary-strong: #a79eff;
+  --primary-ink: #0e0e18;
+  --correct: #3fd68d;
+  --correct-soft: #11301f;
+  --wrong: #ff6b6e;
+  --wrong-soft: #3a1618;
+  --warning: #f5b544;
+  --warning-soft: #33260c;
+  --focus: #b3abff;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-ink: var(--primary-ink);
+  --color-marker: var(--marker);
+  --color-marker-ink: var(--marker-ink);
+  --color-correct: var(--correct);
+  --color-correct-soft: var(--correct-soft);
+  --color-wrong: var(--wrong);
+  --color-wrong-soft: var(--wrong-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-t-shib: var(--t-shib);
+  --color-t-idiom: var(--t-idiom);
+  --color-t-spell: var(--t-spell);
+  --color-t-punct: var(--t-punct);
+  --color-t-essay: var(--t-essay);
+
+  --font-display: 'Rubik Variable', 'Rubik', system-ui, sans-serif;
+  --font-sans: 'Assistant Variable', 'Assistant', system-ui, sans-serif;
+  --font-niqqud: 'Noto Serif Hebrew Variable', 'Noto Serif Hebrew', 'Frank Ruhl Libre', serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html[data-text-size='lg'] {
+    font-size: 112.5%;
+  }
+  html[data-text-size='xl'] {
+    font-size: 125%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1rem);
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .niqqud {
+    font-family: var(--font-niqqud);
+    font-size: 1.5rem;
+    line-height: 2;
+  }
+  /* הטוש — הדגשה צהובה */
+  .marker {
+    background: linear-gradient(transparent 12%, var(--marker) 12%, var(--marker) 88%, transparent 88%);
+    color: var(--marker-ink);
+    border-radius: 4px;
+    padding-inline: 0.15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

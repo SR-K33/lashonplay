@@ -1,0 +1,13 @@
+{
+  "examId": "biu-hebrew-l1",
+  "examDate": "2026-12-13",
+  "passScore": 66,
+  "durationMinutes": 120,
+  "sections": [
+    { "topic": "shibbushim", "weight": 15, "sampleCount": 16, "label": "שיבושי לשון" },
+    { "topic": "idioms", "weight": 15, "sampleCount": 5, "label": "ניבים וביטויים" },
+    { "topic": "spelling", "weight": 10, "sampleCount": 6, "label": "כתיב חסר ניקוד" },
+    { "topic": "punctuation", "weight": 10, "sampleCount": 5, "label": "פיסוק" },
+    { "topic": "essay", "weight": 50, "sampleCount": 1, "label": "חיבור" }
+  ]
+}

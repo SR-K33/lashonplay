@@ -1,0 +1,47 @@
+# ===== חומרי לימוד מקוריים — לעולם לא נכנסים ל-Git =====
+materials/
+*.pdf
+*.docx
+*.doc
+*.pptx
+# תוכן רשמי מילולי שאסור לפרסם בלי אישור (ראו CONTENT_MAP.md)
+content/private/
+
+# ===== סודות =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+supabase/.env
+supabase/.temp/
+.vercel/
+
+# ===== Node / Vite =====
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+*.tsbuildinfo
+.vite/
+
+# ===== בדיקות =====
+playwright-report/
+test-results/
+
+# ===== מערכת / עורכים =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+npm-debug.log*
+
+# ===== Claude Code — הגדרות מקומיות =====
+.claude/settings.local.json
+
+# טקסט מחולץ מחומרי המקור
+content/research/_*.txt

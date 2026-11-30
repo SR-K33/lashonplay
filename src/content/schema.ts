@@ -1,0 +1,173 @@
+import { z } from 'zod';
+
+/** שכבת אמינות המקור — CONTENT_MAP.md §8.2 */
+export const SourceTier = z.enum(['official', 'official_derived', 'academy', 'reference', 'draft']);
+export type SourceTier = z.infer<typeof SourceTier>;
+
+export const Source = z.object({
+  tier: SourceTier,
+  name: z.string().min(1),
+  url: z.string().url().nullable().optional(),
+  locator: z.string().nullable().optional(),
+  accessed: z.string().nullable().optional(),
+});
+export type Source = z.infer<typeof Source>;
+
+/**
+ * סטטוס אימות:
+ * - verified        — נבדק ואושר ע"י אדם
+ * - source_verified — נבדק מול מקור מתועד (מחקר), טרם אושר ע"י אדם
+ * - needs_review    — דורש בדיקה; מוצג עם תג "טרם אומת"
+ * - draft           — טיוטה; לא מוצג כשמופעל "רק תוכן מאומת"
+ * - rejected        — נפסל; לא מוצג
+ */
+export const VerificationStatus = z.enum(['verified', 'source_verified', 'needs_review', 'draft', 'rejected']);
+export type VerificationStatus = z.infer<typeof VerificationStatus>;
+
+export const Verification = z.object({
+  status: VerificationStatus,
+  note: z.string().nullable().optional(),
+  by: z.string().nullable().optional(),
+  at: z.string().nullable().optional(),
+});
+export type Verification = z.infer<typeof Verification>;
+
+export const Topic = z.enum(['shibbushim', 'idioms', 'spelling', 'punctuation', 'essay']);
+export type Topic = z.infer<typeof Topic>;
+
+export const Idiom = z.object({
+  id: z.string(),
+  officialNo: z.number().int().min(1).max(149).nullable(),
+  text: z.string().min(2),
+  meaning: z.string().nullable().optional(),
+  meaningShort: z.string().nullable().optional(),
+  literal: z.string().nullable().optional(),
+  example: z.string().nullable().optional(),
+  mnemonic: z.string().nullable().optional(),
+  origin: z.string().nullable().optional(),
+  note: z.string().nullable().optional(),
+  sources: z.array(Source),
+  verification: Verification,
+});
+export type Idiom = z.infer<typeof Idiom>;
+
+export const Rule = z.object({
+  id: z.string(),
+  topic: Topic,
+  subtopic: z.string(),
+  title: z.string(),
+  body: z.string(),
+  correctExamples: z.array(z.string()).default([]),
+  wrongExamples: z.array(z.string()).default([]),
+  source: Source,
+  verification: Verification,
+});
+export type Rule = z.infer<typeof Rule>;
+
+const Option = z.object({ id: z.string(), text: z.string().min(1) });
+
+const QuestionBase = z.object({
+  id: z.string(),
+  topic: Topic,
+  subtopic: z.string(),
+  ruleId: z.string().nullable().optional(),
+  difficulty: z.number().int().min(1).max(3).default(2),
+  prompt: z.string(),
+  explanation: z.string().nullable().optional(),
+  origin: z.enum(['original', 'official']).default('original'),
+  source: Source,
+  verification: Verification,
+});
+
+export const ChoiceQuestion = QuestionBase.extend({
+  type: z.enum(['choose_correct', 'spelling_choice']),
+  stem: z.string().nullable().optional(),
+  options: z.array(Option).min(2).max(5),
+  correct: z.string(),
+});
+export const SpotErrorQuestion = QuestionBase.extend({
+  type: z.literal('spot_error'),
+  sentence: z.string(),
+  errorText: z.string(),
+  fixText: z.string(),
+});
+export const Question = z.discriminatedUnion('type', [ChoiceQuestion, SpotErrorQuestion]);
+export type Question = z.infer<typeof Question>;
+export type ChoiceQuestion = z.infer<typeof ChoiceQuestion>;
+export type SpotErrorQuestion = z.infer<typeof SpotErrorQuestion>;
+
+export const TopicBank = z.object({
+  topic: Topic,
+  rules: z.array(Rule),
+  questions: z.array(Question),
+});
+export type TopicBank = z.infer<typeof TopicBank>;
+
+/* ===== חיבור ===== */
+export const Connective = z.object({
+  id: z.string(),
+  word: z.string(),
+  relation: z.string(),
+  example: z.string().nullable().optional(),
+  note: z.string().nullable().optional(),
+  source: Source,
+  verification: Verification,
+});
+export const EssayPrompt = z.object({
+  id: z.string(),
+  taskType: z.enum(['argument', 'expository', 'quote_response']),
+  text: z.string(),
+  taskWords: z.array(z.string()),
+  demand: z.string().nullable().optional(),
+  outline: z
+    .object({ opening: z.string(), body: z.array(z.string()), conclusion: z.string() })
+    .nullable()
+    .optional(),
+  source: Source,
+  verification: Verification,
+});
+export const OutlineExercise = z.object({
+  id: z.string(),
+  promptId: z.string(),
+  cards: z.array(
+    z.object({ id: z.string(), text: z.string(), role: z.enum(['opening', 'body', 'conclusion']), reason: z.string().nullable().optional() }),
+  ),
+  correctOrder: z.array(z.string()),
+});
+export const SelfCheckItem = z.object({
+  id: z.string(),
+  text: z.string(),
+  category: z.enum(['structure', 'content', 'language']),
+  source: Source,
+});
+export const ParagraphTemplate = z.object({
+  id: z.string(),
+  title: z.string(),
+  steps: z.array(z.string()),
+  exampleText: z.string().nullable().optional(),
+  source: Source,
+  verification: Verification,
+});
+export const EssayBank = z.object({
+  connectives: z.array(Connective),
+  prompts: z.array(EssayPrompt),
+  outlineExercises: z.array(OutlineExercise),
+  selfCheck: z.array(SelfCheckItem),
+  paragraphTemplates: z.array(ParagraphTemplate),
+});
+export type EssayBank = z.infer<typeof EssayBank>;
+export type EssayPrompt = z.infer<typeof EssayPrompt>;
+export type Connective = z.infer<typeof Connective>;
+export type OutlineExercise = z.infer<typeof OutlineExercise>;
+
+/** תכנית המבחן — משקלות רשמיים (דפי ההדרכה, עמ' 1, 9) */
+export const Blueprint = z.object({
+  examId: z.string(),
+  examDate: z.string(),
+  passScore: z.number(),
+  durationMinutes: z.number(),
+  sections: z.array(
+    z.object({ topic: Topic, weight: z.number(), sampleCount: z.number(), label: z.string() }),
+  ),
+});
+export type Blueprint = z.infer<typeof Blueprint>;

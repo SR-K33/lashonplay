@@ -1,0 +1,157 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import { blueprint } from '@/content';
+import type { Topic } from '@/content/schema';
+import { dayKey, daysBetween } from '@/lib/date';
+import type { AddressForm } from '@/lib/gender';
+import { maxIntervalUntil, updateItem, type ItemState } from '@/engine/srs';
+import type { Confidence } from '@/engine/types';
+import { xpForAnswer } from '@/engine/scoring';
+
+export interface Attempt {
+  conceptId: string;
+  topic: Topic;
+  correct: boolean;
+  confidence: Confidence;
+  at: number;
+}
+
+export interface EssayDraft {
+  promptId: string;
+  text: string;
+  seconds: number;
+  checks: string[];
+  updatedAt: number;
+}
+
+export interface Settings {
+  theme: 'system' | 'light' | 'dark';
+  textSize: 'md' | 'lg' | 'xl';
+  showUnverified: boolean;
+  confidenceRequired: boolean;
+  includeOfficial: boolean;
+  sound: boolean;
+}
+
+interface State {
+  profile: { name: string; addressForm: AddressForm; onboarded: boolean };
+  settings: Settings;
+  xp: number;
+  bestCombo: number;
+  day: { key: string; xp: number; answers: number; sessions: number };
+  streak: { current: number; best: number; lastDay: string | null };
+  items: Record<string, ItemState>;
+  attempts: Attempt[];
+  diagnostic: { at: number; scores: Partial<Record<Topic, number>> } | null;
+  essays: Record<string, EssayDraft>;
+  essayStats: { taskWords: number; outlines: number; written: number };
+  sprintBest: number;
+  matchBest: number | null; // שניות
+}
+
+interface Actions {
+  setProfile: (p: Partial<State['profile']>) => void;
+  setSettings: (s: Partial<Settings>) => void;
+  /** רישום תשובה; מחזיר את ה-XP שנצבר */
+  recordAnswer: (a: { conceptId: string; topic: Topic; correct: boolean; confidence: Confidence; combo: number }) => number;
+  addXp: (n: number) => void;
+  completeSession: () => void;
+  setCombo: (n: number) => void;
+  setDiagnostic: (scores: Partial<Record<Topic, number>>) => void;
+  saveEssay: (d: EssayDraft) => void;
+  bumpEssayStat: (k: keyof State['essayStats']) => void;
+  setSprintBest: (n: number) => void;
+  setMatchBest: (sec: number) => void;
+  resetAll: () => void;
+}
+
+const initial: State = {
+  profile: { name: '', addressForm: 'm', onboarded: false },
+  settings: {
+    theme: 'system',
+    textSize: 'md',
+    showUnverified: true,
+    confidenceRequired: true,
+    includeOfficial: true,
+    sound: false,
+  },
+  xp: 0,
+  bestCombo: 0,
+  day: { key: dayKey(), xp: 0, answers: 0, sessions: 0 },
+  streak: { current: 0, best: 0, lastDay: null },
+  items: {},
+  attempts: [],
+  diagnostic: null,
+  essays: {},
+  essayStats: { taskWords: 0, outlines: 0, written: 0 },
+  sprintBest: 0,
+  matchBest: null,
+};
+
+/** עדכון יום ורצף ימים בכל פעילות */
+function touchDay(s: State, xpGain: number, answers = 0, sessions = 0): Pick<State, 'day' | 'streak'> {
+  const today = dayKey();
+  const day = s.day.key === today ? { ...s.day } : { key: today, xp: 0, answers: 0, sessions: 0 };
+  day.xp += xpGain;
+  day.answers += answers;
+  day.sessions += sessions;
+  let streak = s.streak;
+  if (s.streak.lastDay !== today) {
+    const gap = s.streak.lastDay ? daysBetween(s.streak.lastDay, today) : null;
+    const current = gap === 1 ? s.streak.current + 1 : 1;
+    streak = { current, best: Math.max(s.streak.best, current), lastDay: today };
+  }
+  return { day, streak };
+}
+
+export const useProgress = create<State & Actions>()(
+  persist(
+    (set, get) => ({
+      ...initial,
+      setProfile: (p) => set((s) => ({ profile: { ...s.profile, ...p } })),
+      setSettings: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
+      recordAnswer: ({ conceptId, topic, correct, confidence, combo }) => {
+        const now = Date.now();
+        const xp = xpForAnswer(correct, confidence, combo);
+        set((s) => ({
+          items: {
+            ...s.items,
+            [conceptId]: updateItem(s.items[conceptId], correct, confidence, now, maxIntervalUntil(blueprint.examDate, now)),
+          },
+          attempts: [...s.attempts, { conceptId, topic, correct, confidence, at: now }].slice(-3000),
+          xp: s.xp + xp,
+          ...touchDay(s, xp, 1),
+        }));
+        return xp;
+      },
+      addXp: (n) => set((s) => ({ xp: s.xp + n, ...touchDay(s, n) })),
+      completeSession: () => set((s) => ({ xp: s.xp + 20, ...touchDay(s, 20, 0, 1) })),
+      setCombo: (n) => set((s) => ({ bestCombo: Math.max(s.bestCombo, n) })),
+      setDiagnostic: (scores) => set({ diagnostic: { at: Date.now(), scores } }),
+      saveEssay: (d) => set((s) => ({ essays: { ...s.essays, [d.promptId]: d } })),
+      bumpEssayStat: (k) => set((s) => ({ essayStats: { ...s.essayStats, [k]: s.essayStats[k] + 1 } })),
+      setSprintBest: (n) => set((s) => ({ sprintBest: Math.max(s.sprintBest, n) })),
+      setMatchBest: (sec) => set((s) => ({ matchBest: s.matchBest == null ? sec : Math.min(s.matchBest, sec) })),
+      resetAll: () => set({ ...initial, profile: get().profile, settings: get().settings }),
+    }),
+    {
+      name: 'lashonplay-progress',
+      version: 2,
+      // v2: פנייה ברבים הוסרה — מי שבחר "רבים" עובר לזכר (אפשר לשנות בהגדרות)
+      migrate: (persisted, version) => {
+        const s = persisted as State;
+        if (version < 2 && s?.profile && (s.profile.addressForm as string) === 'p') {
+          s.profile = { ...s.profile, addressForm: 'm' };
+        }
+        return s;
+      },
+    },
+  ),
+);
+
+/** האם היום הנוכחי עדיין "פעיל" לרצף (לתצוגה) */
+export function streakAlive(lastDay: string | null): boolean {
+  if (!lastDay) return false;
+  const gap = daysBetween(lastDay, dayKey());
+  return gap <= 1;
+}

@@ -1,0 +1,172 @@
+/**
+ * content-build — מאחד את קובצי התוכן (בסיס רשמי + תוצרי מחקר) לחבילה אחת מאומתת-סכמה.
+ * קלט:  content/exams/biu-hebrew-l1/idioms.base.json, content/research/*.json
+ * פלט:  content/exams/biu-hebrew-l1/generated/bundle.json
+ * פריט שלא עובר סכמה — לא נכנס לחבילה ומדווח.
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { z } from 'zod';
+import {
+  Blueprint,
+  EssayBank,
+  Idiom,
+  Question,
+  Rule,
+  type Source,
+  type Topic,
+} from '../src/content/schema';
+
+const ROOT = join(import.meta.dirname, '..', 'content');
+const EXAM = join(ROOT, 'exams', 'biu-hebrew-l1');
+const RESEARCH = join(ROOT, 'research');
+const OUT_DIR = join(EXAM, 'generated');
+
+const problems: string[] = [];
+const readJson = (p: string): unknown => JSON.parse(readFileSync(p, 'utf8').replace(/^﻿/, ''));
+const tryRead = (p: string): unknown | null => (existsSync(p) ? readJson(p) : null);
+
+type Loose = Record<string, unknown>;
+
+const OFFICIAL_GUIDE: Source = {
+  tier: 'official',
+  name: 'דפי ההדרכה בר-אילן נובמבר 2026',
+  url: null,
+  locator: null,
+};
+
+/* ---------- ניבים ---------- */
+function buildIdioms() {
+  const base = readJson(join(EXAM, 'idioms.base.json')) as { source: Source; idioms: Loose[] };
+  const research = new Map<string, Loose>();
+  if (existsSync(RESEARCH)) {
+    for (const f of readdirSync(RESEARCH).filter((n) => /^idioms-batch-\d+\.json$/.test(n))) {
+      const arr = readJson(join(RESEARCH, f));
+      if (!Array.isArray(arr)) {
+        problems.push(`${f}: לא מערך`);
+        continue;
+      }
+      for (const r of arr as Loose[]) {
+        const key = r.officialNo != null ? `no:${r.officialNo}` : `t:${String(r.text).trim()}`;
+        research.set(key, r);
+      }
+    }
+  }
+  const out: Idiom[] = [];
+  for (const b of base.idioms) {
+    const key = b.officialNo != null ? `no:${b.officialNo}` : `t:${String(b.text).trim()}`;
+    const r = research.get(key);
+    if (r && String(r.text).replace(/[֑-ׇ]/g, '') !== String(b.text).replace(/[֑-ׇ]/g, '')) {
+      problems.push(`ניב ${String(b.officialNo)}: טקסט המחקר "${String(r.text)}" שונה מהרשמי "${String(b.text)}" — נשמר הרשמי`);
+    }
+    const rawSources = (r?.sources as Loose[] | undefined) ?? [];
+    const sources: Source[] = [
+      { ...base.source },
+      ...rawSources.map((s) => ({
+        tier: (s.url ? 'reference' : 'official') as Source['tier'],
+        name: String(s.name ?? 'מקור'),
+        url: (s.url as string | null) ?? null,
+        locator: (s.locator as string | null) ?? null,
+        accessed: (s.accessed as string | null) ?? null,
+      })),
+    ];
+    const candidate = {
+      id: b.id,
+      officialNo: b.officialNo ?? null,
+      text: b.text, // הנוסח הרשמי תמיד גובר
+      meaning: r?.meaning ?? null,
+      meaningShort: r?.meaningShort ?? null,
+      literal: r?.literal ?? null,
+      example: r?.example ?? null,
+      mnemonic: r?.mnemonic ?? null,
+      origin: r?.origin ?? null,
+      note: b.note ?? null,
+      sources,
+      verification: r?.verification ?? { status: 'draft', note: 'פירוש טרם נאסף' },
+    };
+    // פירוש ללא שום מקור חיצוני (ולא רשמי) — לא יוצג כהסבר: מורד ל-draft
+    const hasExternal = rawSources.length > 0;
+    if (r && !hasExternal && candidate.verification && (candidate.verification as Loose).status !== 'verified') {
+      candidate.verification = { status: 'draft', note: 'לא נמצא מקור לפירוש — ממתין לבדיקה' };
+    }
+    const parsed = Idiom.safeParse(candidate);
+    if (parsed.success) out.push(parsed.data);
+    else problems.push(`ניב ${String(b.id)}: ${z.prettifyError(parsed.error)}`);
+  }
+  return out;
+}
+
+/* ---------- בנקי שאלות ---------- */
+function buildBank(file: string, topic: Topic) {
+  const raw = tryRead(join(RESEARCH, file)) as { rules?: Loose[]; questions?: Loose[] } | null;
+  const rules: Rule[] = [];
+  const questions: Question[] = [];
+  if (!raw) return { topic, rules, questions };
+  for (const r of raw.rules ?? []) {
+    const p = Rule.safeParse({ ...r, topic });
+    if (p.success) rules.push(p.data);
+    else problems.push(`${file} rule ${String(r.id)}: ${z.prettifyError(p.error)}`);
+  }
+  const ruleById = new Map(rules.map((r) => [r.id, r]));
+  for (const q of raw.questions ?? []) {
+    const rule = q.ruleId ? ruleById.get(String(q.ruleId)) : undefined;
+    const source = (q.source as Source | undefined) ?? rule?.source ?? { ...OFFICIAL_GUIDE, tier: 'draft', name: 'מקורי' };
+    // סוגים ייעודיים שהם בפועל שאלת בחירה
+    const type = q.type === 'gershayim' ? 'choose_correct' : q.type;
+    const p = Question.safeParse({ ...q, type, topic, origin: 'original', source });
+    if (p.success) questions.push(p.data);
+    else problems.push(`${file} q ${String(q.id)}: ${z.prettifyError(p.error)}`);
+  }
+  return { topic, rules, questions };
+}
+
+function buildEssay() {
+  const raw = tryRead(join(RESEARCH, 'essay.json'));
+  const empty = { connectives: [], prompts: [], outlineExercises: [], selfCheck: [], paragraphTemplates: [] };
+  if (!raw) return empty;
+  const r = raw as Record<string, Loose[]>;
+  const pick = <T extends z.ZodType>(schema: T, arr: Loose[] | undefined, label: string): z.infer<T>[] => {
+    const res: z.infer<T>[] = [];
+    for (const it of arr ?? []) {
+      const p = schema.safeParse(it);
+      if (p.success) res.push(p.data);
+      else problems.push(`essay ${label} ${String(it.id)}: ${z.prettifyError(p.error)}`);
+    }
+    return res;
+  };
+  return {
+    connectives: pick(EssayBank.shape.connectives.element, r.connectives, 'connective'),
+    prompts: pick(EssayBank.shape.prompts.element, r.prompts, 'prompt'),
+    outlineExercises: pick(EssayBank.shape.outlineExercises.element, r.outlineExercises, 'outline'),
+    selfCheck: pick(EssayBank.shape.selfCheck.element, r.selfCheck, 'selfCheck'),
+    paragraphTemplates: pick(EssayBank.shape.paragraphTemplates.element, r.paragraphTemplates, 'template'),
+  };
+}
+
+const blueprint = Blueprint.parse(readJson(join(EXAM, 'blueprint.json')));
+const idioms = buildIdioms();
+const banks = [
+  buildBank('shibbushim.json', 'shibbushim'),
+  buildBank('punctuation.json', 'punctuation'),
+  buildBank('spelling.json', 'spelling'),
+];
+const essay = buildEssay();
+
+const version = new Date().toISOString();
+mkdirSync(OUT_DIR, { recursive: true });
+writeFileSync(
+  join(OUT_DIR, 'bundle.json'),
+  JSON.stringify({ version, blueprint, idioms, banks, essay }, null, 1),
+);
+
+const count = (s: string) => idioms.filter((i) => i.verification.status === s).length;
+console.log(`✔ bundle ${version}`);
+console.log(
+  `  ניבים: ${idioms.length} (source_verified ${count('source_verified')}, needs_review ${count('needs_review')}, draft ${count('draft')})`,
+);
+for (const b of banks) console.log(`  ${b.topic}: ${b.rules.length} כללים, ${b.questions.length} שאלות`);
+console.log(`  חיבור: ${essay.prompts.length} נושאים, ${essay.connectives.length} מילות קישור, ${essay.outlineExercises.length} תרגילי שלד`);
+if (problems.length) {
+  console.log(`\n⚠ ${problems.length} בעיות (הפריטים לא נכללו):`);
+  for (const p of problems) console.log('  - ' + p);
+}
