@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } from 'motion/react';
 import { Check, Lightbulb, RotateCcw, X } from 'lucide-react';
@@ -6,6 +6,7 @@ import { officialIdioms } from '@/content';
 import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
 import { isDue, masteryOf } from '@/engine/srs';
+import { hasUsableMeaning } from '@/engine/idioms';
 import { shuffle } from '@/engine/random';
 import type { Idiom } from '@/content/schema';
 import { Button, ProgressBar } from '@/components/ui';
@@ -13,11 +14,13 @@ import { SourceBadge } from '@/components/SourceBadge';
 
 const DECK = 12;
 
-function buildDeck(items: ReturnType<typeof useProgress.getState>['items']): Idiom[] {
+function buildDeck(items: ReturnType<typeof useProgress.getState>['items'], showUnverified: boolean): Idiom[] {
   const now = Date.now();
-  const due = officialIdioms.filter((i) => isDue(items[i.id], now));
-  const learning = officialIdioms.filter((i) => !isDue(items[i.id], now) && ['learning', 'review'].includes(masteryOf(items[i.id])));
-  const fresh = officialIdioms.filter((i) => masteryOf(items[i.id]) === 'new');
+  // רק ניבים שמותר להציג את הפירוש שלהם (טיוטה לא משמשת כהסבר)
+  const pool = officialIdioms.filter((i) => hasUsableMeaning(i, showUnverified));
+  const due = pool.filter((i) => isDue(items[i.id], now));
+  const learning = pool.filter((i) => !isDue(items[i.id], now) && ['learning', 'review'].includes(masteryOf(items[i.id])));
+  const fresh = pool.filter((i) => masteryOf(items[i.id]) === 'new');
   return [...shuffle(due), ...shuffle(learning).slice(0, 4), ...fresh].slice(0, DECK);
 }
 
@@ -26,37 +29,75 @@ export function Flashcards() {
   const g = useG();
   const record = useProgress((s) => s.recordAnswer);
   const complete = useProgress((s) => s.completeSession);
+  const showUnverified = useProgress((s) => s.settings.showUnverified);
   const [round, setRound] = useState(0);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const deck = useMemo(() => buildDeck(useProgress.getState().items), [round]);
+  const deck = useMemo(() => buildDeck(useProgress.getState().items, showUnverified), [round, showUnverified]);
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [known, setKnown] = useState(0);
+  const [notYet, setNotYet] = useState<Idiom[]>([]);
   const card = deck[idx];
 
   const answer = (knew: boolean) => {
     if (!card) return;
     record({ conceptId: card.id, topic: 'idioms', correct: knew, confidence: knew ? 2 : 1, combo: 0 });
     if (knew) setKnown((k) => k + 1);
+    else setNotYet((n) => [...n, card]);
     setFlipped(false);
     if (idx + 1 >= deck.length) complete();
     setIdx((i) => i + 1);
   };
 
+  // מקלדת: רווח/Enter — הפיכה · חץ ימינה — ידעתי · חץ שמאלה — עוד לא (כמו הגרירה)
+  const keyRef = useRef({ answer, card });
+  keyRef.current = { answer, card };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!keyRef.current.card || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        setFlipped((f) => !f);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        keyRef.current.answer(true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        keyRef.current.answer(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   if (!card) {
     return (
-      <div className="mx-auto grid min-h-dvh max-w-md place-items-center px-4 text-center">
+      <div className="mx-auto min-h-dvh max-w-md px-4 py-10 text-center">
         <div>
           <p className="font-display text-[2rem] font-bold">סיימת סבב!</p>
           <p className="mt-2 text-muted">
-            {g(['ידעת', 'ידעת', 'ידעתם'])} <bdi>{known}</bdi> מתוך <bdi>{deck.length}</bdi>. הכרטיסים שלא ידעת יחזרו בקרוב.
+            {g(['ידעת', 'ידעת', 'ידעתם'])} <bdi>{known}</bdi> מתוך <bdi>{deck.length}</bdi>.
+            {notYet.length > 0 ? ' הכרטיסים שעוד לא — כאן לחזרה מהירה, והם יחזרו בקרוב.' : ''}
           </p>
+          {notYet.length > 0 && (
+            <ul className="mt-5 space-y-2 text-start" aria-label="ניבים לחזרה">
+              {notYet.map((i) => (
+                <li key={i.id} className="card p-3">
+                  <p className="font-display font-semibold">
+                    <span className="marker">{i.text}</span>
+                  </p>
+                  <p className="mt-1 text-[0.95rem]">{i.meaning}</p>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="mt-8 grid gap-3">
             <Button
               onClick={() => {
                 setRound((r) => r + 1);
                 setIdx(0);
                 setKnown(0);
+                setNotYet([]);
               }}
             >
               <RotateCcw size={19} /> עוד סבב
@@ -85,6 +126,7 @@ export function Flashcards() {
       </header>
       <p className="mt-2 text-center text-[0.9rem] text-muted">
         {g(['הקש להפוך · גרור ימינה אם ידעת, שמאלה אם לא', 'הקישי להפוך · גררי ימינה אם ידעת, שמאלה אם לא', 'הקישו להפוך · גררו ימינה אם ידעתם, שמאלה אם לא'])}
+        <span className="hidden sm:inline"> · במקלדת: רווח להפוך, חצים לבחירה</span>
       </p>
 
       <div className="relative mt-4 flex-1" style={{ perspective: 1200 }}>
@@ -131,7 +173,6 @@ function SwipeCard({ card, flipped, onFlip, onDecide }: { card: Idiom; flipped: 
         tabIndex={0}
         aria-label={flipped ? 'הצג את הניב' : 'הצג את הפירוש'}
         onClick={onFlip}
-        onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), onFlip())}
         className="relative h-full min-h-[340px] w-full cursor-pointer"
         style={{ transformStyle: 'preserve-3d' }}
         animate={{ rotateY: flipped ? 180 : 0 }}

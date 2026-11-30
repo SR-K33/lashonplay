@@ -133,7 +133,7 @@ export function IdiomSheet({ idiom, onClose }: { idiom: Idiom; onClose: () => vo
               <X size={22} />
             </button>
           </div>
-          {idiom.meaning ? (
+          {idiom.meaning && idiom.verification.status !== 'draft' && idiom.verification.status !== 'rejected' ? (
             <div className="mt-4 space-y-3">
               <p className="text-[1.1rem]">{idiom.meaning}</p>
               {idiom.literal && <p className="text-muted">מילולית: {idiom.literal}</p>}

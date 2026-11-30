@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import clsx from 'clsx';
@@ -58,26 +58,37 @@ export function MatchGame() {
     return () => clearInterval(t);
   }, [done]);
 
-  useEffect(() => {
-    if (!selL || !selR) return;
-    if (selL === selR) {
-      const id = selL;
-      setMatched((m) => new Set(m).add(id));
-      record({ conceptId: id, topic: 'idioms', correct: !missed.has(id), confidence: 2, combo: 0 });
+  // ניסיון התאמה — מטופל בלחיצה עצמה (לא ב-effect), כדי שטעות לא "תיתקע"
+  const wrongTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (wrongTimer.current) clearTimeout(wrongTimer.current);
+  }, []);
+  const tryPair = (l: string, r: string) => {
+    if (l === r) {
+      setMatched((m) => new Set(m).add(l));
+      record({ conceptId: l, topic: 'idioms', correct: !missed.has(l), confidence: 2, combo: 0 });
       setSelL(null);
       setSelR(null);
-    } else {
-      setWrong(selL + '|' + selR);
-      setMissed((m) => new Set(m).add(selL));
-      if (navigator.vibrate) navigator.vibrate(50);
-      const t = setTimeout(() => {
-        setWrong(null);
-        setSelL(null);
-        setSelR(null);
-      }, 500);
-      return () => clearTimeout(t);
+      return;
     }
-  }, [selL, selR, missed, record]);
+    setWrong(l + '|' + r);
+    setMissed((m) => (m.has(l) ? m : new Set(m).add(l)));
+    if (navigator.vibrate) navigator.vibrate(50);
+    if (wrongTimer.current) clearTimeout(wrongTimer.current);
+    wrongTimer.current = setTimeout(() => {
+      setWrong(null);
+      setSelL(null);
+      setSelR(null);
+    }, 600);
+  };
+  const pick = (side: 'L' | 'R', id: string) => {
+    if (wrong) return; // מחכים שהרעידה תסתיים
+    if (side === 'L') {
+      if (selR) tryPair(id, selR);
+      else setSelL((s) => (s === id ? null : id));
+    } else if (selL) tryPair(selL, id);
+    else setSelR((s) => (s === id ? null : id));
+  };
 
   useEffect(() => {
     if (done) {
@@ -105,7 +116,8 @@ export function MatchGame() {
         key={side + o.id}
         type="button"
         disabled={isMatched}
-        onClick={() => (side === 'L' ? setSelL(o.id) : setSelR(o.id))}
+        onClick={() => pick(side, o.id)}
+        aria-pressed={sel}
         animate={isWrong ? { x: [0, -6, 6, -3, 3, 0] } : isMatched ? { scale: [1, 1.05, 1] } : {}}
         transition={{ duration: 0.35 }}
         className={clsx(
@@ -143,6 +155,20 @@ export function MatchGame() {
             {missed.size === 0 ? 'בלי אף טעות!' : `${missed.size} התאמות שגויות בדרך`} · השיא שלך: <bdi>{best ?? secs}</bdi> שנ'
           </p>
           <p className="mt-2 font-display font-semibold">+{PAIRS * 5} XP</p>
+          <ul className="mt-5 space-y-2 text-start" aria-label="הזוגות במשחק">
+            {pairs.map((p) => {
+              const miss = missed.has(p.id);
+              return (
+                <li key={p.id} className={clsx('rounded-[12px] border-2 p-3', miss ? 'border-wrong bg-wrong-soft' : 'border-line')}>
+                  <p className="font-display font-semibold">
+                    {miss && <span className="me-1 text-[0.8rem] font-bold text-wrong">טעית כאן ·</span>}
+                    {p.text}
+                  </p>
+                  <p className="text-[0.95rem] text-muted">{p.meaningShort}</p>
+                </li>
+              );
+            })}
+          </ul>
           <div className="mt-6 grid gap-3">
             <Button onClick={() => setRound((r) => r + 1)}>
               <RotateCcw size={19} /> עוד משחק

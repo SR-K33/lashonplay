@@ -79,7 +79,8 @@ export function formQuestion(target: Idiom, rng: Rng): PracticeItem | null {
     stem: null,
     options,
     correctId: 'ok',
-    explanation: target.meaning ? `הנוסח הנכון: ${target.text} — ${target.meaning}` : `הנוסח הנכון לפי הרשימה הרשמית: ${target.text}`,
+    // פירוש בהסבר רק אם אומת — כאן ה"אימות" של השאלה הוא של הנוסח, לא של הפירוש
+    explanation: target.meaning && ['verified', 'source_verified'].includes(target.verification.status) ? `הנוסח הנכון: ${target.text} — ${target.meaning}` : `הנוסח הנכון לפי הרשימה הרשמית: ${target.text}`,
     source: LIST_SOURCE,
     verification: { status: 'verified', note: 'התשובה הנכונה היא הנוסח ברשימה הרשמית; הצורות השגויות נבנו לתרגול' },
     idiom: target,
