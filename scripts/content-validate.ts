@@ -63,6 +63,8 @@ if (existsSync(privateDir)) {
   }
 }
 const ruleIds = new Set(b.banks.flatMap((x) => x.rules.map((r) => r.id)));
+// פורמט מבחן בלבד (החלטת בעל המוצר 30.11): בחלק א' — רק בחירת התשובה הנכונה
+for (const q of allQ) if (q.type !== 'choose_correct') errors.push(`${q.id}: סוג ${q.type} אינו בפורמט המבחן`);
 const ids = new Set<string>();
 for (const q of allQ) {
   if (ids.has(q.id)) errors.push(`מזהה שאלה כפול: ${q.id}`);

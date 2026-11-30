@@ -107,6 +107,54 @@ function buildIdioms() {
   return out;
 }
 
+/* ---------- המרה לפורמט המבחן (החלטת בעל המוצר 30.11: "רק פורמט מבחן") ----------
+ * שיבושים  — spot_error  → "בחרו את המשפט התקין": המשפט המקורי (עם השיבוש) מול המשפט המתוקן (2 אפשרויות, כמו בשאלון).
+ * כתיב     — spelling_choice (מילה במשפט) → "בחרו את המשפט הכתוב נכון": כל אפשרות היא המשפט המלא.
+ * פיסוק    — gershayim → בחירת משפט (כבר בפורמט משפט).
+ * המזהים נשמרים — ההתקדמות של המשתמשים ממשיכה.
+ */
+function toExamFormat(q: Loose, topic: Topic): Loose {
+  if (q.type === 'spot_error') {
+    const sentence = String(q.sentence);
+    const fixed = sentence.replace(String(q.errorText), String(q.fixText));
+    if (fixed === sentence) {
+      problems.push(`${String(q.id)}: לא ניתן להמיר (errorText לא נמצא)`);
+      return q;
+    }
+    return {
+      id: q.id,
+      topic,
+      subtopic: q.subtopic,
+      ruleId: q.ruleId,
+      difficulty: q.difficulty,
+      type: 'choose_correct',
+      prompt: 'בחרו את המשפט התקין',
+      stem: null,
+      options: [
+        { id: 'orig', text: sentence },
+        { id: 'fixed', text: fixed },
+      ],
+      correct: 'fixed',
+      explanation: q.explanation,
+      verification: q.verification,
+    };
+  }
+  if (q.type === 'spelling_choice' && typeof q.stem === 'string' && q.stem.includes('___')) {
+    const stem = q.stem;
+    const options = (q.options as { id: string; text: string }[]).map((o) => ({ id: o.id, text: stem.replace('___', o.text) }));
+    return {
+      ...q,
+      topic,
+      type: 'choose_correct',
+      prompt: 'בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד',
+      stem: null,
+      options,
+    };
+  }
+  if (q.type === 'gershayim') return { ...q, topic, type: 'choose_correct' };
+  return { ...q, topic };
+}
+
 /* ---------- בנקי שאלות ---------- */
 function buildBank(file: string, topic: Topic) {
   const raw = tryRead(join(RESEARCH, file)) as { rules?: Loose[]; questions?: Loose[] } | null;
@@ -122,9 +170,7 @@ function buildBank(file: string, topic: Topic) {
   for (const q of raw.questions ?? []) {
     const rule = q.ruleId ? ruleById.get(String(q.ruleId)) : undefined;
     const source = (q.source as Source | undefined) ?? rule?.source ?? { ...OFFICIAL_GUIDE, tier: 'draft', name: 'מקורי' };
-    // סוגים ייעודיים שהם בפועל שאלת בחירה
-    const type = q.type === 'gershayim' ? 'choose_correct' : q.type;
-    const p = Question.safeParse({ ...q, type, topic, origin: 'original', source });
+    const p = Question.safeParse({ ...toExamFormat(q, topic), origin: 'original', source });
     if (p.success) questions.push(p.data);
     else problems.push(`${file} q ${String(q.id)}: ${z.prettifyError(p.error)}`);
   }

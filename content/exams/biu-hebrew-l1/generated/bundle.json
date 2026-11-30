@@ -1,5 +1,5 @@
 {
- "version": "2026-11-30T14:12:43.595Z",
+ "version": "2026-11-30T14:14:53.372Z",
  "blueprint": {
   "examId": "biu-hebrew-l1",
   "examDate": "2026-12-13",
@@ -7317,7 +7317,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.kdei",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "לציון מטרה כותבים 'כדי'; 'בכדי' במשמעות 'בשביל' אינו תקני.",
      "origin": "original",
      "source": {
@@ -7330,10 +7330,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "הסטודנטים נפגשו בספרייה בכדי לחזור יחד על החומר לקראת הבחינה.",
-     "errorText": "בכדי",
-     "fixText": "כדי"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "הסטודנטים נפגשו בספרייה בכדי לחזור יחד על החומר לקראת הבחינה."
+      },
+      {
+       "id": "fixed",
+       "text": "הסטודנטים נפגשו בספרייה כדי לחזור יחד על החומר לקראת הבחינה."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.connectives.003",
@@ -7413,7 +7422,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.hayot_she",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "'היות ו־' אינו תקני; כותבים 'היות ש־' (או 'מכיוון ש־').",
      "origin": "original",
      "source": {
@@ -7426,10 +7435,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "היות והספרייה תהיה סגורה בחג, מועד ההגשה נדחה ליום ראשון.",
-     "errorText": "היות והספרייה",
-     "fixText": "היות שהספרייה"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "היות והספרייה תהיה סגורה בחג, מועד ההגשה נדחה ליום ראשון."
+      },
+      {
+       "id": "fixed",
+       "text": "היות שהספרייה תהיה סגורה בחג, מועד ההגשה נדחה ליום ראשון."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.conditionals.001",
@@ -7477,7 +7495,7 @@
      "subtopic": "conditionals",
      "ruleId": "rule.shib.im_condition",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "לתנאי משתמשים ב'אם'. 'במידה ו־' שגוי גם בגלל הו' וגם משום שאין כאן מידה.",
      "origin": "original",
      "source": {
@@ -7490,10 +7508,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "במידה והאולם יהיה תפוס, ההרצאה תועבר לכיתה אחרת.",
-     "errorText": "במידה והאולם",
-     "fixText": "אם האולם"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "במידה והאולם יהיה תפוס, ההרצאה תועבר לכיתה אחרת."
+      },
+      {
+       "id": "fixed",
+       "text": "אם האולם יהיה תפוס, ההרצאה תועבר לכיתה אחרת."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.conditionals.003",
@@ -7573,7 +7600,7 @@
      "subtopic": "conditionals",
      "ruleId": "rule.shib.ilu",
      "difficulty": 2,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "המשחק כבר לא נגמר בתיקו — זה תנאי בטל, ולכן פותחים ב'אילו' (או 'לו').",
      "origin": "original",
      "source": {
@@ -7586,10 +7613,19 @@
       "status": "source_verified",
       "note": "הפסילה של 'אם היה... היה' היא עמדת מתקני לשון; האקדמיה לא פסקה במבנה."
      },
-     "type": "spot_error",
-     "sentence": "אם המשחק היה נגמר בתיקו, הקבוצה הייתה עולה לגמר.",
-     "errorText": "אם",
-     "fixText": "אילו"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "אם המשחק היה נגמר בתיקו, הקבוצה הייתה עולה לגמר."
+      },
+      {
+       "id": "fixed",
+       "text": "אילו המשחק היה נגמר בתיקו, הקבוצה הייתה עולה לגמר."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.connectives.006",
@@ -7629,7 +7665,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.kshe",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "זו פסוקית זמן, ולכן צריך 'כש־' ולא 'ש־' לבדה.",
      "origin": "original",
      "source": {
@@ -7642,10 +7678,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "שהייתי בכיתה ג', עברנו לגור בחיפה.",
-     "errorText": "שהייתי",
-     "fixText": "כשהייתי"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "שהייתי בכיתה ג', עברנו לגור בחיפה."
+      },
+      {
+       "id": "fixed",
+       "text": "כשהייתי בכיתה ג', עברנו לגור בחיפה."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.connectives.008",
@@ -7653,7 +7698,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.kshe",
      "difficulty": 2,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "מדובר ברגע מסוים ומוגדר, ולכן פותחים ב'כש־' או ב'כאשר'. 'מתי ש־' מתאים רק לזמן לא־מוגדר ('מתי שתרצו').",
      "origin": "original",
      "source": {
@@ -7666,10 +7711,19 @@
       "status": "needs_review",
       "note": "פסילת 'מתי ש־' לזמן מוגדר נגזרת מהגדרת מילון האקדמיה; אין פסיקה מפורשת."
      },
-     "type": "spot_error",
-     "sentence": "מתי שהרכבת עצרה בתחנה, כל הנוסעים מיהרו לרדת.",
-     "errorText": "מתי שהרכבת",
-     "fixText": "כשהרכבת"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "מתי שהרכבת עצרה בתחנה, כל הנוסעים מיהרו לרדת."
+      },
+      {
+       "id": "fixed",
+       "text": "כשהרכבת עצרה בתחנה, כל הנוסעים מיהרו לרדת."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.connectives.009",
@@ -7709,7 +7763,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.nireh_she",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "במקום 'כנראה ש־' כותבים 'נראה ש־' (או: 'החנות כנראה תיסגר...').",
      "origin": "original",
      "source": {
@@ -7722,10 +7776,19 @@
       "status": "needs_review",
       "note": "אין פסיקה מפורשת של האקדמיה נגד 'כנראה ש־'; מבוסס על השאלון הרשמי לדוגמה."
      },
-     "type": "spot_error",
-     "sentence": "כנראה שהחנות תיסגר מוקדם בערב החג.",
-     "errorText": "כנראה שהחנות",
-     "fixText": "נראה שהחנות"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "כנראה שהחנות תיסגר מוקדם בערב החג."
+      },
+      {
+       "id": "fixed",
+       "text": "נראה שהחנות תיסגר מוקדם בערב החג."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.other.001",
@@ -7769,7 +7832,7 @@
      "subtopic": "other",
      "ruleId": "rule.shib.ze_et_ze",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "להבעת הדדיות מומלץ 'זה את זה' במקום 'אחד את השני'.",
      "origin": "original",
      "source": {
@@ -7782,10 +7845,19 @@
       "status": "source_verified",
       "note": "המלצת מתקני הלשון, לא החלטת מליאה."
      },
-     "type": "spot_error",
-     "sentence": "השחקנים בקבוצה מעודדים אחד את השני גם אחרי הפסד.",
-     "errorText": "אחד את השני",
-     "fixText": "זה את זה"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "השחקנים בקבוצה מעודדים אחד את השני גם אחרי הפסד."
+      },
+      {
+       "id": "fixed",
+       "text": "השחקנים בקבוצה מעודדים זה את זה גם אחרי הפסד."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.other.003",
@@ -7901,7 +7973,7 @@
      "subtopic": "agreement",
      "ruleId": "rule.shib.agreement_nismach",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "הפועל מתאים לנסמך 'רשימת' (נקבה יחידה), ולא ל'משתתפים'.",
      "origin": "original",
      "source": {
@@ -7914,10 +7986,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "רשימת המשתתפים בכנס נשלחו לכל המרצים.",
-     "errorText": "נשלחו",
-     "fixText": "נשלחה"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "רשימת המשתתפים בכנס נשלחו לכל המרצים."
+      },
+      {
+       "id": "fixed",
+       "text": "רשימת המשתתפים בכנס נשלחה לכל המרצים."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.agreement.004",
@@ -7925,7 +8006,7 @@
      "subtopic": "agreement",
      "ruleId": "rule.shib.agreement_nismach",
      "difficulty": 2,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "הגרעין הוא 'דמי' (זכר רבים), ולכן 'ישולמו' — לא לפי 'ההרשמה'.",
      "origin": "original",
      "source": {
@@ -7938,10 +8019,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "דמי ההרשמה לחוג תשולם עד סוף החודש.",
-     "errorText": "תשולם",
-     "fixText": "ישולמו"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "דמי ההרשמה לחוג תשולם עד סוף החודש."
+      },
+      {
+       "id": "fixed",
+       "text": "דמי ההרשמה לחוג ישולמו עד סוף החודש."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.word_order.001",
@@ -8017,7 +8107,7 @@
      "subtopic": "word_order",
      "ruleId": "rule.shib.two_nismachim",
      "difficulty": 2,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "לא מצמידים שני נסמכים לסומך אחד; משלימים את הצירוף הראשון ומפנים אליו בכינוי: 'ותלמידיו'.",
      "origin": "original",
      "source": {
@@ -8030,10 +8120,19 @@
       "status": "source_verified",
       "note": "המלצת רוב מתקני הלשון; האקדמיה מציינת שהדעות חלוקות."
      },
-     "type": "spot_error",
-     "sentence": "מורי ותלמידי בית הספר השתתפו בטקס.",
-     "errorText": "מורי ותלמידי בית הספר",
-     "fixText": "מורי בית הספר ותלמידיו"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "מורי ותלמידי בית הספר השתתפו בטקס."
+      },
+      {
+       "id": "fixed",
+       "text": "מורי בית הספר ותלמידיו השתתפו בטקס."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.word_order.004",
@@ -8077,7 +8176,7 @@
      "subtopic": "word_order",
      "ruleId": "rule.shib.smichut_definite",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "בצירוף סמיכות מיודעים רק את הסומך: 'מבני הנוער'.",
      "origin": "original",
      "source": {
@@ -8090,10 +8189,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "רבים מהבני נוער בשכונה מתנדבים במועדון.",
-     "errorText": "מהבני נוער",
-     "fixText": "מבני הנוער"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "רבים מהבני נוער בשכונה מתנדבים במועדון."
+      },
+      {
+       "id": "fixed",
+       "text": "רבים מבני הנוער בשכונה מתנדבים במועדון."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.word_order.006",
@@ -8209,7 +8317,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.dates",
      "difficulty": 2,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "תאריך מציינים במספר מונה בלשון זכר; 'עשרים וחמישי בחודש' אינה צורה תקנית.",
      "origin": "original",
      "source": {
@@ -8222,10 +8330,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "ההרשמה לקורס תיפתח בעשרים וחמישי לחודש.",
-     "errorText": "בעשרים וחמישי",
-     "fixText": "בעשרים וחמישה"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "ההרשמה לקורס תיפתח בעשרים וחמישי לחודש."
+      },
+      {
+       "id": "fixed",
+       "text": "ההרשמה לקורס תיפתח בעשרים וחמישה לחודש."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.numbers.003",
@@ -8305,7 +8422,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.pi",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "אחרי 'פי' המספר בא בלשון זכר: 'פי שניים'.",
      "origin": "original",
      "source": {
@@ -8318,10 +8435,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "האולם החדש גדול פי שתיים מהאולם הישן.",
-     "errorText": "שתיים",
-     "fixText": "שניים"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "האולם החדש גדול פי שתיים מהאולם הישן."
+      },
+      {
+       "id": "fixed",
+       "text": "האולם החדש גדול פי שניים מהאולם הישן."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.numbers.006",
@@ -8401,7 +8527,7 @@
      "subtopic": "numbers",
      "ruleId": "rule.shib.number_gender",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "לפני שם עצם באה צורת הנסמך: 'שתי שנים'.",
      "origin": "original",
      "source": {
@@ -8414,10 +8540,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "הפרויקט נמשך שתיים שנים ועלה יותר מהמתוכנן.",
-     "errorText": "שתיים",
-     "fixText": "שתי"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "הפרויקט נמשך שתיים שנים ועלה יותר מהמתוכנן."
+      },
+      {
+       "id": "fixed",
+       "text": "הפרויקט נמשך שתי שנים ועלה יותר מהמתוכנן."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.numbers.009",
@@ -8529,7 +8664,7 @@
      "subtopic": "forms",
      "ruleId": "rule.shib.nehalim",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "צורת הרבים של 'נוהל' היא 'נהלים'.",
      "origin": "original",
      "source": {
@@ -8542,10 +8677,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "בעקבות התאונה עודכנו כל הנוהלים במחלקה.",
-     "errorText": "הנוהלים",
-     "fixText": "הנהלים"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "בעקבות התאונה עודכנו כל הנוהלים במחלקה."
+      },
+      {
+       "id": "fixed",
+       "text": "בעקבות התאונה עודכנו כל הנהלים במחלקה."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.prepositions.001",
@@ -8589,7 +8733,7 @@
      "subtopic": "prepositions",
      "ruleId": "rule.shib.bet_instrument",
      "difficulty": 1,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "הסכין היא הכלי, ולכן 'פרס בסכין'; 'עם' מציינת שיתוף.",
      "origin": "original",
      "source": {
@@ -8602,10 +8746,19 @@
       "status": "needs_review",
       "note": "פסילת 'עם' לכלי היא הסקה ממילון האקדמיה; תואם את השאלון הרשמי."
      },
-     "type": "spot_error",
-     "sentence": "השף פרס את הלחם עם סכין משוננת.",
-     "errorText": "עם סכין",
-     "fixText": "בסכין"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "השף פרס את הלחם עם סכין משוננת."
+      },
+      {
+       "id": "fixed",
+       "text": "השף פרס את הלחם בסכין משוננת."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.prepositions.003",
@@ -8753,7 +8906,7 @@
      "subtopic": "other",
      "ruleId": "rule.shib.unlinked_relative",
      "difficulty": 2,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "פסוקית זיקה צריכה 'ש־': 'המאמר שהתבססנו עליו'.",
      "origin": "original",
      "source": {
@@ -8766,10 +8919,19 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spot_error",
-     "sentence": "המאמר עליו התבססנו בעבודה פורסם לפני שנתיים.",
-     "errorText": "עליו התבססנו",
-     "fixText": "שהתבססנו עליו"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "המאמר עליו התבססנו בעבודה פורסם לפני שנתיים."
+      },
+      {
+       "id": "fixed",
+       "text": "המאמר שהתבססנו עליו בעבודה פורסם לפני שנתיים."
+      }
+     ],
+     "correct": "fixed"
     },
     {
      "id": "shib.orig.ambiguity.001",
@@ -8885,7 +9047,7 @@
      "subtopic": "connectives",
      "ruleId": "rule.shib.af_al_pi_she",
      "difficulty": 2,
-     "prompt": "הקישו על המילה השגויה",
+     "prompt": "בחרו את המשפט התקין",
      "explanation": "לפני פסוקית כותבים 'אף על פי ש־' (או 'אף ש־'); 'על אף' בא לפני שם עצם ('על אף המאמץ').",
      "origin": "original",
      "source": {
@@ -8898,10 +9060,19 @@
       "status": "source_verified",
       "note": "עמדת עורכי הלשון כפי שמתוארת בעמוד, לא החלטת מליאה."
      },
-     "type": "spot_error",
-     "sentence": "על אף שהתאמן קשה, הוא לא נבחר לנבחרת.",
-     "errorText": "על אף שהתאמן",
-     "fixText": "אף על פי שהתאמן"
+     "type": "choose_correct",
+     "stem": null,
+     "options": [
+      {
+       "id": "orig",
+       "text": "על אף שהתאמן קשה, הוא לא נבחר לנבחרת."
+      },
+      {
+       "id": "fixed",
+       "text": "אף על פי שהתאמן קשה, הוא לא נבחר לנבחרת."
+      }
+     ],
+     "correct": "fixed"
     }
    ]
   },
@@ -11326,7 +11497,7 @@
      "subtopic": "vowel_u",
      "ruleId": "rule.spell.u-vav",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל u (קובוץ) תמיד נכתב ב-ו: שולחן.",
      "origin": "original",
      "source": {
@@ -11339,20 +11510,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "הצלחות כבר מונחות על ___ האוכל.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "שולחן"
+       "text": "הצלחות כבר מונחות על שולחן האוכל."
       },
       {
        "id": "b",
-       "text": "שוולחן"
+       "text": "הצלחות כבר מונחות על שוולחן האוכל."
       },
       {
        "id": "c",
-       "text": "שלחן"
+       "text": "הצלחות כבר מונחות על שלחן האוכל."
       }
      ],
      "correct": "a"
@@ -11363,7 +11534,7 @@
      "subtopic": "vowel_u",
      "ruleId": "rule.spell.u-vav",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל u נכתב תמיד ב-ו, והמילה מסתיימת ב-ה: קופסה.",
      "origin": "original",
      "source": {
@@ -11376,20 +11547,20 @@
       "status": "source_verified",
       "note": "המסיח 'קופסא' הוא כתיב נפוץ אך לא תקני; הכתיב הרשמי בדפים: קופסה."
      },
-     "type": "spelling_choice",
-     "stem": "קניתי ___ קטנה לעפרונות.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "קופסה"
+       "text": "קניתי קופסה קטנה לעפרונות."
       },
       {
        "id": "b",
-       "text": "קופסא"
+       "text": "קניתי קופסא קטנה לעפרונות."
       },
       {
        "id": "c",
-       "text": "קפסה"
+       "text": "קניתי קפסה קטנה לעפרונות."
       }
      ],
      "correct": "a"
@@ -11400,7 +11571,7 @@
      "subtopic": "vowel_u",
      "ruleId": "rule.spell.u-vav",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "u נכתב ב-ו, ו-י העיצורית שליד ה-ו נכתבת פעם אחת בלבד: מצוין.",
      "origin": "original",
      "source": {
@@ -11413,20 +11584,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "הציון שלה במבחן היה ___.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "מצוין"
+       "text": "הציון שלה במבחן היה מצוין."
       },
       {
        "id": "b",
-       "text": "מצויין"
+       "text": "הציון שלה במבחן היה מצויין."
       },
       {
        "id": "c",
-       "text": "מצווין"
+       "text": "הציון שלה במבחן היה מצווין."
       }
      ],
      "correct": "a"
@@ -11437,7 +11608,7 @@
      "subtopic": "vowel_u",
      "ruleId": "rule.spell.u-vav",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "בבניין הופעל צליל u נכתב ב-ו אחת: הופל.",
      "origin": "original",
      "source": {
@@ -11450,20 +11621,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "השחקן ___ ברחבה, והשופט שרק לפנדל.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "הופיל"
+       "text": "השחקן הופיל ברחבה, והשופט שרק לפנדל."
       },
       {
        "id": "b",
-       "text": "הופל"
+       "text": "השחקן הופל ברחבה, והשופט שרק לפנדל."
       },
       {
        "id": "c",
-       "text": "הוופל"
+       "text": "השחקן הוופל ברחבה, והשופט שרק לפנדל."
       }
      ],
      "correct": "b"
@@ -11474,7 +11645,7 @@
      "subtopic": "vowel_u",
      "ruleId": "rule.spell.u-vav",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל u (קובוץ, דֻּבְדְּבָן) נכתב ב-ו; צליל e שאחריו בלי אות נוספת: דובדבן.",
      "origin": "original",
      "source": {
@@ -11487,20 +11658,20 @@
       "status": "needs_review",
       "note": "נגזר מכלל; לא אומת מול אתר האקדמיה (האתר חסם גישה אוטומטית)."
      },
-     "type": "spelling_choice",
-     "stem": "על העוגה הונח ___ אדום.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "דובדובן"
+       "text": "על העוגה הונח דובדובן אדום."
       },
       {
        "id": "b",
-       "text": "דבדבן"
+       "text": "על העוגה הונח דבדבן אדום."
       },
       {
        "id": "c",
-       "text": "דובדבן"
+       "text": "על העוגה הונח דובדבן אדום."
       }
      ],
      "correct": "c"
@@ -11511,7 +11682,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-vav",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל o (חולם) נכתב בדרך כלל ב-ו: אוזן.",
      "origin": "original",
      "source": {
@@ -11524,20 +11695,20 @@
       "status": "source_verified",
       "note": "'אזן' היא מילה תקינה (פועל: אִזֵּן) אך אינה מתאימה להקשר."
      },
-     "type": "spelling_choice",
-     "stem": "יש לה ___ מוזיקלית מצוינת.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "אוזין"
+       "text": "יש לה אוזין מוזיקלית מצוינת."
       },
       {
        "id": "b",
-       "text": "אזן"
+       "text": "יש לה אזן מוזיקלית מצוינת."
       },
       {
        "id": "c",
-       "text": "אוזן"
+       "text": "יש לה אוזן מוזיקלית מצוינת."
       }
      ],
      "correct": "c"
@@ -11548,7 +11719,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-vav",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל o נכתב ב-ו (למצוא), ואין י אחרי ה-ל כי בא אחריה שווא נח.",
      "origin": "original",
      "source": {
@@ -11561,20 +11732,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "בשעות העומס קשה ___ חניה במרכז העיר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "למצא"
+       "text": "בשעות העומס קשה למצא חניה במרכז העיר."
       },
       {
        "id": "b",
-       "text": "למצוא"
+       "text": "בשעות העומס קשה למצוא חניה במרכז העיר."
       },
       {
        "id": "c",
-       "text": "לימצוא"
+       "text": "בשעות העומס קשה לימצוא חניה במרכז העיר."
       }
      ],
      "correct": "b"
@@ -11585,7 +11756,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-vav",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל o בפועל (יִגְמֹר) נכתב ב-ו; אין י אחרי ה-י הראשונה כי בא שווא נח.",
      "origin": "original",
      "source": {
@@ -11598,20 +11769,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "הוא ___ את העבודה עד מחר בבוקר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "יגמר"
+       "text": "הוא יגמר את העבודה עד מחר בבוקר."
       },
       {
        "id": "b",
-       "text": "ייגמור"
+       "text": "הוא ייגמור את העבודה עד מחר בבוקר."
       },
       {
        "id": "c",
-       "text": "יגמור"
+       "text": "הוא יגמור את העבודה עד מחר בבוקר."
       }
      ],
      "correct": "c"
@@ -11622,7 +11793,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-no-vav",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "כשאחרי צליל o באה א שקטה, לא כותבים ו: זאת.",
      "origin": "original",
      "source": {
@@ -11635,20 +11806,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "___ הייתה החלטה נבונה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "זואת"
+       "text": "זואת הייתה החלטה נבונה."
       },
       {
        "id": "b",
-       "text": "זות"
+       "text": "זות הייתה החלטה נבונה."
       },
       {
        "id": "c",
-       "text": "זאת"
+       "text": "זאת הייתה החלטה נבונה."
       }
      ],
      "correct": "c"
@@ -11659,7 +11830,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-no-vav",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "אחרי צליל o באה א שקטה – לכן אין ו: ראש.",
      "origin": "original",
      "source": {
@@ -11672,20 +11843,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "יש לי כאב ___ חזק.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "רואש"
+       "text": "יש לי כאב רואש חזק."
       },
       {
        "id": "b",
-       "text": "ראש"
+       "text": "יש לי כאב ראש חזק."
       },
       {
        "id": "c",
-       "text": "ראוש"
+       "text": "יש לי כאב ראוש חזק."
       }
      ],
      "correct": "b"
@@ -11696,7 +11867,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-no-vav",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "בפעלים שהשורש שלהם מתחיל ב-א, צליל o שלפני ה-א נכתב בלי ו. בסוף המילה יש פתח (תֹּאכַל), ולכן גם שם אין ו: תאכל.",
      "origin": "original",
      "source": {
@@ -11709,20 +11880,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "אם לא ___ עכשיו, האוכל יתקרר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "תואכל"
+       "text": "אם לא תואכל עכשיו, האוכל יתקרר."
       },
       {
        "id": "b",
-       "text": "תאכל"
+       "text": "אם לא תאכל עכשיו, האוכל יתקרר."
       },
       {
        "id": "c",
-       "text": "תאכול"
+       "text": "אם לא תאכול עכשיו, האוכל יתקרר."
       }
      ],
      "correct": "b"
@@ -11733,7 +11904,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-hataf-kamats",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "חטף־קמץ באמצע המילה נכתב ב-ו, ו-y בסיומת -ayim נכתבת ביי: צוהריים.",
      "origin": "original",
      "source": {
@@ -11746,20 +11917,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "ארוחת ___ תוגש באחת.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "הצהרים"
+       "text": "ארוחת הצהרים תוגש באחת."
       },
       {
        "id": "b",
-       "text": "הצוהריים"
+       "text": "ארוחת הצוהריים תוגש באחת."
       },
       {
        "id": "c",
-       "text": "הצהריים"
+       "text": "ארוחת הצהריים תוגש באחת."
       }
      ],
      "correct": "b"
@@ -11770,7 +11941,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-hataf-kamats",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "חטף־קמץ שאינו בתחילת המילה נכתב ב-ו: מוחרת.",
      "origin": "original",
      "source": {
@@ -11783,20 +11954,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "ביום ___ קמנו מוקדם וחזרנו הביתה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "המחרת"
+       "text": "ביום המחרת קמנו מוקדם וחזרנו הביתה."
       },
       {
        "id": "b",
-       "text": "המוחורת"
+       "text": "ביום המוחורת קמנו מוקדם וחזרנו הביתה."
       },
       {
        "id": "c",
-       "text": "המוחרת"
+       "text": "ביום המוחרת קמנו מוקדם וחזרנו הביתה."
       }
      ],
      "correct": "c"
@@ -11807,7 +11978,7 @@
      "subtopic": "vowel_o",
      "ruleId": "rule.spell.o-vav",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל o (חולם, תּוֹכְנָה) נכתב ב-ו: תוכנה.",
      "origin": "original",
      "source": {
@@ -11820,20 +11991,20 @@
       "status": "needs_review",
       "note": "נגזר מכלל; לא אומת מול אתר האקדמיה (האתר חסם גישה אוטומטית). 'תכנה' היא צורה תקינה של פועל (תִּכְּנָה) אך אינה מתאימה להקשר."
      },
-     "type": "spelling_choice",
-     "stem": "התקנתי ___ חדשה במחשב.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "תוכנה"
+       "text": "התקנתי תוכנה חדשה במחשב."
       },
       {
        "id": "b",
-       "text": "תכנה"
+       "text": "התקנתי תכנה חדשה במחשב."
       },
       {
        "id": "c",
-       "text": "תוכנא"
+       "text": "התקנתי תוכנא חדשה במחשב."
       }
      ],
      "correct": "a"
@@ -11844,7 +12015,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-yod",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל i שאין אחריו שווא נח נכתב ב-י: גיבור.",
      "origin": "original",
      "source": {
@@ -11857,20 +12028,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "כולם ראו בו ___ אמיתי.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "גייבור"
+       "text": "כולם ראו בו גייבור אמיתי."
       },
       {
        "id": "b",
-       "text": "גבור"
+       "text": "כולם ראו בו גבור אמיתי."
       },
       {
        "id": "c",
-       "text": "גיבור"
+       "text": "כולם ראו בו גיבור אמיתי."
       }
      ],
      "correct": "c"
@@ -11881,7 +12052,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-yod",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל i בלי שווא נח אחריו נכתב ב-י אחת: ביקורת.",
      "origin": "original",
      "source": {
@@ -11894,20 +12065,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "הסרט קיבל ___ חיובית בעיתונים.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "בקורת"
+       "text": "הסרט קיבל בקורת חיובית בעיתונים."
       },
       {
        "id": "b",
-       "text": "בייקורת"
+       "text": "הסרט קיבל בייקורת חיובית בעיתונים."
       },
       {
        "id": "c",
-       "text": "ביקורת"
+       "text": "הסרט קיבל ביקורת חיובית בעיתונים."
       }
      ],
      "correct": "c"
@@ -11918,7 +12089,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-yod",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל i שאחריו אות דגושה (לא שווא נח) נכתב ב-י: כיתה.",
      "origin": "original",
      "source": {
@@ -11931,20 +12102,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "___ ט' יוצאת מחר לטיול שנתי.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "כתה"
+       "text": "כתה ט' יוצאת מחר לטיול שנתי."
       },
       {
        "id": "b",
-       "text": "כייתה"
+       "text": "כייתה ט' יוצאת מחר לטיול שנתי."
       },
       {
        "id": "c",
-       "text": "כיתה"
+       "text": "כיתה ט' יוצאת מחר לטיול שנתי."
       }
      ],
      "correct": "c"
@@ -11955,7 +12126,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-yod",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל i שאין אחריו שווא נח נכתב ב-י: אישה.",
      "origin": "original",
      "source": {
@@ -11968,20 +12139,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "___ צעירה עלתה לאוטובוס.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "אשה"
+       "text": "אשה צעירה עלתה לאוטובוס."
       },
       {
        "id": "b",
-       "text": "אישה"
+       "text": "אישה צעירה עלתה לאוטובוס."
       },
       {
        "id": "c",
-       "text": "איישה"
+       "text": "איישה צעירה עלתה לאוטובוס."
       }
      ],
      "correct": "b"
@@ -11992,7 +12163,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-no-yod-shva",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "אחרי צליל i בא שווא נח (מִשְׂרָד) – לכן אין י: משרד.",
      "origin": "original",
      "source": {
@@ -12005,20 +12176,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "היא עובדת ב___ גדול במרכז העיר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "מיישרד"
+       "text": "היא עובדת במיישרד גדול במרכז העיר."
       },
       {
        "id": "b",
-       "text": "משרד"
+       "text": "היא עובדת במשרד גדול במרכז העיר."
       },
       {
        "id": "c",
-       "text": "מישרד"
+       "text": "היא עובדת במישרד גדול במרכז העיר."
       }
      ],
      "correct": "b"
@@ -12029,7 +12200,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-no-yod-shva",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "אחרי ה-i שבראש המילה בא שווא נח (דִּמְיוֹן) – לכן אין י אחרי ה-ד.",
      "origin": "original",
      "source": {
@@ -12042,20 +12213,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "לילד הזה יש ___ עשיר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "דימיון"
+       "text": "לילד הזה יש דימיון עשיר."
       },
       {
        "id": "b",
-       "text": "דמיון"
+       "text": "לילד הזה יש דמיון עשיר."
       },
       {
        "id": "c",
-       "text": "דמייון"
+       "text": "לילד הזה יש דמייון עשיר."
       }
      ],
      "correct": "b"
@@ -12066,7 +12237,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-no-yod-shva",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "בהתפעל בא שווא נח אחרי ה-i (הִתְ־) – לכן לא כותבים י: התלבש.",
      "origin": "original",
      "source": {
@@ -12079,20 +12250,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "הוא ___ מהר ויצא מהבית.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "היתלבש"
+       "text": "הוא היתלבש מהר ויצא מהבית."
       },
       {
        "id": "b",
-       "text": "התלבש"
+       "text": "הוא התלבש מהר ויצא מהבית."
       },
       {
        "id": "c",
-       "text": "התלביש"
+       "text": "הוא התלביש מהר ויצא מהבית."
       }
      ],
      "correct": "b"
@@ -12103,7 +12274,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-exceptions",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "בנטיית המילה בת לא כותבים י: בתו. 'ביתו' פירושה 'הבית שלו'.",
      "origin": "original",
      "source": {
@@ -12116,20 +12287,20 @@
       "status": "source_verified",
       "note": "'ביתו' תקינה במשמעות 'הבית שלו'; ההקשר ('בת השש', 'יום הולדתה') מתאים רק לבת."
      },
-     "type": "spelling_choice",
-     "stem": "הוא חגג עם ___ בת השש את יום הולדתה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "בתוו"
+       "text": "הוא חגג עם בתוו בת השש את יום הולדתה."
       },
       {
        "id": "b",
-       "text": "ביתו"
+       "text": "הוא חגג עם ביתו בת השש את יום הולדתה."
       },
       {
        "id": "c",
-       "text": "בתו"
+       "text": "הוא חגג עם בתו בת השש את יום הולדתה."
       }
      ],
      "correct": "c"
@@ -12140,7 +12311,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-exceptions",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "לפני הרצף יו (שנשמע yo) לא מסמנים את ה-i ב-י נוספת: נטיות.",
      "origin": "original",
      "source": {
@@ -12153,20 +12324,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "יש לו ___ ברורות למדעים.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "נטיות"
+       "text": "יש לו נטיות ברורות למדעים."
       },
       {
        "id": "b",
-       "text": "ניטיות"
+       "text": "יש לו ניטיות ברורות למדעים."
       },
       {
        "id": "c",
-       "text": "נטייות"
+       "text": "יש לו נטייות ברורות למדעים."
       }
      ],
      "correct": "a"
@@ -12177,7 +12348,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.i-exceptions",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "בבניין הפעיל, כשאין שווא אחרי ה-ה, לא כותבים י אחרי ה-ה: הציג.",
      "origin": "original",
      "source": {
@@ -12190,20 +12361,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "הסטודנט ___ את העבודה בפני הכיתה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "הצייג"
+       "text": "הסטודנט הצייג את העבודה בפני הכיתה."
       },
       {
        "id": "b",
-       "text": "הציג"
+       "text": "הסטודנט הציג את העבודה בפני הכיתה."
       },
       {
        "id": "c",
-       "text": "היציג"
+       "text": "הסטודנט היציג את העבודה בפני הכיתה."
       }
      ],
      "correct": "b"
@@ -12214,7 +12385,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.piallon",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "במשקל פִּעָלוֹן ה-י נשמרת גם בנטיות: זיכרון – זיכרונות.",
      "origin": "original",
      "source": {
@@ -12227,20 +12398,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "סבא כתב ספר ___ על ילדותו.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "זכרונות"
+       "text": "סבא כתב ספר זכרונות על ילדותו."
       },
       {
        "id": "b",
-       "text": "זכירונות"
+       "text": "סבא כתב ספר זכירונות על ילדותו."
       },
       {
        "id": "c",
-       "text": "זיכרונות"
+       "text": "סבא כתב ספר זיכרונות על ילדותו."
       }
      ],
      "correct": "c"
@@ -12251,7 +12422,7 @@
      "subtopic": "vowel_i",
      "ruleId": "rule.spell.piallon",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "במילים לועזיות כותבים י גם לפני שווא נח: מיליון.",
      "origin": "original",
      "source": {
@@ -12264,20 +12435,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "הפרויקט עלה ___ שקלים.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "מילליון"
+       "text": "הפרויקט עלה מילליון שקלים."
       },
       {
        "id": "b",
-       "text": "מליון"
+       "text": "הפרויקט עלה מליון שקלים."
       },
       {
        "id": "c",
-       "text": "מיליון"
+       "text": "הפרויקט עלה מיליון שקלים."
       }
      ],
      "correct": "c"
@@ -12288,7 +12459,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-no-yod",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל e נכתב בדרך כלל בלי י: אזור.",
      "origin": "original",
      "source": {
@@ -12301,20 +12472,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "זה ___ שקט ונעים בעיר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "אזוור"
+       "text": "זה אזוור שקט ונעים בעיר."
       },
       {
        "id": "b",
-       "text": "איזור"
+       "text": "זה איזור שקט ונעים בעיר."
       },
       {
        "id": "c",
-       "text": "אזור"
+       "text": "זה אזור שקט ונעים בעיר."
       }
      ],
      "correct": "c"
@@ -12325,7 +12496,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-no-yod",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל e (צירי) נכתב בדרך כלל בלי י: ממד.",
      "origin": "original",
      "source": {
@@ -12338,20 +12509,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "לתמונה הזאת יש ___ של עומק.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "מיימד"
+       "text": "לתמונה הזאת יש מיימד של עומק."
       },
       {
        "id": "b",
-       "text": "מימד"
+       "text": "לתמונה הזאת יש מימד של עומק."
       },
       {
        "id": "c",
-       "text": "ממד"
+       "text": "לתמונה הזאת יש ממד של עומק."
       }
      ],
      "correct": "c"
@@ -12362,7 +12533,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-no-yod",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל e נכתב בלי י, וצליל o ב-ו: אפוא.",
      "origin": "original",
      "source": {
@@ -12375,20 +12546,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "אם כן, ___, נתחיל מההתחלה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "איפוא"
+       "text": "אם כן, איפוא, נתחיל מההתחלה."
       },
       {
        "id": "b",
-       "text": "אפוא"
+       "text": "אם כן, אפוא, נתחיל מההתחלה."
       },
       {
        "id": "c",
-       "text": "אפו"
+       "text": "אם כן, אפו, נתחיל מההתחלה."
       }
      ],
      "correct": "b"
@@ -12399,7 +12570,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-yod-root",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "במילה כיצד ה-e נכתבת עם י – זו אחת המילים שבהן ה-י שייכת למילה.",
      "origin": "original",
      "source": {
@@ -12412,20 +12583,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "___ מגיעים לספרייה העירונית?",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "כייצד"
+       "text": "כייצד מגיעים לספרייה העירונית?"
       },
       {
        "id": "b",
-       "text": "כיצד"
+       "text": "כיצד מגיעים לספרייה העירונית?"
       },
       {
        "id": "c",
-       "text": "כצד"
+       "text": "כצד מגיעים לספרייה העירונית?"
       }
      ],
      "correct": "b"
@@ -12436,7 +12607,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-compensatory",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "צליל e שבא במקום חיריק לפני א (שאינה מקבלת דגש) נכתב ב-י: ריאיון.",
      "origin": "original",
      "source": {
@@ -12449,20 +12620,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "הוא התכונן היטב ל___ העבודה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "רייאיון"
+       "text": "הוא התכונן היטב לרייאיון העבודה."
       },
       {
        "id": "b",
-       "text": "ראיון"
+       "text": "הוא התכונן היטב לראיון העבודה."
       },
       {
        "id": "c",
-       "text": "ריאיון"
+       "text": "הוא התכונן היטב לריאיון העבודה."
       }
      ],
      "correct": "c"
@@ -12473,7 +12644,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-compensatory",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "לפני ה (שאינה מקבלת דגש) צליל e נכתב ב-י: ליהנות.",
      "origin": "original",
      "source": {
@@ -12486,20 +12657,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "באנו ___ מההופעה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "לייהנות"
+       "text": "באנו לייהנות מההופעה."
       },
       {
        "id": "b",
-       "text": "להנות"
+       "text": "באנו להנות מההופעה."
       },
       {
        "id": "c",
-       "text": "ליהנות"
+       "text": "באנו ליהנות מההופעה."
       }
      ],
      "correct": "c"
@@ -12510,7 +12681,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-compensatory",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "לפני א צליל e נכתב ב-י: תיאור.",
      "origin": "original",
      "source": {
@@ -12523,20 +12694,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "העד נתן ___ מדויק של האירוע.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "תיאור"
+       "text": "העד נתן תיאור מדויק של האירוע."
       },
       {
        "id": "b",
-       "text": "תייאור"
+       "text": "העד נתן תייאור מדויק של האירוע."
       },
       {
        "id": "c",
-       "text": "תאור"
+       "text": "העד נתן תאור מדויק של האירוע."
       }
      ],
      "correct": "a"
@@ -12547,7 +12718,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-other-yod",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "בריכה היא אחת המילים שבהן ה-e נכתבת עם י. 'ברכה' היא מילה אחרת (איחול).",
      "origin": "original",
      "source": {
@@ -12560,20 +12731,20 @@
       "status": "source_verified",
       "note": "'הברכה' תקינה במשמעות איחול, אך אינה מתאימה להקשר."
      },
-     "type": "spelling_choice",
-     "stem": "הילדים קפצו לתוך ___ וצחקו.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "הברכה"
+       "text": "הילדים קפצו לתוך הברכה וצחקו."
       },
       {
        "id": "b",
-       "text": "הבריכה"
+       "text": "הילדים קפצו לתוך הבריכה וצחקו."
       },
       {
        "id": "c",
-       "text": "הבירכה"
+       "text": "הילדים קפצו לתוך הבירכה וצחקו."
       }
      ],
      "correct": "b"
@@ -12584,7 +12755,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-other-yod",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "במשקל היכר נכתבת י, וגם כשנוספת סיומת: היכרות.",
      "origin": "original",
      "source": {
@@ -12597,20 +12768,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "בתחילת השנה נערך ערב ___ לסטודנטים החדשים.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "היכרות"
+       "text": "בתחילת השנה נערך ערב היכרות לסטודנטים החדשים."
       },
       {
        "id": "b",
-       "text": "הכירות"
+       "text": "בתחילת השנה נערך ערב הכירות לסטודנטים החדשים."
       },
       {
        "id": "c",
-       "text": "הכרות"
+       "text": "בתחילת השנה נערך ערב הכרות לסטודנטים החדשים."
       }
      ],
      "correct": "a"
@@ -12621,7 +12792,7 @@
      "subtopic": "vowel_e",
      "ruleId": "rule.spell.e-other-yod",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "בעתיד נפעל בגוף 'אני' כותבים י אחרי ה-א: אימנע.",
      "origin": "original",
      "source": {
@@ -12634,20 +12805,20 @@
       "status": "source_verified",
       "note": "'אמנע' (אֶמְנַע, 'אמנע ממישהו') היא צורה תקינה אחרת; כאן נדרש נפעל (להימנע)."
      },
-     "type": "spelling_choice",
-     "stem": "השבוע אני ___ מאכילת מתוקים.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "אימנע"
+       "text": "השבוע אני אימנע מאכילת מתוקים."
       },
       {
        "id": "b",
-       "text": "אמנע"
+       "text": "השבוע אני אמנע מאכילת מתוקים."
       },
       {
        "id": "c",
-       "text": "איימנע"
+       "text": "השבוע אני איימנע מאכילת מתוקים."
       }
      ],
      "correct": "a"
@@ -12658,7 +12829,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "ו שנשמעת v באמצע המילה נכתבת פעמיים: זווית.",
      "origin": "original",
      "source": {
@@ -12671,20 +12842,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "במשולש הזה יש ___ ישרה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "זווית"
+       "text": "במשולש הזה יש זווית ישרה."
       },
       {
        "id": "b",
-       "text": "זוית"
+       "text": "במשולש הזה יש זוית ישרה."
       },
       {
        "id": "c",
-       "text": "זוויית"
+       "text": "במשולש הזה יש זוויית ישרה."
       }
      ],
      "correct": "a"
@@ -12695,7 +12866,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "v באמצע המילה – וו; וחיריק לפני שווא נח – בלי י: תקווה.",
      "origin": "original",
      "source": {
@@ -12708,20 +12879,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "יש לנו ___ שהמצב ישתפר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "תקווה"
+       "text": "יש לנו תקווה שהמצב ישתפר."
       },
       {
        "id": "b",
-       "text": "תקוה"
+       "text": "יש לנו תקוה שהמצב ישתפר."
       },
       {
        "id": "c",
-       "text": "תיקווה"
+       "text": "יש לנו תיקווה שהמצב ישתפר."
       }
      ],
      "correct": "a"
@@ -12732,7 +12903,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "ו עיצורית בתחילת המילה נכתבת פעם אחת: ועד.",
      "origin": "original",
      "source": {
@@ -12745,20 +12916,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "___ ההורים כינס אסיפה דחופה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "ועד"
+       "text": "ועד ההורים כינס אסיפה דחופה."
       },
       {
        "id": "b",
-       "text": "וועד"
+       "text": "וועד ההורים כינס אסיפה דחופה."
       },
       {
        "id": "c",
-       "text": "ווועד"
+       "text": "ווועד ההורים כינס אסיפה דחופה."
       }
      ],
      "correct": "a"
@@ -12769,7 +12940,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "v באמצע המילה נכתבת בשתי ווים: עכשווי.",
      "origin": "original",
      "source": {
@@ -12782,20 +12953,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "היא אוהבת עיצוב ___ ופשוט.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "עכשווי"
+       "text": "היא אוהבת עיצוב עכשווי ופשוט."
       },
       {
        "id": "b",
-       "text": "עכשיווי"
+       "text": "היא אוהבת עיצוב עכשיווי ופשוט."
       },
       {
        "id": "c",
-       "text": "עכשוי"
+       "text": "היא אוהבת עיצוב עכשוי ופשוט."
       }
      ],
      "correct": "a"
@@ -12806,7 +12977,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "ו עיצורית בסוף המילה נכתבת פעם אחת: סתיו.",
      "origin": "original",
      "source": {
@@ -12819,20 +12990,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "___ היא העונה שבה העלים נושרים.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "הסתיוו"
+       "text": "הסתיוו היא העונה שבה העלים נושרים."
       },
       {
        "id": "b",
-       "text": "הסתייו"
+       "text": "הסתייו היא העונה שבה העלים נושרים."
       },
       {
        "id": "c",
-       "text": "הסתיו"
+       "text": "הסתיו היא העונה שבה העלים נושרים."
       }
      ],
      "correct": "c"
@@ -12843,7 +13014,7 @@
      "subtopic": "cons_vav",
      "ruleId": "rule.spell.vav-cons",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "כשה-v צמודה ל-ו אחרת (אם קריאה), לא מכפילים אותה: מכוון.",
      "origin": "original",
      "source": {
@@ -12856,20 +13027,20 @@
       "status": "source_verified",
       "note": "'מכון' תקינה במשמעות מוסד, אך אינה מתאימה להקשר."
      },
-     "type": "spelling_choice",
-     "stem": "השעון ___ לשש בבוקר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "מכון"
+       "text": "השעון מכון לשש בבוקר."
       },
       {
        "id": "b",
-       "text": "מכווון"
+       "text": "השעון מכווון לשש בבוקר."
       },
       {
        "id": "c",
-       "text": "מכוון"
+       "text": "השעון מכוון לשש בבוקר."
       }
      ],
      "correct": "c"
@@ -12880,7 +13051,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-double",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "י שנשמעת y באמצע המילה נכתבת פעמיים: בניין.",
      "origin": "original",
      "source": {
@@ -12893,20 +13064,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "___ העירייה נמצא במרכז העיר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "בנייין"
+       "text": "בנייין העירייה נמצא במרכז העיר."
       },
       {
        "id": "b",
-       "text": "בנין"
+       "text": "בנין העירייה נמצא במרכז העיר."
       },
       {
        "id": "c",
-       "text": "בניין"
+       "text": "בניין העירייה נמצא במרכז העיר."
       }
      ],
      "correct": "c"
@@ -12917,7 +13088,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-double",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "y באמצע המילה – יי, ולא יותר משתי יודים: צייר.",
      "origin": "original",
      "source": {
@@ -12930,20 +13101,20 @@
       "status": "source_verified",
       "note": "'ציר' תקינה כשם עצם (axis/שליח), אך כאן נדרש פועל."
      },
-     "type": "spelling_choice",
-     "stem": "הילד ___ בית ועץ במחברת.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "ציר"
+       "text": "הילד ציר בית ועץ במחברת."
       },
       {
        "id": "b",
-       "text": "ציייר"
+       "text": "הילד ציייר בית ועץ במחברת."
       },
       {
        "id": "c",
-       "text": "צייר"
+       "text": "הילד צייר בית ועץ במחברת."
       }
      ],
      "correct": "c"
@@ -12954,7 +13125,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-double",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "y באמצע המילה נכתבת ביי: קיימת.",
      "origin": "original",
      "source": {
@@ -12967,20 +13138,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "הבעיה עדיין ___.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "קייימת"
+       "text": "הבעיה עדיין קייימת."
       },
       {
        "id": "b",
-       "text": "קימת"
+       "text": "הבעיה עדיין קימת."
       },
       {
        "id": "c",
-       "text": "קיימת"
+       "text": "הבעיה עדיין קיימת."
       }
      ],
      "correct": "c"
@@ -12991,7 +13162,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-double",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "y באמצע המילה – יי; וחיריק לפני שווא נח (הִתְ־) – בלי י: התחייבות.",
      "origin": "original",
      "source": {
@@ -13004,20 +13175,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "חתמתי על ___ להחזיר את הספר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "התחיבות"
+       "text": "חתמתי על התחיבות להחזיר את הספר."
       },
       {
        "id": "b",
-       "text": "היתחייבות"
+       "text": "חתמתי על היתחייבות להחזיר את הספר."
       },
       {
        "id": "c",
-       "text": "התחייבות"
+       "text": "חתמתי על התחייבות להחזיר את הספר."
       }
      ],
      "correct": "c"
@@ -13028,7 +13199,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-double",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "y בסוף המילה נכתבת פעמיים: עליי.",
      "origin": "original",
      "source": {
@@ -13041,20 +13212,20 @@
       "status": "source_verified",
       "note": "'עלי' תקינה במשמעות 'עֲלֵי' (העלים של), אך אינה מתאימה להקשר."
      },
-     "type": "spelling_choice",
-     "stem": "אתה יכול לסמוך ___.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "עלי"
+       "text": "אתה יכול לסמוך עלי."
       },
       {
        "id": "b",
-       "text": "עלייי"
+       "text": "אתה יכול לסמוך עלייי."
       },
       {
        "id": "c",
-       "text": "עליי"
+       "text": "אתה יכול לסמוך עליי."
       }
      ],
      "correct": "c"
@@ -13065,7 +13236,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-single",
      "difficulty": 1,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "אחרי אות שימוש (ה) כותבים י אחת: היום.",
      "origin": "original",
      "source": {
@@ -13078,20 +13249,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "___ יום שלישי.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "היוום"
+       "text": "היוום יום שלישי."
       },
       {
        "id": "b",
-       "text": "היום"
+       "text": "היום יום שלישי."
       },
       {
        "id": "c",
-       "text": "הייום"
+       "text": "הייום יום שלישי."
       }
      ],
      "correct": "b"
@@ -13102,7 +13273,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-single",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "בשם הפועל עם ל כותבים שתי יודים: לייעל.",
      "origin": "original",
      "source": {
@@ -13115,20 +13286,20 @@
       "status": "source_verified",
       "note": "'ליעל' עשויה להיקרא 'ל-יעל' (שם פרטי) – אינה מתאימה להקשר."
      },
-     "type": "spelling_choice",
-     "stem": "המנהלת מנסה ___ את תהליכי העבודה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "ליעל"
+       "text": "המנהלת מנסה ליעל את תהליכי העבודה."
       },
       {
        "id": "b",
-       "text": "לייעל"
+       "text": "המנהלת מנסה לייעל את תהליכי העבודה."
       },
       {
        "id": "c",
-       "text": "לייעיל"
+       "text": "המנהלת מנסה לייעיל את תהליכי העבודה."
       }
      ],
      "correct": "b"
@@ -13139,7 +13310,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-single",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "ו עיצורית בתחילת מילה – אחת, ו-י ליד אם קריאה – אחת: ודאי.",
      "origin": "original",
      "source": {
@@ -13152,20 +13323,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "___ שאבוא למסיבה!",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "וודאי"
+       "text": "וודאי שאבוא למסיבה!"
       },
       {
        "id": "b",
-       "text": "ודאי"
+       "text": "ודאי שאבוא למסיבה!"
       },
       {
        "id": "c",
-       "text": "ודאיי"
+       "text": "ודאיי שאבוא למסיבה!"
       }
      ],
      "correct": "b"
@@ -13176,7 +13347,7 @@
      "subtopic": "cons_yod",
      "ruleId": "rule.spell.yod-cons-single",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "במשקל בַּיִת (כמו מים, לילה) כותבים י אחת: שמים.",
      "origin": "original",
      "source": {
@@ -13189,20 +13360,20 @@
       "status": "source_verified",
       "note": "'שמים' מופיעה מפורשות בדפי ההדרכה (עמ' 5). הכתיב 'שמיים' נפוץ מאוד – כדאי לוודא שאין עדכון אקדמיה מאוחר יותר."
      },
-     "type": "spelling_choice",
-     "stem": "___ היו כחולים ובהירים.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "השמים"
+       "text": "השמים היו כחולים ובהירים."
       },
       {
        "id": "b",
-       "text": "השמיים"
+       "text": "השמיים היו כחולים ובהירים."
       },
       {
        "id": "c",
-       "text": "השמייים"
+       "text": "השמייים היו כחולים ובהירים."
       }
      ],
      "correct": "a"
@@ -13213,7 +13384,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.special",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "יישוב נכתב בשתי יודים: אחת ל-y ואחת לצליל i.",
      "origin": "original",
      "source": {
@@ -13226,20 +13397,20 @@
       "status": "source_verified",
       "note": "'ישוב' (יָשׁוּב – 'יחזור') תקינה כפועל אך אינה מתאימה להקשר."
      },
-     "type": "spelling_choice",
-     "stem": "בגליל יש ___ קטן ושקט.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "ייישוב"
+       "text": "בגליל יש ייישוב קטן ושקט."
       },
       {
        "id": "b",
-       "text": "יישוב"
+       "text": "בגליל יש יישוב קטן ושקט."
       },
       {
        "id": "c",
-       "text": "ישוב"
+       "text": "בגליל יש ישוב קטן ושקט."
       }
      ],
      "correct": "b"
@@ -13250,7 +13421,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.special",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "חוש הראייה (רְאִיָּה) נכתב ראייה; 'ראיה' (רְאָיָה) היא הוכחה.",
      "origin": "original",
      "source": {
@@ -13263,20 +13434,20 @@
       "status": "source_verified",
       "note": "שתי הצורות תקינות במשמעות שונה; ההקשר (משקפיים) מתאים רק לחוש הראייה."
      },
-     "type": "spelling_choice",
-     "stem": "בבדיקת ___ התברר שאני צריך משקפיים.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "ראיה"
+       "text": "בבדיקת ראיה התברר שאני צריך משקפיים."
       },
       {
        "id": "b",
-       "text": "ראייה"
+       "text": "בבדיקת ראייה התברר שאני צריך משקפיים."
       },
       {
        "id": "c",
-       "text": "רייה"
+       "text": "בבדיקת רייה התברר שאני צריך משקפיים."
       }
      ],
      "correct": "b"
@@ -13287,7 +13458,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.special",
      "difficulty": 3,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "הוכחה (רְאָיָה) נכתבת ראיה; 'ראייה' היא חוש הראייה.",
      "origin": "original",
      "source": {
@@ -13300,20 +13471,20 @@
       "status": "source_verified",
       "note": "שתי הצורות תקינות במשמעות שונה; ההקשר (אשמה) מתאים רק להוכחה."
      },
-     "type": "spelling_choice",
-     "stem": "השוטרים מצאו ___ חותכת לאשמתו.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "ראיה"
+       "text": "השוטרים מצאו ראיה חותכת לאשמתו."
       },
       {
        "id": "b",
-       "text": "ראייה"
+       "text": "השוטרים מצאו ראייה חותכת לאשמתו."
       },
       {
        "id": "c",
-       "text": "ריאיה"
+       "text": "השוטרים מצאו ריאיה חותכת לאשמתו."
       }
      ],
      "correct": "a"
@@ -13324,7 +13495,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.special",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "שֵׁנָה (מנוחה) נכתבת עם י – להבדיל משָׁנָה (12 חודשים).",
      "origin": "original",
      "source": {
@@ -13337,20 +13508,20 @@
       "status": "source_verified",
       "note": "'שנה' תקינה במשמעות 12 חודשים; ההקשר ('שעות... בלילה') מתאים רק לשינה."
      },
-     "type": "spelling_choice",
-     "stem": "הרופא אמר שאני צריך שמונה שעות ___ בלילה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "שנה"
+       "text": "הרופא אמר שאני צריך שמונה שעות שנה בלילה."
       },
       {
        "id": "b",
-       "text": "שינה"
+       "text": "הרופא אמר שאני צריך שמונה שעות שינה בלילה."
       },
       {
        "id": "c",
-       "text": "שיינה"
+       "text": "הרופא אמר שאני צריך שמונה שעות שיינה בלילה."
       }
      ],
      "correct": "b"
@@ -13361,7 +13532,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.special",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "מילת השאלה אֵילוּ נכתבת עם י – להבדיל מ'אלו' (these).",
      "origin": "original",
      "source": {
@@ -13374,20 +13545,20 @@
       "status": "source_verified",
       "note": "'אלו' תקינה כמילת רמז; סימן השאלה מכריע לטובת מילת השאלה."
      },
-     "type": "spelling_choice",
-     "stem": "___ ספרים קראת השנה?",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "אילו"
+       "text": "אילו ספרים קראת השנה?"
       },
       {
        "id": "b",
-       "text": "אלו"
+       "text": "אלו ספרים קראת השנה?"
       },
       {
        "id": "c",
-       "text": "איילו"
+       "text": "איילו ספרים קראת השנה?"
       }
      ],
      "correct": "a"
@@ -13398,7 +13569,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.kol",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "כשהמילה עומדת לבדה (לא צמודה למילה שאחריה) כותבים כול: הכול.",
      "origin": "original",
      "source": {
@@ -13411,20 +13582,20 @@
       "status": "source_verified",
       "note": "'הכל' היה הכתיב המקובל לפני עדכון הכללים; לפי הדפים: כול (עמ' 4)."
      },
-     "type": "spelling_choice",
-     "stem": "אל תדאגו, ___ יהיה בסדר.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "הכל"
+       "text": "אל תדאגו, הכל יהיה בסדר."
       },
       {
        "id": "b",
-       "text": "הכוול"
+       "text": "אל תדאגו, הכוול יהיה בסדר."
       },
       {
        "id": "c",
-       "text": "הכול"
+       "text": "אל תדאגו, הכול יהיה בסדר."
       }
      ],
      "correct": "c"
@@ -13435,7 +13606,7 @@
      "subtopic": "special",
      "ruleId": "rule.spell.kol",
      "difficulty": 2,
-     "prompt": "איך כותבים נכון?",
+     "prompt": "בחרו את המשפט הכתוב נכון לפי כללי הכתיב חסר הניקוד",
      "explanation": "כשהמילה צמודה למילה שאחריה (נסמך) כותבים כל בלי ו.",
      "origin": "original",
      "source": {
@@ -13448,20 +13619,20 @@
       "status": "source_verified",
       "note": ""
      },
-     "type": "spelling_choice",
-     "stem": "___ התלמידים קיבלו תעודה.",
+     "type": "choose_correct",
+     "stem": null,
      "options": [
       {
        "id": "a",
-       "text": "כול"
+       "text": "כול התלמידים קיבלו תעודה."
       },
       {
        "id": "b",
-       "text": "כוול"
+       "text": "כוול התלמידים קיבלו תעודה."
       },
       {
        "id": "c",
-       "text": "כל"
+       "text": "כל התלמידים קיבלו תעודה."
       }
      ],
      "correct": "c"

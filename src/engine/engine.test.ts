@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { idioms, officialIdioms } from '@/content';
+import { idioms, officialIdioms, questionsFor } from '@/content';
 import { updateItem, masteryOf } from './srs';
 import { levelFromXp, xpForAnswer, weightedPartA } from './scoring';
 import { formQuestion, idiomItem, meaningQuestion, hasUsableMeaning } from './idioms';
@@ -103,6 +103,14 @@ describe('sessions', () => {
     const s = buildSession({ mode: 'diagnostic' }, ctx);
     expect(s).toHaveLength(12);
     expect(new Set(s.map((i) => i.topic)).size).toBe(4);
+  });
+});
+
+describe('exam format only', () => {
+  const ctx = { items: {}, showUnverified: true, includeOfficial: false, now: Date.now(), rng: seeded(5) };
+  it.each(['shibbushim', 'spelling', 'punctuation'] as const)('%s: every question is "choose the correct answer"', (topic) => {
+    for (const q of questionsFor(topic)) expect(q.type).toBe('choose_correct');
+    for (const it of buildSession({ mode: 'topic', topic, size: 30 }, ctx)) expect(it.kind).toBe('choice');
   });
 });
 
