@@ -68,5 +68,18 @@ const lb = (await C.rpc('group_leaderboard', { p_group: g.id })).data as { nickn
 const me = lb?.find((r) => r.nickname === 'בודק חשבון');
 ok(!!me && me.topic_progress?.idioms === 0.2 && me.readiness === 0.15 && me.is_owner && !!me.last_active_at, 'חברי הקבוצה רואים התקדמות לפי נושא, מוכנות, "פעיל לאחרונה" ומי פתח את הקבוצה');
 
+// 5. הקשחה (סקירת אבטחה): שם משתמש קשור לזהות; לא נחשף לחברי קבוצה
+const squat = await C.rpc('set_username', { p_username: `squat${tag}`, p_nickname: 'x' });
+ok(!!squat.error, 'אי אפשר לתפוס שם משתמש שלא תואם לחשבון שאיתו נכנסת');
+const An = mk();
+await An.auth.signInAnonymously();
+const anonSet = await An.rpc('set_username', { p_username: `anon${tag}`, p_nickname: 'x' });
+ok(!!anonSet.error, 'משתמש בכינוי (אנונימי) לא יכול לתפוס שם משתמש');
+const leakU = await C.from('profiles').select('username').eq('id', uid);
+ok(!!leakU.error, 'חבר קבוצה לא יכול לקרוא את שם המשתמש של חבר אחר');
+const nickOk = await C.from('profiles').select('nickname').eq('id', uid).single();
+ok(nickOk.data?.nickname === 'בודק חשבון', 'אבל כן רואה את הכינוי');
+ok((await mk().rpc('username_available', { p_username: `u2${tag}` })).data === false, 'שם תפוס מזוהה גם לפי חשבון ההתחברות');
+
 console.log(fails ? `\n✖ ${fails} נכשלו` : '\n✔ כל בדיקות החשבונות עברו');
 process.exit(fails ? 1 : 0);

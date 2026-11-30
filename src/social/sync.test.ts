@@ -26,14 +26,14 @@ describe('progress sync', () => {
 
   it('new account: local progress is pushed to the server', async () => {
     useProgress.getState().addXp(40);
-    await syncAfterLogin('u1', { preferLocal: true });
+    await syncAfterLogin('u1', { mode: 'create', prev: { userId: null } });
     expect(server.pushes).toBe(1);
     expect((server.data as { xp: number }).xp).toBe(40);
   });
 
   it('login on another device: server progress replaces the empty local state', async () => {
     server.data = { v: 1, xp: 250, items: { 'idiom.001': { seen: 3 } }, profile: { name: 'מהשרת', addressForm: 'f', onboarded: true } };
-    await syncAfterLogin('u1');
+    await syncAfterLogin('u1', { mode: 'login', prev: { userId: null } });
     const s = useProgress.getState();
     expect(s.xp).toBe(250);
     expect(s.items['idiom.001']).toBeTruthy();
@@ -41,6 +41,19 @@ describe('progress sync', () => {
     expect(s.profile.addressForm).toBe('f');
     expect(s.profile.onboarded).toBe(true);
     expect(server.pushes).toBe(0);
+  });
+
+  it('another account was signed in on this device: its progress is NOT carried into the new account', async () => {
+    useProgress.getState().addXp(500); // ההתקדמות של חשבון קודם (other-uid)
+    await syncAfterLogin('u2', { mode: 'create', prev: { userId: 'other-uid' } });
+    expect((server.data as { xp: number }).xp).toBe(0);
+    expect(useProgress.getState().xp).toBe(0);
+  });
+
+  it('nickname user converting to an account keeps their progress (same uid)', async () => {
+    useProgress.getState().addXp(70);
+    await syncAfterLogin('anon-1', { mode: 'create', prev: { userId: 'anon-1' } });
+    expect((server.data as { xp: number }).xp).toBe(70);
   });
 
   it('sign out: progress saved to server, device cleared', async () => {

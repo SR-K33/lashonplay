@@ -64,10 +64,22 @@ function snapshot() {
 let applyingRemote = false;
 
 /**
- * אחרי התחברות: אם בשרת יש התקדמות — היא נטענת למכשיר; אחרת ההתקדמות המקומית נשמרת בשרת.
+ * אחרי התחברות/הרשמה. ההתקדמות המקומית עוברת לחשבון רק אם היא "שלו":
+ *  - prev.userId ריק (תרגול במכשיר בלי חשבון) או זהה ל-uid (משתמש בכינוי שהומר לחשבון).
+ * אם במכשיר הייתה התקדמות של חשבון אחר — היא לא עוברת: המכשיר מתאפס לפני הסנכרון.
+ *  - create: חשבון חדש — מעלים את המקומי (אם הוא שלו).
+ *  - login: אם בשרת יש התקדמות — היא נטענת; אחרת מעלים את המקומי (אם הוא שלו).
  */
-export async function syncAfterLogin(uid: string, opts: { preferLocal?: boolean } = {}) {
-  const remote = opts.preferLocal ? null : await pullProgress(uid);
+export async function syncAfterLogin(uid: string, opts: { mode: 'create' | 'login'; prev: { userId: string | null } }) {
+  const localIsTheirs = !opts.prev.userId || opts.prev.userId === uid;
+  if (!localIsTheirs) {
+    applyingRemote = true;
+    const keep = useProgress.getState().profile;
+    useProgress.getState().resetAll();
+    useProgress.getState().setProfile({ ...keep, onboarded: true });
+    applyingRemote = false;
+  }
+  const remote = opts.mode === 'create' ? null : await pullProgress(uid);
   if (remote && remote.data && typeof remote.data === 'object') {
     applyingRemote = true;
     const data = remote.data as Partial<ReturnType<typeof snapshot>>;

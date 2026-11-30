@@ -50,20 +50,20 @@ export function AccountForm({ initialMode = 'create', convert = false, onDone }:
   const submit = async () => {
     setBusy(true);
     setErr(null);
+    // של מי ההתקדמות שכרגע במכשיר — כדי לא להעביר התקדמות של חשבון אחר
+    const prev = { userId: useSocial.getState().userId };
     try {
       if (mode === 'create') {
         const u = normalizeUsername(username);
         const uid = await createAccount(u, password, nickname.trim());
+        await syncAfterLogin(uid, { mode: 'create', prev });
         setSignedIn(uid, nickname.trim(), u);
         setProfile({ name: nickname.trim() });
-        // חשבון חדש — ההתקדמות שכבר במכשיר עוברת אליו
-        await syncAfterLogin(uid, { preferLocal: true });
       } else {
         const u = normalizeUsername(username);
         const { uid, nickname: nick } = await signInAccount(u, password);
+        await syncAfterLogin(uid, { mode: 'login', prev });
         setSignedIn(uid, nick, u);
-        // חשבון קיים — ההתקדמות נטענת מהשרת
-        await syncAfterLogin(uid);
         setProfile({ name: nick, onboarded: true });
       }
       onDone?.();
