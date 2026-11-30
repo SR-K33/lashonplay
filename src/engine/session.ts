@@ -203,3 +203,13 @@ export function availableCount(topic: Topic, showUnverified: boolean, includeOff
   if (topic === 'essay') return essayBank.prompts.length;
   return questionsFor(topic, { includeOfficial }).filter((q) => isVisible(q.verification, showUnverified)).length;
 }
+
+/**
+ * "אחזור לזה": השאלה הנוכחית עוברת לסוף התור בלי שנרשמה תשובה.
+ * פעם אחת לכל שאלה — מפתח שמסתיים ב-":later" לא נדחה שוב.
+ */
+export function deferItem<T extends { key: string }>(queue: T[], idx: number): T[] {
+  const item = queue[idx];
+  if (!item || item.key.endsWith(':later')) return queue;
+  return [...queue.slice(0, idx), ...queue.slice(idx + 1), { ...item, key: `${item.key}:later` }];
+}

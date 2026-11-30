@@ -55,6 +55,40 @@ describe('simulations', () => {
   });
 });
 
+describe('why did I get it wrong', () => {
+  beforeEach(() => useProgress.getState().resetAll());
+  it('saves, toggles off, and clears once the item is answered right with confidence', () => {
+    const st = useProgress.getState();
+    st.setMistakeWhy('q1', 'misread');
+    expect(useProgress.getState().mistakeWhy).toEqual({ q1: 'misread' });
+    st.setMistakeWhy('q1', null);
+    expect(useProgress.getState().mistakeWhy).toEqual({});
+    st.recordAnswer({ conceptId: 'q1', topic: 'shibbushim', correct: false, confidence: 3, combo: 0 });
+    st.setMistakeWhy('q1', 'rule');
+    st.recordAnswer({ conceptId: 'q1', topic: 'shibbushim', correct: true, confidence: 3, combo: 0 });
+    expect(useProgress.getState().mistakeWhy.q1).toBeUndefined();
+  });
+  it('clears the reason whenever the item leaves the mistakes notebook, not only on a confident answer', () => {
+    const st = useProgress.getState();
+    st.recordAnswer({ conceptId: 'q2', topic: 'shibbushim', correct: false, confidence: 1, combo: 0 });
+    st.setMistakeWhy('q2', 'confused');
+    st.recordAnswer({ conceptId: 'q2', topic: 'shibbushim', correct: true, confidence: 2, combo: 0 });
+    expect(useProgress.getState().mistakeWhy.q2).toBeUndefined();
+  });
+  it('keeps the reason while a confident mistake is still open', () => {
+    const st = useProgress.getState();
+    st.recordAnswer({ conceptId: 'q3', topic: 'shibbushim', correct: false, confidence: 3, combo: 0 });
+    st.setMistakeWhy('q3', 'rule');
+    st.recordAnswer({ conceptId: 'q3', topic: 'shibbushim', correct: true, confidence: 2, combo: 0 });
+    expect(useProgress.getState().mistakeWhy.q3).toBe('rule');
+  });
+  it('migrates v4 → v5 with an empty map', () => {
+    const s = migrateProgress({ profile: { name: '', addressForm: 'm', onboarded: true }, settings: {}, xp: 3, sims: [], day: { key: 'x', xp: 0, answers: 0, sessions: 0, done: [] } }, 4);
+    expect(s.mistakeWhy).toEqual({});
+    expect(s.xp).toBe(3);
+  });
+});
+
 describe('resetAll (sign-out / switching accounts)', () => {
   it('also removes an unfinished simulation draft so the next user cannot see it', () => {
     localStorage.setItem('lashonplay-sim-draft', JSON.stringify({ v: 1, startedAt: Date.now(), essay: { promptId: 'p', text: 'טקסט אישי' } }));

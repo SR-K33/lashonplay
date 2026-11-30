@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { ArrowLeft, Sparkles, TriangleAlert } from 'lucide-react';
+import { ArrowLeft, FileText, Sparkles, TriangleAlert } from 'lucide-react';
+import { WHY_LABEL } from '@/engine/review';
 import { idiomById, officialQuestions, questionsFor } from '@/content';
 import type { Question, Topic } from '@/content/schema';
 import { TOPICS } from '@/content/topics';
@@ -25,6 +26,7 @@ function describe(id: string): { topic: Topic; title: string; detail: string } |
 export function MistakesPage() {
   const nav = useNavigate();
   const items = useProgress((s) => s.items);
+  const why = useProgress((s) => s.mistakeWhy);
   const list = useMemo(
     () =>
       mistakeIds(items)
@@ -50,6 +52,9 @@ export function MistakesPage() {
           <Button className="w-full" onClick={() => nav('/session?mode=mistakes')}>
             תרגול כל הטעויות ({list.length}) <ArrowLeft size={20} />
           </Button>
+          <Button variant="secondary" className="mt-2 w-full" onClick={() => nav('/review')}>
+            <FileText size={19} /> דף חזרה אחרון — הכול בעמוד אחד
+          </Button>
           <ul className="mt-5 space-y-2">
             {list.map(({ id, d, s }) => (
               <li key={id} className="card flex items-start gap-3 p-4">
@@ -65,6 +70,7 @@ export function MistakesPage() {
                       </span>
                     )}
                     {s.lapses > 1 && <span className="text-muted">טעית {s.lapses} פעמים</span>}
+                    {why?.[id] && <span className="rounded-full bg-surface-2 px-2 font-semibold text-muted">{WHY_LABEL[why[id]]}</span>}
                   </p>
                 </div>
               </li>

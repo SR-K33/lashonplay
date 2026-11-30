@@ -8,7 +8,7 @@ import { TOPICS } from '@/content/topics';
 import { he } from '@/copy/he';
 import { useG } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
-import { buildSession } from '@/engine/session';
+import { buildSession, deferItem } from '@/engine/session';
 import { defaultRng } from '@/engine/random';
 import type { AnswerRecord, Confidence, PracticeItem, SessionMode } from '@/engine/types';
 import { Button, ProgressBar } from '@/components/ui';
@@ -82,6 +82,8 @@ export function SessionPage() {
   // משוב אחרי כל תשובה בכל המצבים (גם במבחן המיפוי). במיפוי — בלי חזרה על טעויות, כדי שהמיפוי יישאר נקי
   const noRetry = mode === 'diagnostic' || mode === 'official' || mode === 'sprint';
   const askConfidence = settings.confidenceRequired && !isSprint;
+  // "אחזור לזה" — בתרגול רגיל בלבד (מיפוי ושאלון רשמי נשארים בסדר המקורי)
+  const canDefer = !noRetry;
   const item = queue[idx];
 
   // טיימר לאתגר
@@ -184,6 +186,9 @@ export function SessionPage() {
         }
         if (e.key === 'Enter' && selected && !askConfidence) submit(2);
       } else if (phase === 'feedback' && !isSprint && e.key === 'Enter') {
+        // Enter על כפתור "המשך" עצמו — הלחיצה שלו מטפלת (אחרת היה מתקדם פעמיים).
+        // מכל מקום אחר (גם אחרי לחיצה על "למה טעיתי?") — Enter ממשיך, ולא מבטל סימון.
+        if ((e.target as HTMLElement | null)?.closest?.('[data-feedback-next]')) return;
         e.preventDefault();
         next();
       }
@@ -297,7 +302,7 @@ export function SessionPage() {
               {topicMeta.short}
             </span>
             {item.official && <span className="rounded-full bg-ink px-2.5 py-0.5 font-semibold text-bg">שאלון רשמי</span>}
-            {item.key.endsWith(':retry') && <span className="rounded-full bg-wrong-soft px-2.5 py-0.5 font-semibold text-wrong">ניסיון חוזר</span>}
+            {item.key.includes(':retry') && <span className="rounded-full bg-wrong-soft px-2.5 py-0.5 font-semibold text-wrong">ניסיון חוזר</span>}
           </div>
           <h1 className="mt-3 font-display text-[1.3rem] font-bold leading-snug">{item.prompt}</h1>
 
@@ -313,6 +318,18 @@ export function SessionPage() {
       {phase === 'answering' && !isSprint && (
         <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] backdrop-blur-md">
           <div className="mx-auto max-w-2xl px-4 py-3">
+            {canDefer && !item.key.endsWith(':later') && idx < queue.length - 1 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQueue((q) => deferItem(q, idx));
+                  setSelected(null);
+                }}
+                className="mx-auto mb-2 flex min-h-11 items-center px-3 text-[0.9rem] font-semibold text-muted underline-offset-4 hover:underline"
+              >
+                {g(['אחזור לזה בסוף ←', 'אחזור לזה בסוף ←', 'נחזור לזה בסוף ←'])}
+              </button>
+            )}
             {askConfidence ? (
               <>
                 <p className="mb-2 text-center text-[0.9rem] font-semibold text-muted">{selected ? g(he.confidence.question) : g(['בחר תשובה', 'בחרי תשובה', 'בחרו תשובה'])}</p>

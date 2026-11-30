@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { motion } from 'motion/react';
-import { ArrowLeft, Layers, Puzzle, Target, Undo2, Zap } from 'lucide-react';
+import { ArrowLeft, FileText, Layers, Puzzle, Target, Undo2, Zap } from 'lucide-react';
+import clsx from 'clsx';
 import { blueprint } from '@/content';
 import { TOPICS, TOPIC_ORDER } from '@/content/topics';
 import { daysUntil } from '@/lib/date';
@@ -10,6 +11,7 @@ import { StandingCard } from './StandingCard';
 import { useG } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
 import { mistakeIds, readiness, topicProgress } from '@/engine/progress';
+import { reviewCount } from '@/engine/review';
 import { isDue } from '@/engine/srs';
 import { officialIdioms } from '@/content';
 import { Button, ProgressBar, Ring, SectionTitle, TopicIcon } from '@/components/ui';
@@ -29,6 +31,8 @@ export function HomePage() {
   const ready = readiness(progress);
   const left = daysUntil(blueprint.examDate);
   const mistakes = mistakeIds(items).length;
+  // מה שדף החזרה מציג בפועל (בלי מילות קישור / פריטים שאינם בו) — כדי שהמספר יתאים לדף
+  const reviewItems = useMemo(() => reviewCount(items), [items]);
   const now = Date.now();
   const dueIdioms = officialIdioms.filter((i) => isDue(items[i.id], now)).length;
   const hour = new Date().getHours();
@@ -88,11 +92,16 @@ export function HomePage() {
         </div>
       </motion.section>
 
+      {/* שלושת הימים האחרונים — דף החזרה בראש */}
+      {left >= 0 && left <= 3 && <ReviewLink prominent count={reviewItems} />}
+
       {/* התוכנית של היום — מחליפה את יעד ה-XP */}
       <TodayPlan progress={progress} />
 
       {/* איפה אני עומד — ציון צפוי מסימולציות, לא מ-XP */}
       <StandingCard />
+
+      {left > 3 && reviewItems > 0 && <ReviewLink count={reviewItems} />}
 
       {/* פעולות מהירות */}
       <SectionTitle>{g(['מה בא לך היום?', 'מה בא לך היום?', 'מה בא לכם היום?'])}</SectionTitle>
@@ -141,6 +150,27 @@ export function HomePage() {
         ))}
       </div>
     </div>
+  );
+}
+
+function ReviewLink({ prominent = false, count }: { prominent?: boolean; count: number }) {
+  return (
+    <Link
+      to="/review"
+      className={clsx(
+        'mt-4 flex min-h-14 items-center gap-3 rounded-[18px] p-4 transition-colors',
+        prominent ? 'bg-marker text-marker-ink' : 'card hover:bg-surface-2',
+      )}
+    >
+      <FileText size={22} aria-hidden />
+      <span className="min-w-0 flex-1">
+        <span className="block font-display font-semibold">דף חזרה אחרון</span>
+        <span className={clsx('text-[0.85rem]', prominent ? 'opacity-80' : 'text-muted')}>
+          {count === 0 ? 'אין כרגע טעויות פתוחות' : `${count === 1 ? 'טעות פתוחה אחת' : `${count} טעויות פתוחות`}, מקובצות לפי כלל — אפשר להדפיס`}
+        </span>
+      </span>
+      <ArrowLeft size={18} aria-hidden />
+    </Link>
   );
 }
 

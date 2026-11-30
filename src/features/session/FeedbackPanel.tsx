@@ -8,6 +8,39 @@ import { useG } from '@/lib/gender';
 import type { PracticeItem } from '@/engine/types';
 import { SourceBadge } from '@/components/SourceBadge';
 import { Button } from '@/components/ui';
+import { useProgress } from '@/store/useProgress';
+import { WHY_LABEL, type MistakeWhy } from '@/engine/review';
+
+/** "למה טעיתי?" — רשות; לחיצה נוספת מבטלת */
+function WhyChips({ conceptId }: { conceptId: string }) {
+  const g = useG();
+  const why = useProgress((s) => s.mistakeWhy?.[conceptId]);
+  const setWhy = useProgress((s) => s.setMistakeWhy);
+  return (
+    <div className="mt-2">
+      <p className="text-[0.85rem] font-semibold text-muted" id={`why-${conceptId}`}>
+        {g(['למה טעית? (רשות)', 'למה טעית? (רשות)', 'למה טעיתם? (רשות)'])}
+      </p>
+      <div className="mt-1 flex flex-wrap gap-1.5" role="group" aria-labelledby={`why-${conceptId}`}>
+        {(Object.keys(WHY_LABEL) as MistakeWhy[]).map((w) => (
+          <button
+            key={w}
+            type="button"
+            aria-pressed={why === w}
+            onClick={() => setWhy(conceptId, why === w ? null : w)}
+            className={clsx(
+              'min-h-11 rounded-full border px-3 text-[0.88rem] font-semibold transition-colors',
+              why === w ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink hover:bg-surface-2',
+            )}
+          >
+            {why === w ? '✓ ' : ''}
+            {WHY_LABEL[w]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /**
  * משוב אחרי תשובה — גיליון תחתון קומפקטי.
@@ -72,6 +105,7 @@ export function FeedbackPanel({
           </p>
         )}
         {misconception && <p className="mt-1 text-[0.9rem] font-semibold text-wrong">{g(he.feedback.misconception)}</p>}
+        {!correct && <WhyChips conceptId={item.conceptId} />}
 
         {/* הסבר — מקופל בטלפון */}
         <button
@@ -126,7 +160,7 @@ export function FeedbackPanel({
           </div>
         )}
 
-        <Button className="mt-3 w-full" onClick={onNext} autoFocus>
+        <Button className="mt-3 w-full" onClick={onNext} autoFocus data-feedback-next>
           {isLast ? he.feedback.finish : he.feedback.continue}
           <ArrowLeft size={20} />
         </Button>

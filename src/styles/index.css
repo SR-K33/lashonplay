@@ -166,3 +166,29 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* דף חזרה אחרון — הדפסה / PDF: שחור על לבן גם במצב כהה, בלי צללים ובלי חיתוך פריטים */
+@media print {
+  .review-print,
+  .review-print * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: #999 !important;
+  }
+  .review-print .print-avoid {
+    break-inside: avoid;
+  }
+  .review-print .no-print {
+    display: none !important;
+  }
+}
+@media print {
+  /* גם כש"גרפיקת רקע" מסומנת בהדפסה — דף לבן, לא רקע כהה */
+  html:has(.review-print),
+  body:has(.review-print) {
+    background: #fff !important;
+    color: #000 !important;
+    color-scheme: light;
+  }
+}

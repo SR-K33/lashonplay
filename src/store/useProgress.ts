@@ -9,6 +9,7 @@ import type { Confidence } from '@/engine/types';
 import { xpForAnswer } from '@/engine/scoring';
 import type { PlanMinutes } from '@/engine/dailyPlan';
 import type { SimKind, SimTimer } from '@/engine/sim';
+import type { MistakeWhy } from '@/engine/review';
 import { clearDraft } from '@/features/sim/simDraft';
 
 /** תוצאה של סימולציה (חלק א' או מלאה) — הבסיס ל"ציון צפוי" */
@@ -68,6 +69,8 @@ interface State {
   /** היום שבו נכתב חיבור על זמן לאחרונה */
   essayLastDay: string | null;
   sims: SimRecord[];
+  /** "למה טעיתי?" — סימון רשות לכל טעות (מקומי; לא בסנכרון בשלב זה) */
+  mistakeWhy: Record<string, MistakeWhy>;
   sprintBest: number;
   matchBest: number | null; // שניות
 }
@@ -83,6 +86,7 @@ interface Actions {
   /** סימון פעילות כבוצעה היום בלי XP (למשל חפיסה ריקה — אין מה לתרגל) */
   markDone: (kind: string) => void;
   addSim: (r: SimRecord) => void;
+  setMistakeWhy: (id: string, why: MistakeWhy | null) => void;
   setCombo: (n: number) => void;
   setDiagnostic: (scores: Partial<Record<Topic, number>>) => void;
   saveEssay: (d: EssayDraft) => void;
@@ -114,6 +118,7 @@ const initial: State = {
   essayStats: { taskWords: 0, outlines: 0, written: 0 },
   essayLastDay: null,
   sims: [],
+  mistakeWhy: {},
   sprintBest: 0,
   matchBest: null,
 };
@@ -135,6 +140,11 @@ function touchDay(s: State, xpGain: number, answers = 0, sessions = 0, doneKind?
   return { day, streak };
 }
 
+function omit<T>(rec: Record<string, T>, key: string): Record<string, T> {
+  const { [key]: _drop, ...rest } = rec;
+  return rest;
+}
+
 export const useProgress = create<State & Actions>()(
   persist(
     (set, get) => ({
@@ -144,18 +154,26 @@ export const useProgress = create<State & Actions>()(
       recordAnswer: ({ conceptId, topic, correct, confidence, combo }) => {
         const now = Date.now();
         const xp = xpForAnswer(correct, confidence, combo);
-        set((s) => ({
+        set((s) => {
+          const next = updateItem(s.items[conceptId], correct, confidence, now, maxIntervalUntil(blueprint.examDate, now));
+          // יצא ממחברת הטעויות (אותו תנאי כמו mistakeIds) ⇒ גם "למה טעיתי" כבר לא רלוונטי
+          const leftNotebook = next.lastCorrect && !next.misconception && s.mistakeWhy?.[conceptId];
+          return {
           items: {
             ...s.items,
-            [conceptId]: updateItem(s.items[conceptId], correct, confidence, now, maxIntervalUntil(blueprint.examDate, now)),
+            [conceptId]: next,
           },
           attempts: [...s.attempts, { conceptId, topic, correct, confidence, at: now }].slice(-3000),
           xp: s.xp + xp,
           ...touchDay(s, xp, 1),
-        }));
+          ...(leftNotebook ? { mistakeWhy: omit(s.mistakeWhy, conceptId) } : {}),
+          };
+        });
         return xp;
       },
       addXp: (n) => set((s) => ({ xp: s.xp + n, ...touchDay(s, n) })),
+      setMistakeWhy: (id, why) =>
+        set((s) => ({ mistakeWhy: why ? { ...(s.mistakeWhy ?? {}), [id]: why } : omit(s.mistakeWhy ?? {}, id) })),
       completeSession: (kind) => set((s) => ({ xp: s.xp + 20, ...touchDay(s, 20, 0, 1, kind) })),
       markDone: (kind) => set((s) => ({ day: touchDay(s, 0, 0, 0, kind).day })),
       addSim: (r) =>
@@ -181,7 +199,7 @@ export const useProgress = create<State & Actions>()(
     }),
     {
       name: 'lashonplay-progress',
-      version: 4,
+      version: 5,
       migrate: (persisted, version) => migrateProgress(persisted, version),
     },
   ),
@@ -192,6 +210,7 @@ export const useProgress = create<State & Actions>()(
  * v2: פנייה ברבים הוסרה — מי שבחר "רבים" עובר לזכר (אפשר לשנות בהגדרות).
  * v3: תוכנית יומית — day.done, essayLastDay, settings.planMinutes.
  * v4: סימולציות — sims.
+ * v5: "למה טעיתי?" — mistakeWhy.
  */
 export function migrateProgress(persisted: unknown, version: number): State {
   const s = persisted as State;
@@ -204,6 +223,7 @@ export function migrateProgress(persisted: unknown, version: number): State {
     s.settings = { ...initial.settings, ...s.settings, planMinutes: s.settings?.planMinutes ?? 20 };
   }
   if (version < 4 && s) s.sims = s.sims ?? [];
+  if (version < 5 && s) s.mistakeWhy = s.mistakeWhy ?? {};
   return s;
 }
 

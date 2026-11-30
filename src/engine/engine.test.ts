@@ -134,3 +134,19 @@ describe('mastery counts per topic', () => {
     expect(p.counts.learning + p.counts.review).toBe(0);
   });
 });
+
+describe('deferItem ("I\'ll come back to this")', () => {
+  it('moves the current question to the end of the queue, once', async () => {
+    const { deferItem } = await import('./session');
+    const q = [{ key: 'a' }, { key: 'b' }, { key: 'c' }] as Parameters<typeof deferItem>[0];
+    const d = deferItem(q, 0);
+    expect(d.map((x) => x.key)).toEqual(['b', 'c', 'a:later']);
+    expect(deferItem(d, 2)).toBe(d); // כבר נדחתה — לא דוחים שוב
+  });
+  it('keeps the last question last and does not shorten the session', async () => {
+    const { deferItem } = await import('./session');
+    const q = [{ key: 'a' }, { key: 'b' }] as Parameters<typeof deferItem>[0];
+    expect(deferItem(q, 1).map((x) => x.key)).toEqual(['a', 'b:later']);
+    expect(deferItem(q, 1)).toHaveLength(2);
+  });
+});
