@@ -3,7 +3,7 @@ import type { G } from '@/lib/gender';
 /** כל מחרוזות הממשק. צורות מגדריות: [זכר, נקבה, רבים] */
 export const he = {
   appName: 'LashonPlay',
-  nav: { home: 'בית', practice: 'תרגול', idioms: 'ניבים', essay: 'חיבור', progress: 'התקדמות' },
+  nav: { home: 'בית', practice: 'תרגול', idioms: 'ניבים', essay: 'חיבור', friends: 'חברים', progress: 'התקדמות' },
   confidence: {
     question: ['כמה אתה בטוח?', 'כמה את בטוחה?', 'כמה אתם בטוחים?'] as G,
     sure: ['בטוח', 'בטוחה', 'בטוחים'] as G,

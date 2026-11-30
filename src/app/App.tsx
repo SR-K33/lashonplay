@@ -17,6 +17,10 @@ import { OutlineBuilder } from '@/features/essay/OutlineBuilder';
 import { WritingPad } from '@/features/essay/WritingPad';
 import { ProgressPage } from '@/features/progress/ProgressPage';
 import { Onboarding } from '@/features/onboarding/Onboarding';
+import { FriendsPage } from '@/features/social/FriendsPage';
+import { CreateRoomPage } from '@/features/social/CreateRoomPage';
+import { RoomPage } from '@/features/social/RoomPage';
+import { useProgressReporter } from '@/social/useSocial';
 
 function Gate({ children }: { children: React.ReactNode }) {
   const onboarded = useProgress((s) => s.profile.onboarded);
@@ -32,6 +36,8 @@ const router = createBrowserRouter([
   { path: '/essay/task-words', element: <Gate><TaskWordsGame /></Gate> },
   { path: '/essay/outline', element: <Gate><OutlineBuilder /></Gate> },
   { path: '/essay/write', element: <Gate><WritingPad /></Gate> },
+  { path: '/play/new', element: <Gate><CreateRoomPage /></Gate> },
+  { path: '/room/:id', element: <Gate><RoomPage /></Gate> },
   {
     path: '/',
     element: <Gate><AppLayout /></Gate>,
@@ -43,6 +49,7 @@ const router = createBrowserRouter([
       { path: 'mistakes', element: <MistakesPage /> },
       { path: 'essay', element: <EssayHub /> },
       { path: 'progress', element: <ProgressPage /> },
+      { path: 'friends', element: <FriendsPage /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
@@ -67,10 +74,16 @@ function ThemeSync() {
   return null;
 }
 
+function Reporter() {
+  useProgressReporter();
+  return null;
+}
+
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ThemeSync />
+      <Reporter />
       <RouterProvider router={router} />
     </MotionConfig>
   );

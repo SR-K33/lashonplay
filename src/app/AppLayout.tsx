@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router';
 import clsx from 'clsx';
-import { ChartNoAxesColumn, Dumbbell, Flame, House, NotebookPen, Quote } from 'lucide-react';
+import { ChartNoAxesColumn, Dumbbell, Flame, House, NotebookPen, Quote, Users } from 'lucide-react';
 import { he } from '@/copy/he';
 import { streakAlive, useProgress } from '@/store/useProgress';
 import { levelFromXp } from '@/engine/scoring';
@@ -10,6 +10,7 @@ const NAV = [
   { to: '/practice', label: he.nav.practice, icon: Dumbbell },
   { to: '/idioms', label: he.nav.idioms, icon: Quote },
   { to: '/essay', label: he.nav.essay, icon: NotebookPen },
+  { to: '/friends', label: he.nav.friends, icon: Users },
   { to: '/progress', label: he.nav.progress, icon: ChartNoAxesColumn },
 ];
 
@@ -78,7 +79,7 @@ export function AppLayout() {
 
       {/* סרגל תחתון — נייד */}
       <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface lg:hidden" aria-label="ניווט ראשי">
-        <ul className="mx-auto grid max-w-xl grid-cols-5">
+        <ul className="mx-auto grid max-w-xl grid-cols-6">
           {NAV.map(({ to, label, icon: Icon, end }) => (
             <li key={to}>
               <NavLink
@@ -90,7 +91,7 @@ export function AppLayout() {
               >
                 {({ isActive }) => (
                   <>
-                    <span className={clsx('grid h-8 w-12 place-items-center rounded-full transition-colors', isActive && 'bg-[color-mix(in_srgb,var(--primary)_14%,transparent)]')}>
+                    <span className={clsx('grid h-8 w-11 place-items-center rounded-full transition-colors', isActive && 'bg-[color-mix(in_srgb,var(--primary)_14%,transparent)]')}>
                       <Icon size={21} strokeWidth={isActive ? 2.4 : 2} />
                     </span>
                     {label}
