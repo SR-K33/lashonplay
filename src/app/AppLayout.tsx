@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import clsx from 'clsx';
 import { ChartNoAxesColumn, Dumbbell, Flame, House, NotebookPen, Quote, Users } from 'lucide-react';
 import { he } from '@/copy/he';
@@ -60,12 +60,14 @@ export function AppLayout() {
             </NavLink>
           ))}
         </nav>
-        <p className="mt-auto text-[0.8rem] text-muted">גרסה ראשונית · מקומית</p>
+        <Link to="/about" className="mt-auto inline-flex min-h-11 items-center text-[0.85rem] text-muted hover:text-ink">
+          אודות
+        </Link>
       </aside>
 
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-20 border-b border-line bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur-md">
-          <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
+          <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4 pt-1.5 lg:pt-0">
             <span className="lg:invisible">
               <Logo compact />
             </span>

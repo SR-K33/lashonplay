@@ -160,6 +160,9 @@ export function ProgressPage() {
         <p className="mt-2 text-[0.8rem] text-muted">
           גרסת תוכן: <bdi dir="ltr">{contentVersion.slice(0, 16).replace('T', ' ')}</bdi> · הנתונים נשמרים במכשיר זה בלבד.
         </p>
+        <Link to="/about" className="mt-2 inline-flex min-h-11 items-center font-semibold text-primary">
+          אודות
+        </Link>
         {!confirmReset ? (
           <Button variant="ghost" size="md" className="mt-3" onClick={() => setConfirmReset(true)}>
             איפוס התקדמות
