@@ -83,7 +83,7 @@ typecheck עובר · `npm test` עובר · `content:validate` עובר · נב
 | אתר חי | **https://lashonplay.vercel.app** | ציבורי למי שיש לו את הקישור |
 | Vercel | `finch20m-3043` (פרטי) | ה-CLI במחשב מחובר ל**חשבון העבודה** — לפרויקט הזה תמיד `--global-config C:\dev\lashonplay\.vercel-cli` |
 | Supabase | פרויקט `lashonplay` (`vygjpdprljneggapzhjl`, פרנקפורט) | ארגון finch20m (מנוהל דרך Vercel Marketplace); הפרויקט "World Cup" מושהה כדי לפנות מקום |
-| GitHub | `SR-K33/lashonplay` (`origin`, ענף `main`) | push רק באישור. לוודא שהריפו **פרטי** (לא נבדק) |
+| GitHub | `SR-K33/lashonplay` (`origin`, ענף `main`) | push רק באישור, מחשבון SR-K33 (האישי). הריפו **ציבורי**: כל מה שנכנס ל-Git גלוי לכולם |
 
 פריסה: `vercel deploy --prod --yes --global-config C:\dev\lashonplay\.vercel-cli`
 בדיקת צד-שרת: `npx tsx scripts/social-smoke.ts` · שחקן וירטואלי לחדר: `npx tsx scripts/room-bot.ts <קוד>`
