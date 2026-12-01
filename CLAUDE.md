@@ -19,8 +19,8 @@
 
 ## שלב נוכחי
 
-**P0 — גרסה ראשונית מקומית: פותחה ורצה מקומית (30.11.2026).** הבא בתור: סקירת תוכן, ואז P1 (חברתי). ראו `ROADMAP.md`.
-**אין לפרסם לאינטרנט (Vercel/GitHub ציבורי) ואין לבצע פעולות בלתי הפיכות ללא אישור מפורש.**
+**P0 + P1 באוויר (מ-30.11.2026):** https://lashonplay.vercel.app · הקוד ב-GitHub · Supabase פעיל (חשבונות, סנכרון, קבוצות, חדרים). בעבודה: למידה אפקטיבית ושלב 3ב, וסקירת תוכן. ראו `ROADMAP.md` ו"פריסה ושירותים" למטה.
+**כל פריסה, push, שינוי סכמה ב-Supabase או פעולה בלתי הפיכה — רק באישור מפורש, לכל פעולה בנפרד.**
 
 ## תקשורת
 
@@ -50,7 +50,7 @@
 ## טכנולוגיות (בפועל)
 
 React 19 · TypeScript 7 (strict) · Vite 8 · Tailwind CSS 4 · React Router 8 · Motion 14 · Zustand 5 · Zod 4 · Vitest 5.
-P1: Supabase (Auth, Postgres+RLS, Realtime) · GitHub · Vercel.
+שירותים (פעילים): Supabase (Auth כולל Anonymous, Postgres+RLS, Realtime) · GitHub · Vercel.
 
 ## פקודות (מתוך `C:\dev\lashonplay`)
 
@@ -83,8 +83,22 @@ typecheck עובר · `npm test` עובר · `content:validate` עובר · נב
 | אתר חי | **https://lashonplay.vercel.app** | ציבורי למי שיש לו את הקישור |
 | Vercel | `finch20m-3043` (פרטי) | ה-CLI במחשב מחובר ל**חשבון העבודה** — לפרויקט הזה תמיד `--global-config C:\dev\lashonplay\.vercel-cli` |
 | Supabase | פרויקט `lashonplay` (`vygjpdprljneggapzhjl`, פרנקפורט) | ארגון finch20m (מנוהל דרך Vercel Marketplace); הפרויקט "World Cup" מושהה כדי לפנות מקום |
-| GitHub | לא בשימוש עדיין | לא לדחוף עד אישור איזה חשבון (SR-K33 — לא אומת אם פרטי) |
+| GitHub | `SR-K33/lashonplay` (`origin`, ענף `main`) | push רק באישור. לוודא שהריפו **פרטי** (לא נבדק) |
 
 פריסה: `vercel deploy --prod --yes --global-config C:\dev\lashonplay\.vercel-cli`
 בדיקת צד-שרת: `npx tsx scripts/social-smoke.ts` · שחקן וירטואלי לחדר: `npx tsx scripts/room-bot.ts <קוד>`
 `.vercelignore` מרחיק `materials/`, `content/private/`, PDF ו-`.env.local` — **לא לשנות בלי אישור.**
+
+## כמה משתמשים
+
+אין אנליטיקה של צד ג' (PRD §10). הנתונים כבר נמצאים ב-Supabase:
+- **לוח הבקרה:** Authentication ← Users (אורחים מסומנים anonymous).
+- **SQL Editor:**
+  ```sql
+  -- סה"כ / עם חשבון / אורחים / נכנסו ב-7 ימים
+  select count(*), count(*) filter (where not is_anonymous), count(*) filter (where is_anonymous),
+         count(*) filter (where last_sign_in_at > now() - interval '7 days')
+  from auth.users;
+  -- כמה תרגלו בפועל בכל יום
+  select date(created_at) as day, count(distinct user_id) from public.xp_events group by 1 order by 1 desc limit 14;
+  ```
