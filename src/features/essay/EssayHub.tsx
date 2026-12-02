@@ -27,8 +27,8 @@ export function EssayHub() {
     <div>
       <PageHeader title="כתיבת חיבור" subtitle="50% מהציון · נושא אחד מתוך ארבעה · עמוד וחצי עד שני עמודים" />
 
-      <div className="relative overflow-hidden rounded-lg bg-surface-2 p-5">
-        <p className="text-[1.1rem] font-semibold">ארבעה שלבים לחיבור טוב</p>
+      <div className="relative overflow-hidden rounded-[20px] bg-[color-mix(in_srgb,var(--t-essay)_12%,var(--surface))] p-5">
+        <p className="font-display text-[1.1rem] font-bold">ארבעה שלבים לחיבור טוב</p>
         <ol className="mt-2 space-y-1 text-[0.98rem]">
           <li>
             <span className="marker font-semibold">1. פענוח</span> — מה בדיוק השאלה דורשת?
@@ -63,7 +63,7 @@ export function EssayHub() {
               return (
                 <div key={t.id} className="card">
                   <button type="button" onClick={() => setOpen(isOpen ? null : t.id)} aria-expanded={isOpen} className="flex min-h-14 w-full items-center gap-3 px-4 text-start">
-                    <span className="flex-1 font-semibold">{t.title}</span>
+                    <span className="flex-1 font-display font-semibold">{t.title}</span>
                     <ChevronDown size={18} className={clsx('text-muted transition-transform', isOpen && 'rotate-180')} />
                   </button>
                   {isOpen && (
@@ -73,7 +73,7 @@ export function EssayHub() {
                           <li key={i}>{s}</li>
                         ))}
                       </ol>
-                      {t.exampleText && <p className="rounded-md bg-surface-2 p-3 text-[0.95rem]">{t.exampleText}</p>}
+                      {t.exampleText && <p className="rounded-[12px] bg-surface-2 p-3 text-[0.95rem]">{t.exampleText}</p>}
                       <SourceBadge source={t.source} verification={t.verification} />
                     </div>
                   )}
@@ -130,9 +130,9 @@ export function EssayHub() {
 function Tool({ to, icon, title, sub, done }: { to: string; icon: React.ReactNode; title: string; sub: string; done?: number }) {
   return (
     <Link to={to} className="card flex items-center gap-4 p-4 transition-transform active:scale-[0.99]">
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-surface-2 text-ink">{icon}</span>
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] bg-[color-mix(in_srgb,var(--t-essay)_15%,transparent)] text-t-essay">{icon}</span>
       <span className="flex-1">
-        <span className="block font-semibold">{title}</span>
+        <span className="block font-display font-semibold">{title}</span>
         <span className="text-[0.9rem] text-muted">{sub}</span>
       </span>
       {done ? <Pill tone="correct">✓ {done}</Pill> : <ArrowLeft size={18} className="text-muted" />}

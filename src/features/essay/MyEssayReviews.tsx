@@ -70,21 +70,21 @@ export function MyEssayReviews() {
               </div>
             )}
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <Link to={`/essay-review/${s.id}`} className="inline-flex min-h-11 items-center rounded-md px-3 font-semibold text-primary hover:bg-surface-2">
+              <Link to={`/essay-review/${s.id}`} className="inline-flex min-h-11 items-center rounded-[12px] px-3 font-semibold text-primary hover:bg-surface-2">
                 לעמוד החיבור בקבוצה
               </Link>
               {confirm === s.id ? (
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="text-[0.9rem]">להפסיק את השיתוף? גם הביקורות יימחקו.</span>
-                  <button type="button" disabled={busy} onClick={() => void stop(s.id)} className="min-h-11 rounded-md bg-wrong-soft px-3 font-semibold text-wrong disabled:opacity-50">
+                  <button type="button" disabled={busy} onClick={() => void stop(s.id)} className="min-h-11 rounded-[12px] bg-wrong-soft px-3 font-semibold text-wrong disabled:opacity-50">
                     כן, להפסיק
                   </button>
-                  <button type="button" onClick={() => setConfirm(null)} className="min-h-11 rounded-md px-3 font-semibold text-muted hover:bg-surface-2">
+                  <button type="button" onClick={() => setConfirm(null)} className="min-h-11 rounded-[12px] px-3 font-semibold text-muted hover:bg-surface-2">
                     ביטול
                   </button>
                 </span>
               ) : (
-                <button type="button" onClick={() => setConfirm(s.id)} className="inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-muted hover:bg-surface-2">
+                <button type="button" onClick={() => setConfirm(s.id)} className="inline-flex min-h-11 items-center gap-1 rounded-[12px] px-3 text-muted hover:bg-surface-2">
                   <Trash2 size={16} aria-hidden /> הפסקת שיתוף
                 </button>
               )}

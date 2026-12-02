@@ -122,10 +122,10 @@ export function MatchGame() {
         transition={{ duration: 0.35 }}
         className={clsx(
           'min-h-16 w-full rounded-[14px] border-2 px-3 py-2 text-center leading-snug transition-colors',
-          side === 'L' ? 'text-[1.02rem] font-semibold' : 'text-[0.95rem]',
+          side === 'L' ? 'font-display text-[1.02rem] font-semibold' : 'text-[0.95rem]',
           isMatched && 'border-transparent bg-marker text-marker-ink opacity-70',
           !isMatched && isWrong && 'border-wrong bg-wrong-soft',
-          !isMatched && !isWrong && sel && 'border-primary bg-surface-2',
+          !isMatched && !isWrong && sel && 'border-primary bg-[color-mix(in_srgb,var(--primary)_10%,var(--surface))]',
           !isMatched && !isWrong && !sel && 'border-line bg-surface hover:border-[color-mix(in_srgb,var(--primary)_40%,var(--border))]',
         )}
       >
@@ -140,27 +140,27 @@ export function MatchGame() {
         <button type="button" onClick={() => nav(-1)} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="יציאה">
           <X size={22} />
         </button>
-        <span className="flex-1 font-semibold">התאמת זוגות</span>
-        <span className="inline-flex items-center gap-1 font-bold tabular">
+        <span className="flex-1 font-display font-semibold">התאמת זוגות</span>
+        <span className="inline-flex items-center gap-1 font-display font-bold tabular">
           <Timer size={18} /> <bdi>{secs}</bdi>
         </span>
       </header>
       <p className="text-muted">{g(['חבר כל ניב לפירוש שלו.', 'חברי כל ניב לפירוש שלו.', 'חברו כל ניב לפירוש שלו.'])}</p>
       {done ? (
         <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="card mt-8 p-6 text-center">
-          <p className="font-display text-[2rem] font-medium">
+          <p className="font-display text-[2rem] font-bold">
             <bdi>{secs}</bdi> שניות
           </p>
           <p className="mt-1 text-muted">
             {missed.size === 0 ? 'בלי אף טעות!' : `${missed.size} התאמות שגויות בדרך`} · השיא שלך: <bdi>{best ?? secs}</bdi> שנ'
           </p>
-          <p className="mt-2 font-semibold">+{PAIRS * 5} XP</p>
+          <p className="mt-2 font-display font-semibold">+{PAIRS * 5} XP</p>
           <ul className="mt-5 space-y-2 text-start" aria-label="הזוגות במשחק">
             {pairs.map((p) => {
               const miss = missed.has(p.id);
               return (
                 <li key={p.id} className={clsx('rounded-[12px] border-2 p-3', miss ? 'border-wrong bg-wrong-soft' : 'border-line')}>
-                  <p className="font-semibold">
+                  <p className="font-display font-semibold">
                     {miss && <span className="me-1 text-[0.8rem] font-bold text-wrong">טעית כאן ·</span>}
                     {p.text}
                   </p>

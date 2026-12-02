@@ -53,11 +53,11 @@ export function CreateRoomPage() {
         <button type="button" onClick={() => nav(-1)} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="חזרה">
           <ArrowRight size={22} />
         </button>
-        <span className="font-semibold">חדר חדש</span>
+        <span className="font-display font-semibold">חדר חדש</span>
       </header>
       <div className="flex items-center gap-3">
-        <Gamepad2 size={34} style={{ color: 'var(--ink)' }} />
-        <h1 className="font-display text-[1.7rem] font-medium">משחק חי עם חברים</h1>
+        <Gamepad2 size={34} style={{ color: 'var(--t-punct)' }} />
+        <h1 className="font-display text-[1.7rem] font-bold">משחק חי עם חברים</h1>
       </div>
 
       <Field label="נושא">
@@ -136,7 +136,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       role="radio"
       aria-checked={on}
       onClick={onClick}
-      className={clsx('min-h-11 rounded-full border-2 px-4 font-semibold transition-colors', on ? 'border-primary bg-surface-2 text-primary' : 'border-line bg-surface')}
+      className={clsx('min-h-11 rounded-full border-2 px-4 font-semibold transition-colors', on ? 'border-primary bg-[color-mix(in_srgb,var(--primary)_10%,var(--surface))] text-primary' : 'border-line bg-surface')}
     >
       {children}
     </button>

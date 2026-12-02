@@ -49,8 +49,8 @@ export function SimResult({
         </p>
       )}
       <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="rounded-[24px] bg-ink p-6 text-bg">
-        <p className="opacity-80">{record.kind === 'full' ? 'סימולציה מלאה' : "סימולציה — חלק א'"}</p>
-        <p className="mt-2 font-display text-[3rem] font-medium leading-none tabular">
+        <p className="font-display opacity-80">{record.kind === 'full' ? 'סימולציה מלאה' : "סימולציה — חלק א'"}</p>
+        <p className="mt-2 font-display text-[3rem] font-bold leading-none tabular">
           <bdi>
             {record.partA}/50
           </bdi>
@@ -64,7 +64,7 @@ export function SimResult({
       </motion.section>
 
       <section className="card mt-4 p-5">
-        <p className="text-[1.1rem] font-bold">מה החיבור צריך</p>
+        <p className="font-display text-[1.1rem] font-bold">מה החיבור צריך</p>
         {need > 50 ? (
           <p className="mt-1 leading-relaxed">
             עם <bdi>{record.partA}</bdi> בחלק א', גם חיבור מושלם (<bdi>50</bdi>) לא יספיק ל-<bdi>{blueprint.passScore}</bdi>. כדאי להתמקד קודם בחלק א'.
@@ -78,7 +78,7 @@ export function SimResult({
       </section>
 
       <section className="card mt-4 p-5">
-        <p className="text-[1.1rem] font-bold">לפי סעיף</p>
+        <p className="font-display text-[1.1rem] font-bold">לפי סעיף</p>
         <ul className="mt-3 space-y-3">
           {SIM_SECTIONS.map(({ topic }) => {
             const list = items.filter((i) => i.topic === topic);
@@ -94,7 +94,7 @@ export function SimResult({
                     נכונות · <bdi>{TOPICS[topic as Topic].weight}</bdi>% מהציון
                   </span>
                 </div>
-                <ProgressBar value={list.length ? ok / list.length : 0} className="mt-1.5" label={TOPICS[topic as Topic].label} />
+                <ProgressBar value={list.length ? ok / list.length : 0} color={TOPICS[topic as Topic].colorVar} className="mt-1.5" label={TOPICS[topic as Topic].label} />
               </li>
             );
           })}
@@ -106,7 +106,7 @@ export function SimResult({
 
       {record.kind === 'full' && (
         <section className="card mt-4 p-5">
-          <p className="text-[1.1rem] font-bold">החיבור</p>
+          <p className="font-display text-[1.1rem] font-bold">החיבור</p>
           {words ? (
             <>
               <p className="mt-1">
@@ -124,7 +124,7 @@ export function SimResult({
 
       {wrong.length > 0 && (
         <section className="mt-4">
-          <button type="button" onClick={() => setOpenWrong((v) => !v)} className="flex min-h-12 w-full items-center justify-between text-[1.1rem] font-bold" aria-expanded={openWrong}>
+          <button type="button" onClick={() => setOpenWrong((v) => !v)} className="flex min-h-12 w-full items-center justify-between font-display text-[1.1rem] font-bold" aria-expanded={openWrong}>
             <span>
               הטעויות (<bdi>{wrong.length}</bdi>) — {g(['עבור עליהן עכשיו', 'עברי עליהן עכשיו', 'עברו עליהן עכשיו'])}
             </span>

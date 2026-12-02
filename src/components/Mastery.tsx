@@ -12,28 +12,27 @@ export const MASTERY_CLASS: Record<Mastery, string> = {
 };
 
 const BAR_COLOR: Record<Mastery, string> = {
-  mastered: 'var(--m-mastered)',
-  review: 'var(--m-review)',
-  learning: 'var(--m-learning)',
-  new: 'var(--m-new)',
+  mastered: 'var(--correct)',
+  review: 'var(--warning)',
+  learning: 'var(--wrong)',
+  new: 'var(--border)',
 };
 
 /** מהטוב לחלש — כך הפס "מתמלא" בירוק מימין */
-export const MASTERY_ORDER: Mastery[] = ['mastered', 'review', 'learning', 'new'];
-
-/** סיכום טקסטואלי של כל הרמות — כדי שהמידע לא יעבור רק בצבע */
-export function masterySummary(counts: Record<Mastery, number>): string {
-  return MASTERY_ORDER.map((m) => `${MASTERY_LABEL[m]} ${counts[m]}`).join(', ');
-}
+const ORDER: Mastery[] = ['mastered', 'review', 'learning', 'new'];
 
 export function MasteryLegend({ counts, className }: { counts?: Record<Mastery, number>; className?: string }) {
   return (
-    <ul className={clsx('flex flex-wrap gap-x-3.5 gap-y-1 text-[0.8rem] text-muted', className)}>
-      {MASTERY_ORDER.map((m) => (
-        <li key={m} className="inline-flex items-center gap-1.5">
-          <span className="size-2.5 rounded-[2px]" style={{ background: BAR_COLOR[m] }} aria-hidden />
+    <ul className={clsx('flex flex-wrap gap-1.5 text-[0.8rem]', className)}>
+      {ORDER.map((m) => (
+        <li key={m} className={clsx('rounded-full px-2.5 py-0.5 font-semibold', MASTERY_CLASS[m])}>
           {MASTERY_LABEL[m]}
-          {counts && <bdi className="tabular font-semibold text-ink">{counts[m]}</bdi>}
+          {counts && (
+            <>
+              {' '}
+              <bdi className="tabular">{counts[m]}</bdi>
+            </>
+          )}
         </li>
       ))}
     </ul>
@@ -42,14 +41,14 @@ export function MasteryLegend({ counts, className }: { counts?: Record<Mastery, 
 
 /** פס מחולק לפי רמות + מקרא עם ספירות */
 export function MasteryBar({ counts, label, compact = false, className }: { counts: Record<Mastery, number>; label: string; compact?: boolean; className?: string }) {
-  const total = MASTERY_ORDER.reduce((s, m) => s + counts[m], 0);
-  const summary = masterySummary(counts);
+  const total = ORDER.reduce((s, m) => s + counts[m], 0);
+  const summary = ORDER.map((m) => `${MASTERY_LABEL[m]} ${counts[m]}`).join(', ');
   return (
     <div className={className}>
-      <div className={clsx('flex w-full gap-[2px] overflow-hidden rounded-[2px] bg-surface-2', compact ? 'h-2' : 'h-3')} role="img" aria-label={`${label}: ${summary}`}>
+      <div className={clsx('flex w-full overflow-hidden rounded-full bg-surface-2', compact ? 'h-2' : 'h-3')} role="img" aria-label={`${label}: ${summary}`}>
         {total > 0 &&
-          MASTERY_ORDER.map((m) =>
-            counts[m] > 0 ? <span key={m} className="h-full" style={{ flex: counts[m], background: BAR_COLOR[m] }} /> : null,
+          ORDER.map((m) =>
+            counts[m] > 0 ? <span key={m} className="h-full" style={{ width: `${(counts[m] / total) * 100}%`, background: BAR_COLOR[m] }} /> : null,
           )}
       </div>
       {!compact && <MasteryLegend counts={counts} className="mt-2" />}

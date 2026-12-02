@@ -173,7 +173,7 @@ function SimSetup({
           <X size={22} />
         </button>
       </header>
-      <h1 className="mt-4 font-display text-[1.9rem] font-medium leading-tight">{kind === 'full' ? 'סימולציה מלאה' : "סימולציה — חלק א'"}</h1>
+      <h1 className="mt-4 font-display text-[1.9rem] font-bold leading-tight">{kind === 'full' ? 'סימולציה מלאה' : "סימולציה — חלק א'"}</h1>
       {otherDraft && (
         <div className="mt-4 rounded-[14px] bg-warning-soft p-4 text-warning" role="alert">
           <p className="font-semibold">
@@ -215,11 +215,11 @@ function SimSetup({
                 onClick={() => setTimer(t)}
                 className={clsx(
                   'flex min-h-14 items-center justify-between gap-3 rounded-[14px] border-2 px-4 py-2 text-start transition-colors',
-                  timer === t ? 'border-primary bg-surface-2' : 'border-line bg-surface hover:bg-surface-2',
+                  timer === t ? 'border-primary bg-[color-mix(in_srgb,var(--primary)_10%,var(--surface))]' : 'border-line bg-surface hover:bg-surface-2',
                 )}
               >
                 <span>
-                  <span className="block font-semibold">{TIMER_TEXT[t].title}</span>
+                  <span className="block font-display font-semibold">{TIMER_TEXT[t].title}</span>
                   <span className="text-[0.85rem] text-muted">{TIMER_TEXT[t].sub}</span>
                 </span>
                 {t === suggested && <span className="shrink-0 rounded-full bg-marker px-2 py-0.5 text-[0.75rem] font-bold text-marker-ink">מומלץ עכשיו</span>}
@@ -293,7 +293,7 @@ function SimRunner({
 
   const clock = (
     <span
-      className={clsx('inline-flex items-center gap-1 font-bold tabular', remaining != null && remaining < 5 * 60_000 && 'text-wrong')}
+      className={clsx('inline-flex items-center gap-1 font-display font-bold tabular', remaining != null && remaining < 5 * 60_000 && 'text-wrong')}
       aria-label={remaining != null ? `נותרו ${fmt(remaining)}` : `עברו ${fmt(now - draft.startedAt)}`}
     >
       <Clock size={17} aria-hidden /> <bdi dir="ltr">{remaining != null ? fmt(remaining) : fmt(now - draft.startedAt)}</bdi>
@@ -309,7 +309,7 @@ function SimRunner({
         {stage === 'partA' ? (
           <ProgressBar value={answered / items.length} className="flex-1" label="שאלות שנענו" />
         ) : (
-          <span className="flex-1 font-semibold">חלק ב' — חיבור</span>
+          <span className="flex-1 font-display font-semibold">חלק ב' — חיבור</span>
         )}
         {clock}
       </div>
@@ -337,7 +337,7 @@ function SimRunner({
           </p>
         )}
         <div className="flex items-center justify-between gap-2 text-[0.85rem]">
-          <span className="rounded-full border border-line px-2.5 py-0.5 font-semibold text-muted">
+          <span className="rounded-full px-2.5 py-0.5 font-semibold" style={{ background: `color-mix(in srgb, ${topic.colorVar} 15%, transparent)`, color: topic.colorVar }}>
             {topic.short}
           </span>
           <button type="button" onClick={() => setGrid((v) => !v)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-semibold text-muted hover:bg-surface-2"
@@ -362,7 +362,7 @@ function SimRunner({
                     aria-label={`שאלה ${n + 1}${answers[it.key] ? ' — נענתה' : ' — לא נענתה'}`}
                     aria-current={n === idx ? 'step' : undefined}
                     className={clsx(
-                      'grid h-11 w-full place-items-center rounded-[10px] border-2 text-[0.85rem] font-bold tabular',
+                      'grid h-11 w-full place-items-center rounded-[10px] border-2 font-display text-[0.85rem] font-bold tabular',
                       answers[it.key] ? 'border-primary bg-primary text-primary-ink' : 'border-line',
                       n === idx && 'ring-2 ring-marker ring-offset-2 ring-offset-surface',
                     )}
@@ -375,7 +375,7 @@ function SimRunner({
           </div>
         )}
 
-        <h1 className="mt-3 font-display text-[1.3rem] font-medium leading-snug">{item.prompt}</h1>
+        <h1 className="mt-3 font-display text-[1.3rem] font-bold leading-snug">{item.prompt}</h1>
         <ChoiceView item={item} selected={answers[item.key] ?? null} phase="answering" onSelect={select} />
       </main>
 

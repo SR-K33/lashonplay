@@ -2,62 +2,54 @@
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/* ===== טוקנים — "דף בחינה" (DESIGN_SYSTEM.md §3) ===== */
+/* ===== טוקנים — "דיו וטוש" (DESIGN_SYSTEM.md §3) ===== */
 :root {
-  --bg: #ffffff;
+  --bg: #faf7f2;
   --surface: #ffffff;
-  --surface-2: #fafaf7;
-  --border: #e6e6ea;
-  --ink: #15172b;
-  --ink-muted: #5b5e70;
-  --primary: #15172b;
-  --primary-strong: #2a2d48;
+  --surface-2: #f2eee6;
+  --border: #e3ddd1;
+  --ink: #17163a;
+  --ink-muted: #5a5875;
+  --primary: #4433e6;
+  --primary-strong: #3324c4;
   --primary-ink: #ffffff;
-  --marker: #ffe24a;
-  --marker-soft: #fff4b8;
-  --marker-ink: #15172b;
-  --correct: #1e7a45;
-  --correct-soft: #e8f5ed;
-  --wrong: #b0261f;
-  --wrong-soft: #fcebea;
-  --warning: #8a5a00;
-  --warning-soft: #fff4dc;
-  --focus: #15172b;
-  --shadow: none;
+  --marker: #ffe14d;
+  --marker-ink: #17163a;
+  --correct: #0e8a4b;
+  --correct-soft: #e3f5ea;
+  --wrong: #d93a3f;
+  --wrong-soft: #fde8e8;
+  --warning: #b86e00;
+  --warning-soft: #fff3dc;
+  --focus: #4433e6;
+  --shadow: 0 1px 2px rgb(23 22 58 / 0.06), 0 6px 20px rgb(23 22 58 / 0.06);
 
-  /* צבעי שליטה — פסיפס ופסים */
-  --m-mastered: #2e9e5b;
-  --m-review: #f2c400;
-  --m-learning: #d64541;
-  --m-new: #ececf0;
-
-  /* צבעי נושא — לא בשימוש בעיצוב החדש; יוסרו במשימה 10 */
+  --t-shib: #ff6a4d;
+  --t-idiom: #8b5cf6;
+  --t-spell: #11a69a;
+  --t-punct: #f2a516;
+  --t-essay: #3b7bf6;
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #14151f;
-  --surface: #1a1c28;
-  --surface-2: #222433;
-  --border: #2e3042;
-  --ink: #ecebf4;
-  --ink-muted: #a3a5b8;
-  --primary: #ecebf4;
-  --primary-strong: #ffffff;
-  --primary-ink: #14151f;
-  --marker-soft: #4a3f0a;
-  --correct: #4cc983;
-  --correct-soft: #123322;
-  --wrong: #ff7a72;
-  --wrong-soft: #3a1a18;
-  --warning: #f2c14e;
-  --warning-soft: #33280c;
-  --focus: #ecebf4;
-  --shadow: none;
-  --m-mastered: #3dba72;
-  --m-review: #f2c400;
-  --m-learning: #e5605b;
-  --m-new: #2e3042;
+  --bg: #0e0e18;
+  --surface: #171726;
+  --surface-2: #21213a;
+  --border: #2e2e4a;
+  --ink: #f2f0fa;
+  --ink-muted: #a6a4c4;
+  --primary: #8e82ff;
+  --primary-strong: #a79eff;
+  --primary-ink: #0e0e18;
+  --correct: #3fd68d;
+  --correct-soft: #11301f;
+  --wrong: #ff6b6e;
+  --wrong-soft: #3a1618;
+  --warning: #f5b544;
+  --warning-soft: #33260c;
+  --focus: #b3abff;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   color-scheme: dark;
 }
 
@@ -79,14 +71,14 @@
   --color-wrong-soft: var(--wrong-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
-  --color-marker-soft: var(--marker-soft);
-  --color-m-mastered: var(--m-mastered);
-  --color-m-review: var(--m-review);
-  --color-m-learning: var(--m-learning);
-  --color-m-new: var(--m-new);
+  --color-t-shib: var(--t-shib);
+  --color-t-idiom: var(--t-idiom);
+  --color-t-spell: var(--t-spell);
+  --color-t-punct: var(--t-punct);
+  --color-t-essay: var(--t-essay);
 
-  --font-display: 'Frank Ruhl Libre Variable', 'Frank Ruhl Libre', 'David', serif;
-  --font-sans: 'IBM Plex Sans Hebrew', 'Noto Sans Hebrew', system-ui, sans-serif;
+  --font-display: 'Rubik Variable', 'Rubik', system-ui, sans-serif;
+  --font-sans: 'Assistant Variable', 'Assistant', system-ui, sans-serif;
   --font-niqqud: 'Noto Serif Hebrew Variable', 'Noto Serif Hebrew', 'Frank Ruhl Libre', serif;
 
   --radius-sm: 8px;
@@ -141,7 +133,8 @@
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
   }
   .niqqud {
     font-family: var(--font-niqqud);
@@ -150,32 +143,12 @@
   }
   /* הטוש — הדגשה צהובה */
   .marker {
-    /* משיכת טוש: פס בגובה ~64% מלמטה, קצוות מעט אלכסוניים; מעוגן לימין (תחילת השורה ב-RTL) */
-    --mk-h: 64%;
-    --mk-y: 80%;
-    background: linear-gradient(100deg, transparent 0.3em, var(--marker) 0.35em, var(--marker) calc(100% - 0.35em), transparent calc(100% - 0.3em)) 100% var(--mk-y) / 100% var(--mk-h) no-repeat;
+    background: linear-gradient(transparent 12%, var(--marker) 12%, var(--marker) 88%, transparent 88%);
     color: var(--marker-ink);
-    border-radius: 2px;
-    padding-inline: 0.2em;
+    border-radius: 4px;
+    padding-inline: 0.15em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-  }
-  /* בכהה הטקסט על הטוש כהה — הפס חייב לכסות את כל גובה האותיות */
-  [data-theme='dark'] .marker {
-    --mk-h: 100%;
-    --mk-y: 0%;
-  }
-  /* משיכת הטוש בתנועה — כל שורה נמשכת מתחילתה */
-  .marker-sweep {
-    animation: marker-sweep 0.35s ease-out both;
-  }
-  @keyframes marker-sweep {
-    from {
-      background-size: 0% var(--mk-h);
-    }
-    to {
-      background-size: 100% var(--mk-h);
-    }
   }
   .tabular {
     font-variant-numeric: tabular-nums;

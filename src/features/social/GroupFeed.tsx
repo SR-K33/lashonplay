@@ -1,212 +1,104 @@
 import clsx from 'clsx';
-import { useState, type ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { Link } from 'react-router';
-import { SmilePlus } from 'lucide-react';
+import { BookOpenCheck, CalendarCheck, Flame, Hand, NotebookPen, Swords, Target, Trophy, UserPlus } from 'lucide-react';
 import { REACTIONS, react, type FeedEvent } from '@/social/api';
-import { useSocial } from '@/social/useSocial';
 
-/** מספר מודגש בטוש בתוך שורת אירוע */
-function Num({ children }: { children: ReactNode }) {
-  return (
-    <span className="marker font-semibold">
-      <bdi>{children}</bdi>
-    </span>
-  );
-}
-
-/**
- * ניסוח אירוע (פועל בנוסח נייטרלי — לא יודעים מגדר של אחרים).
- * `moment` — הישג גדול (רצף, מוכנות) שמוצג באות גדולה.
- */
-function describe(e: FeedEvent): { text: ReactNode; moment?: ReactNode } {
+/** ניסוח אירוע בעברית (פועל בנוסח נייטרלי — לא יודעים מגדר של אחרים) */
+function describe(e: FeedEvent): { icon: React.ReactNode; text: React.ReactNode; color: string } {
   const p = e.payload;
-  const who = <b className="font-semibold">{e.nickname}</b>;
+  const who = <b>{e.nickname}</b>;
   switch (e.kind) {
     case 'joined':
-      return { text: <>הצטרפות חדשה לקבוצה: {who} 👋</> };
+      return { icon: <UserPlus size={18} />, text: <>הצטרפות חדשה לקבוצה: {who} 👋</>, color: 'var(--primary)' };
     case 'idioms':
-      return { text: <>{who}: כבר <Num>{String(p.count)}</Num> ניבים בשליטה</> };
+      return { icon: <BookOpenCheck size={18} />, text: <>{who}: כבר {String(p.count)} ניבים בשליטה</>, color: 'var(--t-idiom)' };
     case 'streak':
-      return { text: <>{who} ברצף תרגול</>, moment: <>{String(p.days)} ימים ברצף</> };
+      return { icon: <Flame size={18} />, text: <>{who} ברצף של {String(p.days)} ימי תרגול</>, color: '#ff7a1a' };
     case 'readiness':
-      return { text: <>{who}: מוכנות למבחן</>, moment: <bdi>{String(p.pct)}%</bdi> };
+      return { icon: <Target size={18} />, text: <>{who}: <bdi>{String(p.pct)}%</bdi> מוכנות למבחן</>, color: 'var(--correct)' };
     case 'daily':
-      return { text: <>{who}: האתגר היומי הושלם, <Num>{`${String(p.correct)}/${String(p.total)}`}</Num></> };
+      return { icon: <CalendarCheck size={18} />, text: <>{who}: האתגר היומי הושלם — <bdi>{String(p.correct)}/{String(p.total)}</bdi></>, color: 'var(--t-spell)' };
     case 'duel':
-      return { text: <>{who}: ניצחון בדו-קרב מול {String(p.loser)} (<bdi>{String(p.score)}</bdi>)</> };
+      return { icon: <Swords size={18} />, text: <>{who}: ניצחון בדו-קרב מול {String(p.loser)} (<bdi>{String(p.score)}</bdi>)</>, color: 'var(--t-shib)' };
     case 'room_win':
-      return { text: <>{who}: ניצחון במשחק החי{p.mode === 'survival' ? ' (הישרדות)' : ''} עם <Num>{`${String(p.score)} נק׳`}</Num></> };
+      return { icon: <Trophy size={18} />, text: <>{who}: ניצחון במשחק החי{p.mode === 'survival' ? ' (הישרדות)' : ''} עם {String(p.score)} נק׳</>, color: 'var(--t-punct)' };
     case 'nudge':
-      return { text: <>{who} ל{String(p.to_nickname)}: יאללה, נתרגל! 💪</> };
+      return { icon: <Hand size={18} />, text: <>{who} ל{String(p.to_nickname)}: יאללה, נתרגל! 💪</>, color: 'var(--t-essay)' };
     case 'essay':
       return {
+        icon: <NotebookPen size={18} />,
         text: (
           <>
-            {who}: חיבור חדש לביקורת (<bdi>{String(p.words)}</bdi> מילים).{' '}
-            <Link to={`/essay-review/${String(p.share_id)}`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+            {who}: חיבור חדש לביקורת (<bdi>{String(p.words)}</bdi> מילים) ·{' '}
+            <Link to={`/essay-review/${String(p.share_id)}`} className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 hover:underline">
               לקריאה
             </Link>
           </>
         ),
+        color: 'var(--t-essay)',
       };
     default:
-      return { text: who };
+      return { icon: null, text: who, color: 'var(--ink-muted)' };
   }
 }
 
-function dayKey(d: Date): string {
-  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-}
-
-function dayLabel(iso: string): string {
-  const k = dayKey(new Date(iso));
-  if (k === dayKey(new Date())) return 'היום';
-  if (k === dayKey(new Date(Date.now() - 86_400_000))) return 'אתמול';
-  return new Date(iso).toLocaleDateString('he-IL', { day: 'numeric', month: 'long' });
-}
-
-function time(iso: string): string {
+function ago(iso: string): string {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
   if (m < 1) return 'עכשיו';
   if (m < 60) return `לפני ${m} דק׳`;
-  return new Date(iso).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+  const h = Math.round(m / 60);
+  if (h < 24) return h === 1 ? 'לפני שעה' : `לפני ${h} שעות`;
+  const d = Math.round(h / 24);
+  return d === 1 ? 'אתמול' : `לפני ${d} ימים`;
 }
 
 export function GroupFeed({ events, onChange }: { events: FeedEvent[]; onChange: () => void }) {
-  const me = useSocial((s) => s.userId);
-  const shown = events.filter((e) => !(e.kind === 'room_win' && !(Number(e.payload.score) > 0)));
-  if (!shown.length) return <p className="border-y border-line py-6 text-center text-muted">עוד אין פעילות. ההישגים של הקבוצה יופיעו כאן.</p>;
-
-  const days: { label: string; items: FeedEvent[] }[] = [];
-  for (const e of shown) {
-    const label = dayLabel(e.created_at);
-    const last = days.at(-1);
-    if (last && last.label === label) last.items.push(e);
-    else days.push({ label, items: [e] });
-  }
-
+  if (!events.length) return <p className="card p-5 text-center text-muted">עוד אין פעילות. תרגלו — וההישגים יופיעו כאן.</p>;
   return (
-    <div className="space-y-5">
-      {days.map((d) => (
-        <section key={d.label}>
-          <h3 className="mb-1 text-[0.8rem] font-semibold text-muted">{d.label}</h3>
-          <ul className="border-b border-line">
-            {d.items.map((e) => (
-              <FeedItem key={e.id} e={e} mine={e.user_id === me} onChange={onChange} />
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  );
-}
-
-function FeedItem({ e, mine, onChange }: { e: FeedEvent; mine: boolean; onChange: () => void }) {
-  const [tray, setTray] = useState(false);
-  const [burst, setBurst] = useState<{ r: string; n: number } | null>(null);
-  const d = describe(e);
-  const counted = REACTIONS.filter((r) => (e.reactions[r] ?? 0) > 0);
-
-  async function tap(r: string) {
-    setTray(false);
-    setBurst((b) => ({ r, n: (b?.n ?? 0) + 1 }));
-    await react(e.id, r).catch(() => undefined);
-    onChange();
-  }
-
-  return (
-    <li className="flex gap-3 border-t border-line py-3">
-      <span
-        aria-hidden
-        className={clsx(
-          'grid size-9 shrink-0 place-items-center rounded-full font-display text-[1.05rem]',
-          mine ? 'bg-ink text-bg' : 'border-[1.5px] border-ink text-ink',
-        )}
-      >
-        {e.nickname.trim().charAt(0) || '?'}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="leading-relaxed">{d.text}</p>
-        {d.moment && <p className="font-display text-[28px] font-medium leading-tight">{d.moment}</p>}
-        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          <span className="me-1 text-[0.78rem] text-muted">{time(e.created_at)}</span>
-          {counted.map((r) => (
-            <ReactionPill key={r} r={r} n={e.reactions[r] ?? 0} mine={e.mine.includes(r)} burst={burst?.r === r ? burst.n : 0} onTap={() => void tap(r)} />
-          ))}
-          <button
-            type="button"
-            onClick={() => setTray((t) => !t)}
-            aria-expanded={tray}
-            aria-label="הוספת תגובה"
-            className="grid size-11 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-ink"
-          >
-            <SmilePlus size={18} aria-hidden />
-          </button>
-        </div>
-        <AnimatePresence>
-          {tray && (
-            <motion.div
-              role="group"
-              aria-label="בחירת תגובה"
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.15 }}
-              className="mt-1 inline-flex gap-1 rounded-full border border-line bg-surface p-1"
-            >
-              {REACTIONS.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => void tap(r)}
-                  aria-label={`להגיב ${r}`}
-                  className={clsx('grid size-11 place-items-center rounded-full text-[1.3rem] transition-transform hover:scale-110', e.mine.includes(r) && 'bg-marker-soft')}
-                >
-                  {r}
-                </button>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </li>
-  );
-}
-
-/** גלולת תגובה: קופצת בלחיצה, והאימוג'י עף למעלה ונעלם (בלי תנועה כש-reduced motion) */
-function ReactionPill({ r, n, mine, burst, onTap }: { r: string; n: number; mine: boolean; burst: number; onTap: () => void }) {
-  const still = useReducedMotion();
-  const pop = !still && burst > 0;
-  return (
-    <motion.button
-      type="button"
-      onClick={onTap}
-      aria-pressed={mine}
-      aria-label={`תגובה ${r}${n ? `, ${n}` : ''}`}
-      animate={pop ? { scale: [1, 1.28, 1] } : { scale: 1 }}
-      transition={{ duration: 0.35, times: [0, 0.35, 1], ease: 'easeOut' }}
-      className={clsx(
-        'relative inline-flex min-h-11 items-center gap-1 rounded-full border px-2.5 text-[0.95rem]',
-        mine ? 'border-ink bg-marker-soft text-ink' :'border-line hover:bg-surface-2',
-      )}
-    >
-      {r}
-      {n > 0 && <span className="text-[0.8rem] font-semibold tabular">{n}</span>}
-      <AnimatePresence>
-        {pop && (
-          <motion.span
-            key={burst}
-            aria-hidden
-            className="pointer-events-none absolute start-2 top-0 text-[1.1rem]"
-            initial={{ y: 0, opacity: 1 }}
-            animate={{ y: -40, opacity: 0 }}
-            transition={{ duration: 0.75, ease: 'easeOut' }}
-          >
-            {r}
-          </motion.span>
-        )}
-      </AnimatePresence>
-    </motion.button>
+    <ul className="space-y-2">
+      {events.filter((e) => !(e.kind === 'room_win' && !(Number(e.payload.score) > 0))).map((e) => {
+        const d = describe(e);
+        return (
+          <motion.li layout key={e.id} className="card p-3">
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full" style={{ background: `color-mix(in srgb, ${d.color} 15%, transparent)`, color: d.color }}>
+                {d.icon}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="leading-snug">{d.text}</p>
+                <p className="text-[0.8rem] text-muted">{ago(e.created_at)}</p>
+              </div>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-1.5 ps-12">
+              {REACTIONS.map((r) => {
+                const n = e.reactions[r] ?? 0;
+                const mine = e.mine.includes(r);
+                return (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={async () => {
+                      await react(e.id, r).catch(() => undefined);
+                      onChange();
+                    }}
+                    aria-pressed={mine}
+                    aria-label={`תגובה ${r}`}
+                    className={clsx(
+                      'inline-flex min-h-8 items-center gap-1 rounded-full border px-2 text-[0.9rem] transition-colors',
+                      mine ? 'border-primary bg-[color-mix(in_srgb,var(--primary)_12%,transparent)]' : 'border-line bg-surface hover:bg-surface-2',
+                      !n && !mine && 'opacity-60',
+                    )}
+                  >
+                    {r}
+                    {n > 0 && <span className="text-[0.8rem] font-semibold tabular">{n}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </motion.li>
+        );
+      })}
+    </ul>
   );
 }

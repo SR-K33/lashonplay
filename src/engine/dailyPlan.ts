@@ -94,16 +94,3 @@ export function buildDailyPlan(i: {
     allDone: steps.every((s) => s.done),
   };
 }
-
-export interface HomeHeadline {
-  state: 'todo' | 'minimumDone' | 'allDone';
-  /** כמה צעדי מינימום (שני הראשונים) עוד לא בוצעו */
-  stepsLeft: number;
-}
-
-/** כותרת הבית: כמה נשאר למינימום של היום */
-export function homeHeadline(plan: DailyPlan): HomeHeadline {
-  if (plan.allDone) return { state: 'allDone', stepsLeft: 0 };
-  if (plan.minimumDone) return { state: 'minimumDone', stepsLeft: 0 };
-  return { state: 'todo', stepsLeft: plan.steps.slice(0, 2).filter((s) => !s.done).length };
-}

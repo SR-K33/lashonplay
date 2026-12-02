@@ -5,15 +5,16 @@ export interface TopicMeta {
   label: string;
   short: string;
   blurb: string;
+  colorVar: string; // CSS var
   weight: number; // משקל במבחן (%)
 }
 
 export const TOPICS: Record<Topic, TopicMeta> = {
-  idioms: { id: 'idioms', label: 'ניבים וביטויים', short: 'ניבים', blurb: '149 ניבים — כרטיסיות, התאמות ושאלות כמו במבחן', weight: 15 },
-  shibbushim: { id: 'shibbushim', label: 'שיבושי לשון', short: 'שיבושים', blurb: 'התאם, מספרים, מילות יחס וקישור', weight: 15 },
-  spelling: { id: 'spelling', label: 'כתיב חסר ניקוד', short: 'כתיב', blurb: 'יו"ד או לא? וי"ו אחת או שתיים?', weight: 10 },
-  punctuation: { id: 'punctuation', label: 'פיסוק', short: 'פיסוק', blurb: 'פסיק, נקודתיים, קו ומירכאות', weight: 10 },
-  essay: { id: 'essay', label: 'כתיבת חיבור', short: 'חיבור', blurb: 'פענוח משימה, שלד, מילות קישור וכתיבה', weight: 50 },
+  idioms: { id: 'idioms', label: 'ניבים וביטויים', short: 'ניבים', blurb: '149 ניבים — כרטיסיות, התאמות ושאלות כמו במבחן', colorVar: 'var(--t-idiom)', weight: 15 },
+  shibbushim: { id: 'shibbushim', label: 'שיבושי לשון', short: 'שיבושים', blurb: 'התאם, מספרים, מילות יחס וקישור', colorVar: 'var(--t-shib)', weight: 15 },
+  spelling: { id: 'spelling', label: 'כתיב חסר ניקוד', short: 'כתיב', blurb: 'יו"ד או לא? וי"ו אחת או שתיים?', colorVar: 'var(--t-spell)', weight: 10 },
+  punctuation: { id: 'punctuation', label: 'פיסוק', short: 'פיסוק', blurb: 'פסיק, נקודתיים, קו ומירכאות', colorVar: 'var(--t-punct)', weight: 10 },
+  essay: { id: 'essay', label: 'כתיבת חיבור', short: 'חיבור', blurb: 'פענוח משימה, שלד, מילות קישור וכתיבה', colorVar: 'var(--t-essay)', weight: 50 },
 };
 
 export const TOPIC_ORDER: Topic[] = ['idioms', 'shibbushim', 'spelling', 'punctuation', 'essay'];

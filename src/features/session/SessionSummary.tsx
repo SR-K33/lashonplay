@@ -46,7 +46,7 @@ export function SessionSummary({ mode, records, onAgain, onHome }: { mode: Sessi
         <div className="mx-auto w-fit">
           <Ring value={acc} size={132} stroke={12} color={acc >= 0.7 ? 'var(--correct)' : 'var(--primary)'}>
             <div className="text-center">
-              <div className="font-display text-[2rem] font-medium tabular">{Math.round(acc * 100)}%</div>
+              <div className="font-display text-[2rem] font-bold tabular">{Math.round(acc * 100)}%</div>
               <div className="text-[0.85rem] text-muted">
                 <bdi>
                   {correct}/{total}
@@ -55,7 +55,7 @@ export function SessionSummary({ mode, records, onAgain, onHome }: { mode: Sessi
             </div>
           </Ring>
         </div>
-        <h1 className="mt-5 font-display text-[1.9rem] font-medium">{title}</h1>
+        <h1 className="mt-5 font-display text-[1.9rem] font-bold">{title}</h1>
         {mode === 'sprint' && <p className="mt-1 text-muted">השיא שלך: {sprintBest}</p>}
       </motion.div>
 
@@ -67,7 +67,7 @@ export function SessionSummary({ mode, records, onAgain, onHome }: { mode: Sessi
 
       {mode === 'diagnostic' && byTopic.length > 0 && (
         <div className="card mt-5 p-4">
-          <p className="font-semibold">תמונת מצב — חלק א'</p>
+          <p className="font-display font-semibold">תמונת מצב — חלק א'</p>
           <p className="text-[0.9rem] text-muted">
             הערכה משוקללת לפי משקלות המבחן: <bdi className="font-semibold text-ink">{weightedPartA(Object.fromEntries(byTopic.map((b) => [b.t, b.acc])))}/50</bdi> (הערכה בלבד, על מדגם קטן)
           </p>
@@ -78,7 +78,7 @@ export function SessionSummary({ mode, records, onAgain, onHome }: { mode: Sessi
                   <span>{TOPICS[b.t].label}</span>
                   <span className="tabular">{Math.round(b.acc * 100)}%</span>
                 </div>
-                <ProgressBar value={b.acc} className="mt-1" />
+                <ProgressBar value={b.acc} color={TOPICS[b.t].colorVar} className="mt-1" />
               </div>
             ))}
           </div>
@@ -111,7 +111,7 @@ export function SessionSummary({ mode, records, onAgain, onHome }: { mode: Sessi
 function Stat({ label, value, icon, accent }: { label: string; value: string; icon?: React.ReactNode; accent?: boolean }) {
   return (
     <div className={accent ? 'rounded-[16px] bg-marker p-3 text-center text-marker-ink' : 'card p-3 text-center'}>
-      <div className="flex items-center justify-center gap-1 font-display text-[1.4rem] font-medium tabular">
+      <div className="flex items-center justify-center gap-1 font-display text-[1.4rem] font-bold tabular">
         {icon}
         <bdi>{value}</bdi>
       </div>

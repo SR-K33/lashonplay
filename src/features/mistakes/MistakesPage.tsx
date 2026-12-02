@@ -41,7 +41,7 @@ export function MistakesPage() {
       {list.length === 0 ? (
         <div className="card p-8 text-center">
           <Sparkles className="mx-auto text-marker-ink" size={40} style={{ color: 'var(--warning)' }} />
-          <p className="mt-3 font-display text-[1.2rem] font-medium">המחברת נקייה</p>
+          <p className="mt-3 font-display text-[1.2rem] font-semibold">המחברת נקייה</p>
           <p className="mt-1 text-muted">טעויות מהתרגול יופיעו כאן אוטומטית.</p>
           <Link to="/session?mode=continue" className="mt-5 inline-block font-semibold text-primary">
             לתרגול ←

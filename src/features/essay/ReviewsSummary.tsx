@@ -34,7 +34,7 @@ export function ReviewsSummary({ reviews }: { reviews: EssayReview[] }) {
       )}
       <ul className="space-y-3">
         {reviews.map((r, i) => (
-          <li key={i} className="rounded-md bg-surface-2 p-3">
+          <li key={i} className="rounded-[12px] bg-surface-2 p-3">
             <p className="text-[0.85rem] font-semibold text-muted">{r.is_me ? 'הביקורת שלך' : r.nickname}</p>
             {r.good && (
               <p className="mt-1 whitespace-pre-wrap">

@@ -79,7 +79,7 @@ export function FeedbackPanel({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22, ease: 'easeOut' }}
       className={clsx(
-        'safe-bottom fixed inset-x-0 bottom-0 z-40 max-h-[70dvh] overflow-y-auto border-t-2 bg-surface-2',
+        'safe-bottom fixed inset-x-0 bottom-0 z-40 max-h-[70dvh] overflow-y-auto rounded-t-[22px] border-t-4 bg-surface shadow-[0_-10px_40px_rgb(0_0_0/0.18)]',
         correct ? 'border-correct' : 'border-wrong',
       )}
       role="status"
@@ -88,12 +88,12 @@ export function FeedbackPanel({
       <div className="mx-auto max-w-2xl px-4 pb-4 pt-3">
         {/* שורת התוצאה */}
         <div className="flex items-center justify-between gap-3">
-          <p className={clsx('flex items-center gap-2 font-display text-[1.4rem] font-medium', correct ? 'text-correct' : 'text-wrong')}>
-            {correct ? <CircleCheck size={26} strokeWidth={1.75} aria-hidden /> : <CircleX size={26} strokeWidth={1.75} aria-hidden />}
+          <p className={clsx('flex items-center gap-2 font-display text-[1.35rem] font-bold', correct ? 'text-correct' : 'text-wrong')}>
+            {correct ? <CircleCheck size={28} /> : <CircleX size={28} />}
             {correct ? 'נכון!' : 'לא נכון'}
-            <span className="hidden font-sans text-[0.95rem] font-normal text-muted sm:inline">{line}</span>
+            <span className="hidden text-[0.95rem] font-medium text-muted sm:inline">{line}</span>
           </p>
-          <span dir="ltr" className="shrink-0 whitespace-nowrap text-[0.9rem] font-semibold text-muted tabular">
+          <span dir="ltr" className="shrink-0 whitespace-nowrap rounded-full bg-marker px-3 py-1 font-display text-[0.95rem] font-bold text-marker-ink">
             +{xp} XP
           </span>
         </div>
@@ -114,15 +114,15 @@ export function FeedbackPanel({
           aria-expanded={open}
           className="mt-2 inline-flex min-h-10 items-center gap-1 font-semibold text-primary"
         >
-          <Lightbulb size={17} strokeWidth={1.75} aria-hidden /> {open ? 'הסתרת ההסבר' : 'למה? הסבר'}
+          <Lightbulb size={17} /> {open ? 'הסתרת ההסבר' : 'למה? הסבר'}
           <ChevronDown size={16} className={clsx('transition-transform', open && 'rotate-180')} />
         </button>
 
         {open && (
           <div className="mt-1 space-y-3">
             {idiom ? (
-              <div className="space-y-2 border-t border-line pt-3">
-                <p className="font-display text-[1.2rem] font-medium">{idiom.text}</p>
+              <div className="space-y-2 rounded-[14px] bg-surface-2 p-4">
+                <p className="font-display text-[1.1rem] font-bold">{idiom.text}</p>
                 {idiom.meaning && <p>{idiom.meaning}</p>}
                 {idiom.literal && <p className="text-[0.95rem] text-muted">מילולית: {idiom.literal}</p>}
                 {idiom.example && (
@@ -140,7 +140,7 @@ export function FeedbackPanel({
                 {idiom.origin && <p className="text-[0.85rem] text-muted">מקור הביטוי: {idiom.origin}</p>}
               </div>
             ) : (
-              <div className="border-t border-line pt-3">
+              <div className="rounded-[14px] bg-surface-2 p-4">
                 <p>{item.explanation || he.feedback.explanationPending}</p>
                 {rule && (
                   <button type="button" onClick={() => setShowRule((v) => !v)} className="mt-2 text-[0.95rem] font-semibold text-primary underline-offset-4 hover:underline">

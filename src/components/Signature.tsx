@@ -22,7 +22,7 @@ export function Signature({ className }: { className?: string }) {
 
 function Monogram() {
   return (
-    <span className="marker inline-block -rotate-2 text-[0.95rem] font-bold tracking-[0.12em]" dir="ltr">
+    <span className="marker inline-block -rotate-2 font-display text-[0.95rem] font-bold tracking-[0.12em]" dir="ltr">
       SR
     </span>
   );

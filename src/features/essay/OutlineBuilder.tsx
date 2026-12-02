@@ -53,11 +53,11 @@ export function OutlineBuilder() {
         <button type="button" onClick={() => nav(-1)} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="יציאה">
           <X size={22} />
         </button>
-        <span className="flex-1 font-semibold">בונה שלד</span>
+        <span className="flex-1 font-display font-semibold">בונה שלד</span>
       </header>
       {prompt && (
         <div className="card p-4">
-          <p className="text-[0.85rem] font-semibold text-ink">הנושא</p>
+          <p className="text-[0.85rem] font-semibold text-t-essay">הנושא</p>
           <p className="mt-1">{prompt.text}</p>
         </div>
       )}
@@ -73,7 +73,7 @@ export function OutlineBuilder() {
       {checked && (
         <div className="mt-3 space-y-3">
           <div className="card p-4" role="status">
-            <p className="text-[1.1rem] font-bold">
+            <p className="font-display text-[1.1rem] font-bold">
               {grade.perfect ? 'שלד מושלם! 🎉' : `${grade.inOrder.size} מתוך ${total} פסקאות בסדר הנכון`}
             </p>
             {!grade.perfect && (
@@ -91,7 +91,7 @@ export function OutlineBuilder() {
                   role="tab"
                   aria-selected={view === v}
                   onClick={() => setView(v)}
-                  className={clsx('min-h-11 rounded-[10px] font-semibold transition-colors', view === v ? 'bg-surface text-ink ring-1 ring-line' : 'text-muted')}
+                  className={clsx('min-h-11 rounded-[10px] font-semibold transition-colors', view === v ? 'bg-surface shadow-sm' : 'text-muted')}
                 >
                   {v === 'mine' ? 'הסדר שלי' : 'הסדר הנכון'}
                 </button>
@@ -113,13 +113,13 @@ export function OutlineBuilder() {
               key={id}
               className={clsx(
                 'flex items-start gap-3 rounded-[14px] border-2 p-3',
-                !checked && 'border-primary bg-surface-2',
+                !checked && 'border-primary bg-[color-mix(in_srgb,var(--primary)_6%,var(--surface))]',
                 checked && !showingCorrect && !misplaced && 'border-correct bg-correct-soft',
                 checked && !showingCorrect && misplaced && 'border-wrong bg-wrong-soft',
                 showingCorrect && 'border-line bg-surface',
               )}
             >
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-[0.85rem] font-bold text-bg">{i + 1}</span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink font-display text-[0.85rem] font-bold text-bg">{i + 1}</span>
               <div className="flex-1">
                 {checked && !showingCorrect && misplaced && (
                   <p className="mb-1 inline-flex items-center gap-1 rounded-full bg-wrong px-2.5 py-0.5 text-[0.8rem] font-bold text-white">

@@ -120,11 +120,11 @@ export function WritingPad() {
         <button type="button" onClick={() => nav(-1)} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="יציאה">
           <X size={22} />
         </button>
-        <span className="flex-1 font-semibold">כתיבה על זמן</span>
+        <span className="flex-1 font-display font-semibold">כתיבה על זמן</span>
         <button
           type="button"
           onClick={() => setRunning((r) => !r)}
-          className={clsx('inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 font-semibold tabular', running ? 'bg-ink text-bg' : 'bg-surface-2')}
+          className={clsx('inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 font-display font-bold tabular', running ? 'bg-ink text-bg' : 'bg-surface-2')}
           aria-label={running ? 'השהיית טיימר' : 'הפעלת טיימר'}
         >
           {running ? <Pause size={16} /> : <Play size={16} />}
@@ -162,19 +162,19 @@ export function WritingPad() {
 
       <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[0.9rem]">
         <div className="card p-2">
-          <div className="font-display text-[1.2rem] font-medium tabular">{words}</div>
+          <div className="font-display text-[1.2rem] font-bold tabular">{words}</div>
           <div className="text-muted">מילים</div>
         </div>
         <div className="card p-2">
-          <div className="font-display text-[1.2rem] font-medium tabular">{paragraphs}</div>
+          <div className="font-display text-[1.2rem] font-bold tabular">{paragraphs}</div>
           <div className="text-muted">פסקאות</div>
         </div>
         <div className="card p-2">
-          <div className="font-display text-[1.2rem] font-medium tabular"><bdi dir="ltr">~{pages.toFixed(1)}</bdi></div>
+          <div className="font-display text-[1.2rem] font-bold tabular"><bdi dir="ltr">~{pages.toFixed(1)}</bdi></div>
           <div className="text-muted">עמודים*</div>
         </div>
       </div>
-      <ProgressBar value={pages / 2} color={pages >= 1.5 ? 'var(--correct)' : 'var(--ink)'} className="mt-2" label="אורך ביחס ליעד" />
+      <ProgressBar value={pages / 2} color={pages >= 1.5 ? 'var(--correct)' : 'var(--t-essay)'} className="mt-2" label="אורך ביחס ליעד" />
       <p className="mt-1 text-[0.8rem] text-muted">
         * הערכה לפי ~{WORDS_PER_PAGE} מילים לעמוד בכתב יד. היעד הרשמי: עמוד וחצי עד שני עמודים. המלצת זמן (שלנו): כ-{TARGET_MIN} דק' לחיבור מתוך שעתיים.
       </p>
@@ -186,7 +186,7 @@ export function WritingPad() {
       ) : (
         <div className="mt-5 space-y-3">
         <div className="card p-4">
-          <p className="text-[1.1rem] font-semibold">בדיקה אוטומטית</p>
+          <p className="font-display text-[1.1rem] font-bold">בדיקה אוטומטית</p>
           <p className="text-[0.85rem] text-muted">בודקת מבנה בלבד — לא את התוכן ולא את הלשון.</p>
           <ul className="mt-3 space-y-3">
             {autoChecks.map((c) => (
@@ -226,14 +226,14 @@ export function WritingPad() {
           )}
         </div>
         <div className="card p-4">
-          <p className="text-[1.1rem] font-semibold">בדיקה עצמית</p>
+          <p className="font-display text-[1.1rem] font-bold">בדיקה עצמית</p>
           <p className="text-[0.9rem] text-muted">{g(['סמן כל מה שמתקיים בחיבור שלך.', 'סמני כל מה שמתקיים בחיבור שלך.', 'סמנו כל מה שמתקיים בחיבור שלכם.'])} הרשימה מבוססת על הנחיות הכתיבה הרשמיות.</p>
           <ul className="mt-3 space-y-1">
             {essayBank.selfCheck.map((c) => {
               const on = checks.includes(c.id);
               return (
                 <li key={c.id}>
-                  <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-md p-2 hover:bg-surface-2">
+                  <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-[10px] p-2 hover:bg-surface-2">
                     <input
                       type="checkbox"
                       checked={on}
@@ -249,7 +249,7 @@ export function WritingPad() {
               );
             })}
           </ul>
-          <p className="mt-3 font-semibold">
+          <p className="mt-3 font-display font-semibold">
             <bdi>
               {checks.length}/{essayBank.selfCheck.length}
             </bdi>{' '}
@@ -262,7 +262,7 @@ export function WritingPad() {
         </div>
         {signedIn && (
           <div className="card p-4">
-            <p className="text-[1.1rem] font-semibold">משוב מחברים</p>
+            <p className="font-display text-[1.1rem] font-bold">משוב מחברים</p>
             <p className="text-[0.9rem] text-muted">אין מחוון רשמי, אז האפליקציה לא נותנת ציון לחיבור. חבר מהקבוצה שקורא אותו לפי רשימת הבדיקה הוא המשוב הכי קרוב למה שבודק יראה.</p>
             <Button variant="secondary" className="mt-3 w-full" onClick={() => setSharing(true)}>
               <Share2 size={18} /> שיתוף לביקורת בקבוצה

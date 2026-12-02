@@ -28,7 +28,7 @@ export function IdiomsHub() {
       <PageHeader title="ניבים וביטויים" subtitle="כל 149 הניבים מהרשימה הרשמית · 15% מהציון" />
 
       <div className="card p-4">
-        <p className="font-semibold">
+        <p className="font-display font-semibold">
           שולט ב-<bdi>{counts.mastered}</bdi> מתוך <bdi>149</bdi>
         </p>
         <MasteryBar counts={counts} label="ניבים" className="mt-2" />
@@ -57,7 +57,7 @@ export function IdiomsHub() {
                 aria-label={`ניב ${i.officialNo}: ${i.text} — ${MASTERY_LABEL[m]}`}
                 className="card flex min-h-12 w-full items-center gap-3 px-3 py-2 text-start transition-colors hover:bg-surface-2"
               >
-                <span className={clsx('grid h-8 w-9 shrink-0 place-items-center rounded-[8px] text-[0.8rem] font-bold tabular', MASTERY_CLASS[m])}>{i.officialNo}</span>
+                <span className={clsx('grid h-8 w-9 shrink-0 place-items-center rounded-[8px] font-display text-[0.8rem] font-bold tabular', MASTERY_CLASS[m])}>{i.officialNo}</span>
                 <span className="flex-1 font-semibold leading-snug">{i.text}</span>
                 {i.verification.status === 'needs_review' && <span className="h-2 w-2 rounded-full bg-warning" title="פירוש טרם אומת" />}
               </button>
@@ -71,7 +71,7 @@ export function IdiomsHub() {
           <p className="mb-2 text-[0.9rem] text-muted">מופיע בשאלון לדוגמה הרשמי אך לא ברשימת 149.</p>
           {bonus.map((i) => (
             <button key={i.id} type="button" onClick={() => setOpen(i)} className="card flex min-h-12 w-full items-center gap-3 px-3 py-2 text-start">
-              <span className="grid h-8 w-9 place-items-center rounded-[8px] bg-ink text-[0.8rem] font-bold text-bg">+</span>
+              <span className="grid h-8 w-9 place-items-center rounded-[8px] bg-ink font-display text-[0.8rem] font-bold text-bg">+</span>
               <span className="font-semibold">{i.text}</span>
             </button>
           ))}
@@ -86,8 +86,8 @@ export function IdiomsHub() {
 function Mode({ to, icon, title, sub }: { to: string; icon: React.ReactNode; title: string; sub: string }) {
   return (
     <Link to={to} className="card flex flex-col gap-2 p-4 transition-transform active:scale-[0.98]">
-      <span className="grid h-10 w-10 place-items-center rounded-[12px] text-ink">{icon}</span>
-      <span className="font-semibold leading-tight">{title}</span>
+      <span className="grid h-10 w-10 place-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--t-idiom)_16%,transparent)] text-t-idiom">{icon}</span>
+      <span className="font-display font-semibold leading-tight">{title}</span>
       <span className="text-[0.82rem] text-muted">{sub}</span>
     </Link>
   );
@@ -111,7 +111,7 @@ export function IdiomSheet({ idiom, onClose }: { idiom: Idiom; onClose: () => vo
           <div className="flex items-start justify-between gap-3">
             <div>
               {idiom.officialNo && <p className="text-[0.85rem] text-muted">ניב מס' {idiom.officialNo} ברשימה</p>}
-              <h2 className="font-display text-[1.6rem] font-medium leading-tight">
+              <h2 className="font-display text-[1.6rem] font-bold leading-tight">
                 <span className="marker">{idiom.text}</span>
               </h2>
             </div>
