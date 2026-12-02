@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import clsx from 'clsx';
@@ -34,6 +34,9 @@ import { inviteLink } from '@/social/invite';
 import { ROOM_TOPIC_HE, roomStatusLabel } from '@/social/useMyRooms';
 import { Button, ProgressBar, Ring } from '@/components/ui';
 import { GroupFeed } from './GroupFeed';
+import { groupEssays, type GroupEssayRow } from '@/social/essays';
+import { essayBank, officialEssayPrompts } from '@/content';
+import { promptLabel } from '@/engine/peerReview';
 
 type Tab = 'today' | 'progress' | 'board' | 'games';
 
@@ -75,8 +78,21 @@ export function GroupPage() {
   const [toast, setToast] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [duelWith, setDuelWith] = useState<LeaderRow | null>(null);
+  const [essays, setEssays] = useState<GroupEssayRow[] | null>(null);
+  const currentGroup = useRef(id);
+  if (currentGroup.current !== id) {
+    currentGroup.current = id;
+    setEssays(null);
+  }
 
   const load = useCallback(async () => {
+    // בנפרד: כשל כאן (למשל לפני שהמיגרציה הוחלה) לא מפיל את שאר העמוד, ולא מעלים רשימה שכבר נטענה.
+    // התשובה נבדקת מול הקבוצה הנוכחית — תשובה מאוחרת של קבוצה קודמת לא דורסת.
+    groupEssays(id)
+      .then((rows) => {
+        if (currentGroup.current === id) setEssays(rows);
+      })
+      .catch(() => undefined);
     try {
       const [gs, lb, ar, rg, fd, st, db, du] = await Promise.all([
         myGroups(),
@@ -343,6 +359,8 @@ export function GroupPage() {
             </div>
           )}
 
+          {essays && <GroupEssays essays={essays} />}
+
           <div>
             <p className="mb-2 font-display font-bold">מה קורה בקבוצה</p>
             <GroupFeed events={feed} onChange={() => void load()} />
@@ -542,6 +560,48 @@ export function GroupPage() {
           </motion.p>
         )}
       </AnimatePresence>
+    </div>
+  );
+}
+
+const KNOWN_PROMPTS = [...officialEssayPrompts, ...essayBank.prompts];
+
+/** חיבורים שחברים שיתפו לביקורת (בלי הגוף — נפתח בעמוד הביקורת) */
+function GroupEssays({ essays }: { essays: GroupEssayRow[] }) {
+  return (
+    <div>
+      <p className="mb-2 font-display font-bold">חיבורים לביקורת</p>
+      {essays.length === 0 ? (
+        <p className="card p-4 text-[0.95rem] text-muted">
+          עוד אין חיבורים לביקורת. אפשר לשתף חיבור אחרי כתיבה על זמן, או מהטיוטות{' '}
+          <Link to="/essay" className="inline-flex min-h-11 items-center font-semibold text-primary">
+            בעמוד החיבור
+          </Link>
+          .
+        </p>
+      ) : (
+        <ul className="card divide-y divide-line">
+          {essays.map((e) => (
+            <li key={e.id}>
+              <Link to={`/essay-review/${e.id}`} className="flex min-h-14 items-center gap-3 p-3 hover:bg-surface-2">
+                <span className="min-w-0 flex-1">
+                  <span className="line-clamp-1 font-semibold">{promptLabel(e.prompt_id, KNOWN_PROMPTS)}</span>
+                  <span className="text-[0.85rem] text-muted">
+                    {e.is_mine ? 'שלך' : e.nickname} · <bdi>{e.words}</bdi> מילים ·{' '}
+                    {e.reviews === 0 ? 'אין ביקורות' : e.reviews === 1 ? 'ביקורת אחת' : <><bdi>{e.reviews}</bdi> ביקורות</>}
+                  </span>
+                </span>
+                {e.reviewed_by_me ? (
+                  <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--correct)_14%,transparent)] px-2 py-0.5 text-[0.8rem] font-semibold text-correct">✓ ביקרת</span>
+                ) : (
+                  !e.is_mine && <span className="shrink-0 rounded-full bg-marker px-2 py-0.5 text-[0.8rem] font-semibold text-marker-ink">לביקורת</span>
+                )}
+                <ArrowLeft size={18} className="shrink-0 text-muted" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

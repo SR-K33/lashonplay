@@ -26,6 +26,7 @@ import { RoomPage } from '@/features/social/RoomPage';
 import { GroupPage } from '@/features/social/GroupPage';
 import { DailyPage } from '@/features/social/DailyPage';
 import { DuelPage } from '@/features/social/DuelPage';
+import { EssayReviewPage } from '@/features/social/EssayReviewPage';
 import { AccountPage } from '@/features/social/AccountPage';
 import { JoinGroupPage } from '@/features/social/JoinGroupPage';
 import { useProgressReporter, useProgressSync } from '@/social/useSocial';
@@ -51,6 +52,7 @@ const router = createBrowserRouter([
   { path: '/group/:id', element: <Gate><GroupPage /></Gate> },
   { path: '/daily/:groupId', element: <Gate><DailyPage /></Gate> },
   { path: '/duel/:id', element: <Gate><DuelPage /></Gate> },
+  { path: '/essay-review/:id', element: <Gate><EssayReviewPage /></Gate> },
   { path: '/account', element: <AccountPage /> },
   // קישור הזמנה — בלי Gate: הדף עצמו שולח למסך הפתיחה ושומר את הקוד לחזרה
   { path: '/join/:code', element: <JoinGroupPage /> },
