@@ -10,9 +10,11 @@ import { LEVEL_TITLES } from '@/copy/he';
 import { useG, type AddressForm } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
 import { levelFromXp, weightedPartA } from '@/engine/scoring';
-import { readiness, topicProgress } from '@/engine/progress';
-import { Button, PageHeader, ProgressBar, Ring, SectionTitle, TopicIcon } from '@/components/ui';
-import { MasteryBar, MasteryLegend } from '@/components/Mastery';
+import { readiness, topicCells, topicProgress } from '@/engine/progress';
+import { Button, PageHeader, ProgressBar, Ring, SectionTitle } from '@/components/ui';
+import { MasteryLegend } from '@/components/Mastery';
+import { Mosaic } from '@/components/Mosaic';
+import { EssayCounter, SimLinks } from '@/features/home/StandingCard';
 
 export function ProgressPage() {
   const g = useG();
@@ -27,69 +29,88 @@ export function ProgressPage() {
     const a = s.attempts.filter((x) => x.confidence === c);
     return { c, n: a.length, acc: a.length ? a.filter((x) => x.correct).length / a.length : 0 };
   });
+  const partA = progress.filter((p) => p.topic !== 'essay').reduce((a, p) => ({ total: a.total + p.total, green: a.green + p.mastered }), { total: 0, green: 0 });
+  const essay = progress.find((p) => p.topic === 'essay');
   const verifiedIdioms = idioms.filter((i) => ['verified', 'source_verified'].includes(i.verification.status) && i.meaning).length;
 
   return (
-    <div>
-      <PageHeader title={s.profile.name || 'הפרופיל שלי'} subtitle={`רמה ${lvl.level} · ${g(title)}`} />
+    <div className="space-y-8">
+      <PageHeader title={s.profile.name || 'הפרופיל שלי'} subtitle={`רמה ${lvl.level}, ${g(title)}`} />
 
-      <div className="card flex items-center gap-5 p-5">
-        <Ring value={lvl.progress} size={84} stroke={8}>
-          <span className="font-display text-[1.6rem] font-bold">{lvl.level}</span>
-        </Ring>
-        <div className="flex-1">
-          <p className="font-display text-[1.4rem] font-bold tabular">
-            <bdi>{s.xp.toLocaleString('he-IL')}</bdi> XP
-          </p>
-          <p className="text-[0.9rem] text-muted">
-            עוד <bdi>{lvl.next - s.xp}</bdi> XP לרמה {lvl.level + 1}
-          </p>
-          <div className="mt-2 flex flex-wrap gap-3 text-[0.9rem]">
-            <span>🔥 רצף שיא: {s.streak.best} ימים</span>
-            <span>⚡ רצף תשובות שיא: {s.bestCombo}</span>
-            <span>⏱ אתגר 60 שנ': {s.sprintBest}</span>
-          </div>
-        </div>
-      </div>
-
-      <SectionTitle>מד התקדמות</SectionTitle>
-      <div className="card p-5">
-        <div className="flex items-center justify-between font-display font-semibold">
-          <span>מוכנות כללית (משוקללת לפי המבחן)</span>
-          <span className="tabular">{Math.round(readiness(progress) * 100)}%</span>
-        </div>
-        <ProgressBar value={readiness(progress)} className="mt-2" />
-        <MasteryLegend className="mt-4" />
-        <div className="mt-4 space-y-4">
-          {progress.map((p) => (
-            <div key={p.topic} className="flex items-center gap-3">
-              <TopicIcon topic={p.topic} size={36} />
-              <div className="flex-1">
-                <div className="flex justify-between text-[0.95rem]">
-                  <span className="font-semibold">{TOPICS[p.topic].label}</span>
-                  <span className="text-muted">
-                    {p.topic === 'essay' ? `${Math.round(p.ratio * 100)}%` : `שולט ב-${p.mastered}/${p.total}`}
-                    {p.accuracy != null && ` · דיוק ${Math.round(p.accuracy * 100)}%`}
-                  </span>
-                </div>
-                {p.topic === 'essay' ? (
-                  <ProgressBar value={p.ratio} color={TOPICS[p.topic].colorVar} className="mt-1.5" />
-                ) : (
-                  <MasteryBar counts={p.counts} label={TOPICS[p.topic].label} compact className="mt-1.5" />
-                )}
+      <section aria-labelledby="mosaic" className="space-y-4">
+        <h2 id="mosaic" className="font-display text-[1.6rem] font-medium leading-snug text-balance">
+          <bdi className="tabular">{partA.total}</bdi> פריטים בחלק א׳.{' '}
+          <span className="marker">
+            <bdi className="tabular">{partA.green}</bdi> כבר ירוקים.
+          </span>
+        </h2>
+        {progress
+          .filter((p) => p.topic !== 'essay')
+          .map((p) => (
+            <div key={p.topic} className="space-y-1.5">
+              <div className="flex items-baseline justify-between gap-3 text-[0.9rem]">
+                <span className="font-semibold">
+                  {TOPICS[p.topic].label} <span className="font-normal text-muted">{TOPICS[p.topic].weight} נק׳</span>
+                </span>
+                <span className="text-[0.8rem] text-muted tabular">
+                  {p.mastered}/{p.total}
+                  {p.accuracy != null && `, דיוק ${Math.round(p.accuracy * 100)}%`}
+                </span>
               </div>
+              <Mosaic cells={topicCells(p.topic, s.items)} label={TOPICS[p.topic].label} />
             </div>
           ))}
-        </div>
+        <MasteryLegend />
+        {essay && (
+          <div className="space-y-1.5 border-t border-line pt-3">
+            <div className="flex items-baseline justify-between gap-3 text-[0.9rem]">
+              <span className="font-semibold">
+                {TOPICS.essay.label} <span className="font-normal text-muted">{TOPICS.essay.weight} נק׳</span>
+              </span>
+              <span className="text-[0.8rem] text-muted tabular">{Math.round(essay.ratio * 100)}%</span>
+            </div>
+            <ProgressBar value={essay.ratio} label={TOPICS.essay.label} />
+          </div>
+        )}
+        <p className="text-[0.85rem] text-muted">
+          מוכנות כללית, משוקללת לפי המבחן: <b className="text-ink tabular">{Math.round(readiness(progress) * 100)}%</b>
+        </p>
         {s.diagnostic && (
-          <p className="mt-4 rounded-[12px] bg-surface-2 p-3 text-[0.9rem]">
-            מבחן מיפוי ({new Date(s.diagnostic.at).toLocaleDateString('he-IL')}): הערכת חלק א' <b>{weightedPartA(s.diagnostic.scores)}/50</b> ·{' '}
-            <Link to="/session?mode=diagnostic" className="font-semibold text-primary">
+          <p className="text-[0.9rem]">
+            מבחן מיפוי ({new Date(s.diagnostic.at).toLocaleDateString('he-IL')}): הערכת חלק א׳ <b>{weightedPartA(s.diagnostic.scores)}/50</b>.{' '}
+            <Link to="/session?mode=diagnostic" className="font-semibold underline underline-offset-4">
               לבצע שוב
             </Link>
           </p>
         )}
-      </div>
+      </section>
+
+      <section aria-labelledby="sims" className="space-y-2">
+        <h2 id="sims" className="font-display text-[1.25rem] font-medium">
+          סימולציות וחיבורים
+        </h2>
+        <SimLinks />
+        <EssayCounter />
+      </section>
+
+      <section aria-labelledby="xp" className="flex items-center gap-5 border-y border-line py-4">
+        <Ring value={lvl.progress} size={72} stroke={6} color="var(--ink)">
+          <span className="font-display text-[1.5rem] font-medium">{lvl.level}</span>
+        </Ring>
+        <div className="flex-1">
+          <h2 id="xp" className="font-display text-[1.3rem] font-medium tabular">
+            <bdi>{s.xp.toLocaleString('he-IL')}</bdi> XP
+          </h2>
+          <p className="text-[0.85rem] text-muted">
+            עוד <bdi>{lvl.next - s.xp}</bdi> XP לרמה {lvl.level + 1}
+          </p>
+          <p className="mt-1 flex flex-wrap gap-x-3 text-[0.85rem] text-muted">
+            <span>רצף שיא: {s.streak.best} ימים</span>
+            <span>רצף תשובות שיא: {s.bestCombo}</span>
+            <span>אתגר 60 שנ׳: {s.sprintBest}</span>
+          </p>
+        </div>
+      </section>
 
       <SectionTitle>כיול ביטחון</SectionTitle>
       <div className="card p-5">
