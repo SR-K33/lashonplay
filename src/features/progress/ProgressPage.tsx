@@ -118,7 +118,7 @@ export function ProgressPage() {
         <div className="mt-3 grid grid-cols-3 gap-3 text-center">
           {calib.map(({ c, n, acc }) => (
             <div key={c} className="rounded-[14px] bg-surface-2 p-3">
-              <div className="font-display text-[1.4rem] font-bold tabular">{n ? `${Math.round(acc * 100)}%` : '—'}</div>
+              <div className="font-display text-[1.4rem] font-medium tabular">{n ? `${Math.round(acc * 100)}%` : '—'}</div>
               <div className="text-[0.85rem] text-muted">
                 {c === 3 ? 'בטוח' : c === 2 ? 'מתלבט' : 'מנחש'} · <bdi>{n}</bdi>
               </div>

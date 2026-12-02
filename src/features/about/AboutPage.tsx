@@ -7,7 +7,7 @@ export function AboutPage() {
       <PageHeader title="אודות" />
       <div className="card space-y-3 p-5 text-[0.95rem]">
         <p>
-          <bdi dir="ltr" className="font-display font-semibold">LashonPlay</bdi> — משחק תרגול להכנה למבחן הפטור בהבעה לדוברי עברית כשפה ראשונה
+          <bdi dir="ltr" className="font-semibold">LashonPlay</bdi> — משחק תרגול להכנה למבחן הפטור בהבעה לדוברי עברית כשפה ראשונה
           באוניברסיטת בר־אילן. נבנה לקבוצת חברים מהלימודים.
         </p>
         <p>ההסברים והשאלות כתובים במילים שלנו. ליד כל פריט מצוינים המקור שלו וסטטוס האימות.</p>

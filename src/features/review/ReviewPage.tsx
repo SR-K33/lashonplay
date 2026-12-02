@@ -41,7 +41,7 @@ export function ReviewPage() {
         )}
       </header>
 
-      <h1 className="mt-2 font-display text-[2rem] font-bold leading-tight">דף חזרה אחרון</h1>
+      <h1 className="mt-2 font-display text-[2rem] font-medium leading-tight">דף חזרה אחרון</h1>
       <p className="mt-1 text-muted">
         {g(['רק מה שאתה טועה בו', 'רק מה שאת טועה בו', 'רק מה שאתם טועים בו'])} — מסודר לפי מה שהכי כדאי לחזור עליו.
         {left >= 0 && (
@@ -59,7 +59,7 @@ export function ReviewPage() {
       {total === 0 ? (
         <div className="card mt-6 p-8 text-center">
           <Sparkles className="mx-auto" size={40} style={{ color: 'var(--warning)' }} />
-          <p className="mt-3 font-display text-[1.2rem] font-semibold">אין כרגע טעויות פתוחות</p>
+          <p className="mt-3 font-display text-[1.2rem] font-medium">אין כרגע טעויות פתוחות</p>
           <p className="mt-1 text-muted">הדף נבנה מהטעויות בתרגול ובסימולציות. כדאי לעשות סימולציה כדי לגלות מה עוד לא יושב.</p>
           <Link to="/sim?kind=a" className="mt-5 inline-flex min-h-11 items-center gap-1 font-semibold text-primary">
             לסימולציה <ArrowLeft size={18} />
@@ -92,7 +92,7 @@ export function ReviewPage() {
             <Section title="כללים לחזור עליהם" sub="מסודר לפי מספר הטעויות">
               {sheet.rules.map(({ rule, entries }) => (
                 <li key={rule.id} className="card print-avoid p-4">
-                  <p className="font-display text-[1.1rem] font-bold">
+                  <p className="text-[1.1rem] font-bold">
                     {rule.title}
                     <Unverified status={rule.verification.status} />
                   </p>
@@ -134,7 +134,7 @@ export function ReviewPage() {
             <Section title="ניבים" sub={sheet.idioms.length === 1 ? 'ניב אחד שעוד לא יושב' : `${sheet.idioms.length} ניבים שעוד לא יושבים`}>
               {sheet.idioms.map((i) => (
                 <li key={i.id} className="card print-avoid p-3">
-                  <p className="font-display font-semibold">
+                  <p className="font-semibold">
                     <span className="marker">{i.text}</span>
                     <Unverified status={i.verification.status} />
                     {i.why && <WhyTag w={i.why} />}
@@ -162,7 +162,7 @@ export function ReviewPage() {
 function Section({ title, sub, icon, children }: { title: string; sub: string; icon?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="mt-7">
-      <h2 className="flex items-center gap-2 font-display text-[1.3rem] font-bold">
+      <h2 className="flex items-center gap-2 font-display text-[1.3rem] font-medium">
         {icon}
         {title}
       </h2>
