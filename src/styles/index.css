@@ -32,11 +32,6 @@
   --m-new: #ececf0;
 
   /* צבעי נושא — לא בשימוש בעיצוב החדש; יוסרו במשימה 10 */
-  --t-shib: var(--ink-muted);
-  --t-idiom: var(--ink-muted);
-  --t-spell: var(--ink-muted);
-  --t-punct: var(--ink-muted);
-  --t-essay: var(--ink-muted);
   color-scheme: light;
 }
 
@@ -84,11 +79,6 @@
   --color-wrong-soft: var(--wrong-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
-  --color-t-shib: var(--t-shib);
-  --color-t-idiom: var(--t-idiom);
-  --color-t-spell: var(--t-spell);
-  --color-t-punct: var(--t-punct);
-  --color-t-essay: var(--t-essay);
   --color-marker-soft: var(--marker-soft);
   --color-m-mastered: var(--m-mastered);
   --color-m-review: var(--m-review);
