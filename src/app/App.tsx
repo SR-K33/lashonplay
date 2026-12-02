@@ -27,6 +27,7 @@ import { GroupPage } from '@/features/social/GroupPage';
 import { DailyPage } from '@/features/social/DailyPage';
 import { DuelPage } from '@/features/social/DuelPage';
 import { AccountPage } from '@/features/social/AccountPage';
+import { JoinGroupPage } from '@/features/social/JoinGroupPage';
 import { useProgressReporter, useProgressSync } from '@/social/useSocial';
 
 function Gate({ children }: { children: React.ReactNode }) {
@@ -51,6 +52,8 @@ const router = createBrowserRouter([
   { path: '/daily/:groupId', element: <Gate><DailyPage /></Gate> },
   { path: '/duel/:id', element: <Gate><DuelPage /></Gate> },
   { path: '/account', element: <AccountPage /> },
+  // קישור הזמנה — בלי Gate: הדף עצמו שולח למסך הפתיחה ושומר את הקוד לחזרה
+  { path: '/join/:code', element: <JoinGroupPage /> },
   {
     path: '/',
     element: <Gate><AppLayout /></Gate>,

@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import { ArrowLeft } from 'lucide-react';
 import { pick, type AddressForm } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
+import { pendingInvite } from '@/social/invite';
 import { Logo } from '@/app/AppLayout';
 import { Button } from '@/components/ui';
 
@@ -17,7 +18,9 @@ export function Onboarding() {
 
   const start = (diagnostic: boolean) => {
     setProfile({ name: name.trim(), addressForm: form, onboarded: true });
-    nav(diagnostic ? '/session?mode=diagnostic' : '/', { replace: true });
+    // הגיעו מקישור הזמנה לקבוצה — חוזרים להצטרפות (האבחון זמין גם אחר כך)
+    const invite = pendingInvite();
+    nav(invite ? `/join/${invite}` : diagnostic ? '/session?mode=diagnostic' : '/', { replace: true });
   };
 
   return (

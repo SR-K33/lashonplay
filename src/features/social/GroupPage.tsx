@@ -30,6 +30,7 @@ import {
 } from '@/social/api';
 import { buildShared, SHARED_TOPICS, type SharedTopic } from '@/social/questions';
 import { useSocial } from '@/social/useSocial';
+import { inviteLink } from '@/social/invite';
 import { ROOM_TOPIC_HE, roomStatusLabel } from '@/social/useMyRooms';
 import { Button, ProgressBar, Ring } from '@/components/ui';
 import { GroupFeed } from './GroupFeed';
@@ -143,7 +144,8 @@ export function GroupPage() {
 
   if (!group) return <div className="grid min-h-dvh place-items-center text-muted">{err ?? 'טוען קבוצה…'}</div>;
 
-  const share = `הצטרפו לקבוצת הלימוד "${group.name}" ב-LashonPlay (https://lashonplay.vercel.app) — חברים ← הצטרפות לקבוצה בקוד: ${group.invite_code}`;
+  const link = inviteLink(group.invite_code);
+  const share = `הצטרפו לקבוצת הלימוד "${group.name}" ב-LashonPlay — לחיצה על הקישור והצטרפות: ${link}`;
   const sorted = rows ? [...rows].sort((a, b) => (view === 'week' ? b.week_xp - a.week_xp : b.total_xp - a.total_xp)) : null;
   const byReadiness = rows ? [...rows].sort((a, b) => (b.readiness ?? -1) - (a.readiness ?? -1)) : null;
   const playedToday = new Set(daily.map((d) => d.user_id));
@@ -177,7 +179,7 @@ export function GroupPage() {
             type="button"
             onClick={async () => {
               try {
-                await navigator.clipboard.writeText(group.invite_code);
+                await navigator.clipboard.writeText(link);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 1500);
               } catch {
@@ -185,14 +187,14 @@ export function GroupPage() {
               }
             }}
             className="grid h-10 w-10 place-items-center rounded-full bg-surface-2"
-            aria-label="העתקת הקוד"
+            aria-label="העתקת קישור ההזמנה"
           >
             <Copy size={17} />
           </button>
           <a href={`https://wa.me/?text=${encodeURIComponent(share)}`} target="_blank" rel="noreferrer" className="grid h-10 w-10 place-items-center rounded-full bg-surface-2" aria-label="שיתוף בוואטסאפ">
             <Share2 size={17} />
           </a>
-          {copied && <span className="text-[0.85rem] text-correct">הועתק</span>}
+          {copied && <span className="text-[0.85rem] text-correct">הקישור הועתק</span>}
         </div>
       </div>
 

@@ -4,7 +4,8 @@ import { ChevronLeft, FileText, Target } from 'lucide-react';
 import clsx from 'clsx';
 import { blueprint } from '@/content';
 import { TOPIC_ORDER } from '@/content/topics';
-import { daysUntil } from '@/lib/date';
+import { daysBetween } from '@/lib/date';
+import { useToday } from '@/lib/useToday';
 import { useG } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
 import { topicProgress } from '@/engine/progress';
@@ -26,7 +27,7 @@ export function HomePage() {
   const progress = useMemo(() => TOPIC_ORDER.map((t) => topicProgress(t, items, attempts, essayStats)), [items, attempts, essayStats]);
   const plan = useDailyPlan(progress);
   const head = homeHeadline(plan);
-  const left = daysUntil(blueprint.examDate);
+  const left = daysBetween(useToday(), blueprint.examDate);
   // מה שדף החזרה מציג בפועל — כדי שהמספר יתאים לדף
   const reviewItems = useMemo(() => reviewCount(items), [items]);
   const hour = new Date().getHours();

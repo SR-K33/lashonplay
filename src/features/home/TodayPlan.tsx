@@ -3,7 +3,8 @@ import clsx from 'clsx';
 import { Check } from 'lucide-react';
 import { blueprint, officialIdioms } from '@/content';
 import { TOPICS } from '@/content/topics';
-import { dayKey, daysUntil } from '@/lib/date';
+import { daysBetween } from '@/lib/date';
+import { useToday } from '@/lib/useToday';
 import { useProgress } from '@/store/useProgress';
 import { buildDailyPlan, PLAN_MINUTES, type DailyPlan, type PlanMinutes, type PlanStep } from '@/engine/dailyPlan';
 import { hasUsableMeaning } from '@/engine/idioms';
@@ -18,8 +19,8 @@ export function useDailyPlan(progress: TopicProgress[]): DailyPlan {
   const essayLastDay = useProgress((s) => s.essayLastDay);
   const showUnverified = useProgress((s) => s.settings.showUnverified);
   const minutes = useProgress((s) => s.settings.planMinutes ?? 20);
-  const today = dayKey();
-  const daysLeft = daysUntil(blueprint.examDate);
+  const today = useToday();
+  const daysLeft = daysBetween(today, blueprint.examDate);
   return useMemo(() => {
     const newLeft = officialIdioms.filter((i) => hasUsableMeaning(i, showUnverified) && masteryOf(items[i.id]) === 'new').length;
     return buildDailyPlan({
