@@ -290,7 +290,7 @@ function Seg<T extends string>({ value, onChange, options }: { value: T; onChang
           role="radio"
           aria-checked={value === v}
           onClick={() => onChange(v)}
-          className={clsx('grid min-h-9 min-w-11 place-items-center rounded-[9px] px-3 text-[0.9rem] font-semibold transition-colors', value === v ? 'bg-surface text-ink shadow-sm' : 'text-muted')}
+          className={clsx('grid min-h-9 min-w-11 place-items-center rounded-[9px] px-3 text-[0.9rem] font-semibold transition-colors', value === v ? 'bg-surface text-ink ring-1 ring-line' : 'text-muted')}
         >
           {label}
         </button>

@@ -52,8 +52,8 @@ export function QuizRunner({ questions, onSubmit, busy }: { questions: RoomQuest
   return (
     <div>
       <div className="flex items-center gap-3">
-        <ProgressBar value={idx / questions.length} color={meta?.colorVar} className="flex-1" />
-        <span className="font-display text-[0.9rem] font-semibold text-muted tabular">
+        <ProgressBar value={idx / questions.length} className="flex-1" />
+        <span className="text-[0.9rem] font-semibold text-muted tabular">
           <bdi dir="ltr">
             {idx + 1}/{questions.length}
           </bdi>
@@ -62,12 +62,12 @@ export function QuizRunner({ questions, onSubmit, busy }: { questions: RoomQuest
       <AnimatePresence mode="wait">
         <motion.div key={idx} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} transition={{ duration: 0.18 }}>
           {meta && (
-            <span className="mt-4 inline-block rounded-full px-2.5 py-0.5 text-[0.85rem] font-semibold" style={{ background: `color-mix(in srgb, ${meta.colorVar} 15%, transparent)`, color: meta.colorVar }}>
+            <span className="mt-4 inline-block rounded-full border border-line px-2.5 py-0.5 text-[0.85rem] font-semibold text-muted">
               {meta.short}
             </span>
           )}
-          <h2 className="mt-2 font-display text-[1.25rem] font-bold leading-snug">{q.prompt}</h2>
-          {q.stem && <div className={clsx('card mt-3 px-5 py-4 text-center', HAS_NIQQUD.test(q.stem) ? 'niqqud' : 'font-display text-[1.3rem] font-semibold')}>{q.stem}</div>}
+          <h2 className="mt-2 font-display text-[1.25rem] font-medium leading-snug">{q.prompt}</h2>
+          {q.stem && <div className={clsx('mt-3 border-y border-line px-5 py-4 text-center', HAS_NIQQUD.test(q.stem) ? 'niqqud' : 'font-display text-[1.3rem] font-medium')}>{q.stem}</div>}
           <ul className="mt-4 space-y-3" role="radiogroup">
             {q.options.map((o, i) => (
               <li key={o.id}>
@@ -77,11 +77,11 @@ export function QuizRunner({ questions, onSubmit, busy }: { questions: RoomQuest
                   aria-checked={chosen === o.id}
                   onClick={() => choose(o.id)}
                   className={clsx(
-                    'flex min-h-14 w-full items-center gap-3 rounded-[14px] border-2 px-4 py-3 text-start text-[1.05rem] transition-colors',
-                    chosen === o.id ? 'border-primary bg-[color-mix(in_srgb,var(--primary)_8%,var(--surface))]' : 'border-line bg-surface',
+                    'flex min-h-14 w-full items-center gap-3 rounded-md border-2 px-4 py-3 text-start text-[1.05rem] transition-colors',
+                    chosen === o.id ? 'border-primary bg-surface-2' : 'border-line bg-surface',
                   )}
                 >
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[8px] border border-line font-display text-[0.85rem] font-bold text-muted">{i + 1}</span>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[8px] border border-line text-[0.85rem] font-semibold text-muted">{i + 1}</span>
                   {o.text}
                 </button>
               </li>
@@ -115,7 +115,7 @@ export function ReviewList({ questions, keys, answers }: { questions: RoomQuesti
               </span>
               <span>
                 {q.prompt}
-                {q.stem && <span className="block font-display text-[1.05rem]">{q.stem}</span>}
+                {q.stem && <span className="block text-[1.05rem]">{q.stem}</span>}
               </span>
             </p>
             {!ok && mineText && <p className="mt-2 text-[0.95rem] text-wrong line-through decoration-1">{mineText}</p>}

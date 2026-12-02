@@ -59,7 +59,7 @@ export function ShareEssayDialog({ promptId, body, onClose }: { promptId: string
         className="safe-bottom fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-[22px] bg-surface p-5 lg:inset-x-auto lg:start-1/2 lg:w-[480px] lg:-translate-x-1/2 lg:rtl:translate-x-1/2"
       >
         <div className="flex items-center justify-between">
-          <p className="flex items-center gap-2 font-display text-[1.2rem] font-bold">
+          <p className="flex items-center gap-2 font-display text-[1.2rem] font-medium">
             <Share2 size={20} /> שיתוף לביקורת בקבוצה
           </p>
           <button type="button" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface-2" aria-label="סגירה">
@@ -81,7 +81,7 @@ export function ShareEssayDialog({ promptId, body, onClose }: { promptId: string
             </p>
             <p className="mt-1 text-muted">חברי הקבוצה יראו אותו בעמוד הקבוצה, תחת "חיבורים לביקורת". הביקורות יופיעו בעמוד החיבור, תחת "הביקורות שקיבלתי".</p>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              <Link to={`/group/${done}`} className="inline-flex min-h-11 items-center justify-center rounded-[12px] border border-line font-semibold">
+              <Link to={`/group/${done}`} className="inline-flex min-h-11 items-center justify-center rounded-md border border-line font-semibold">
                 לעמוד הקבוצה
               </Link>
               <Button size="md" variant="secondary" onClick={onClose}>

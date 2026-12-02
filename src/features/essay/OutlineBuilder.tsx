@@ -91,7 +91,7 @@ export function OutlineBuilder() {
                   role="tab"
                   aria-selected={view === v}
                   onClick={() => setView(v)}
-                  className={clsx('min-h-11 rounded-[10px] font-semibold transition-colors', view === v ? 'bg-surface shadow-sm' : 'text-muted')}
+                  className={clsx('min-h-11 rounded-[10px] font-semibold transition-colors', view === v ? 'bg-surface text-ink ring-1 ring-line' : 'text-muted')}
                 >
                   {v === 'mine' ? 'הסדר שלי' : 'הסדר הנכון'}
                 </button>

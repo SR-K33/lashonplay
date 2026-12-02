@@ -25,7 +25,7 @@ import {
 import { useSocial } from '@/social/useSocial';
 import { Button, Ring } from '@/components/ui';
 
-const OPTION_COLORS = ['var(--t-shib)', 'var(--t-essay)', 'var(--t-spell)', 'var(--t-punct)'];
+const LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
 
 export function RoomPage() {
   const { id = '' } = useParams();
@@ -204,7 +204,7 @@ export function RoomPage() {
         <button type="button" onClick={() => nav('/friends')} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="יציאה מהחדר">
           <X size={22} />
         </button>
-        <span className="text-center font-display font-semibold leading-tight">
+        <span className="text-center font-semibold leading-tight">
           {room.status === 'lobby' ? 'לובי' : room.status === 'finished' ? 'תוצאות' : `שאלה ${room.current_index + 1}/${room.question_count}`}
           <span className="block text-[0.75rem] font-normal text-muted">
             {isHost ? 'החדר שלך' : 'חדר'} <bdi dir="ltr">{room.code}</bdi>
@@ -223,14 +223,14 @@ export function RoomPage() {
           <Users size={17} /> <bdi dir="ltr">{alive.length !== players.length ? `${alive.length}/${players.length}` : players.length}</bdi>
         </span>
       </header>
-      {err && <p className="mb-2 rounded-[10px] bg-wrong-soft p-2 text-center text-wrong">{err}</p>}
+      {err && <p className="mb-2 rounded-md bg-wrong-soft p-2 text-center text-wrong">{err}</p>}
 
       {/* ===== לובי ===== */}
       {room.status === 'lobby' && (
         <div>
           <div className="card mt-2 p-6 text-center">
             <p className="text-muted">קוד החדר</p>
-            <p dir="ltr" className="mt-1 font-display text-[3rem] font-bold tracking-[0.25em]">
+            <p dir="ltr" className="mt-1 font-display text-[3rem] font-medium tracking-[0.25em]">
               <span className="marker">{room.code}</span>
             </p>
             <div className="mt-3 flex justify-center gap-2">
@@ -263,7 +263,7 @@ export function RoomPage() {
               {room.question_count} שאלות · {room.question_seconds} שניות לשאלה · בונוס על רצף תשובות נכונות
             </p>
           </div>
-          <p className="mt-5 font-display font-semibold">מי כבר כאן</p>
+          <p className="mt-5 font-semibold">מי כבר כאן</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             <AnimatePresence>
               {players.map((p) => (
@@ -296,13 +296,13 @@ export function RoomPage() {
               </bdi>
             </span>
             {room.status === 'question' && (
-              <Ring value={timeLeft / room.question_seconds} size={52} stroke={6} color={timeLeft < 5 ? 'var(--wrong)' : 'var(--primary)'}>
-                <span className="font-display font-bold tabular">{Math.ceil(timeLeft)}</span>
+              <Ring value={timeLeft / room.question_seconds} size={52} stroke={6} color={timeLeft < 5 ? 'var(--wrong)' : 'var(--ink)'}>
+                <span className="font-semibold tabular">{Math.ceil(timeLeft)}</span>
               </Ring>
             )}
           </div>
-          <h1 className="mt-2 font-display text-[1.3rem] font-bold">{question.q.prompt}</h1>
-          {question.q.stem && <div className="card mt-3 px-5 py-4 text-center font-display text-[1.35rem] font-semibold">{question.q.stem}</div>}
+          <h1 className="mt-2 font-display text-[1.3rem] font-medium">{question.q.prompt}</h1>
+          {question.q.stem && <div className="card mt-3 px-5 py-4 text-center font-display text-[1.35rem] font-medium">{question.q.stem}</div>}
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {question.q.options.map((o, i) => {
               const revealed = room.status === 'reveal' && key?.idx === room.current_index;
@@ -315,13 +315,13 @@ export function RoomPage() {
                 <li key={o.id} className="relative">
                   {revealed && counts && (
                     <span
-                      className="pointer-events-none absolute inset-y-0 start-0 rounded-[14px] bg-[color-mix(in_srgb,var(--ink)_7%,transparent)] transition-[width] duration-500"
+                      className="pointer-events-none absolute inset-y-0 start-0 rounded-md bg-[color-mix(in_srgb,var(--ink)_7%,transparent)] transition-[width] duration-500"
                       style={{ width: `${totalAns ? (n / totalAns) * 100 : 0}%` }}
                       aria-hidden
                     />
                   )}
                   {revealed && counts && (
-                    <span className="absolute end-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-surface px-2 py-0.5 font-display text-[0.85rem] font-bold text-muted shadow-sm" aria-label={`${n} בחירות`}>
+                    <span className="absolute end-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-surface px-2 py-0.5 text-[0.85rem] font-semibold text-muted" aria-label={`${n} בחירות`}>
                       {n}
                     </span>
                   )}
@@ -330,18 +330,23 @@ export function RoomPage() {
                     disabled={room.status !== 'question' || !!myResult || out}
                     onClick={() => answer(o.id)}
                     className={clsx(
-                      'relative flex min-h-16 w-full items-center gap-3 rounded-[14px] border-2 px-4 py-3 text-start text-[1.05rem] font-semibold transition-all',
-                      !revealed && !isMine && 'border-transparent text-white dark:text-bg',
-                      !revealed && isMine && 'border-ink ring-4 ring-[color-mix(in_srgb,var(--ink)_25%,transparent)]',
+                      'relative flex min-h-16 w-full items-center gap-3 rounded-md border-2 px-4 py-3 text-start text-[1.05rem] font-semibold transition-all',
+                      !revealed && !isMine && 'border-line bg-surface hover:border-ink',
+                      !revealed && isMine && 'border-ink bg-ink text-bg',
                       !revealed && myResult && !isMine && 'opacity-50',
                       revealed && isCorrect && 'border-correct bg-correct-soft',
                       revealed && !isCorrect && 'border-line bg-surface opacity-55',
                       revealed && counts && 'pe-12',
                     )}
-                    style={!revealed ? { background: OPTION_COLORS[i % 4], color: isMine ? undefined : undefined } : undefined}
                   >
-                    {revealed && isCorrect && <Check size={20} className="text-correct" />}
-                    <span className={clsx(!revealed && 'text-white drop-shadow-sm', revealed && isCorrect && 'marker')}>{o.text}</span>
+                    {revealed && isCorrect ? (
+                      <Check size={20} className="shrink-0 text-correct" aria-hidden />
+                    ) : (
+                      <span aria-hidden className={clsx('w-5 shrink-0 text-center font-display', isMine && !revealed ? 'text-bg' : 'text-muted')}>
+                        {LETTERS[i]}
+                      </span>
+                    )}
+                    <span className={clsx(revealed && isCorrect && 'marker')}>{o.text}</span>
                     {revealed && isMine && <span className="ms-auto shrink-0 whitespace-nowrap text-[0.8rem] text-muted">התשובה שלך</span>}
                   </button>
                 </li>
@@ -350,23 +355,23 @@ export function RoomPage() {
           </ul>
 
           {out && (
-            <p className="mt-4 flex items-center justify-center gap-2 rounded-[14px] bg-surface-2 p-3 font-semibold text-muted">
+            <p className="mt-4 flex items-center justify-center gap-2 rounded-md bg-surface-2 p-3 font-semibold text-muted">
               <Skull size={18} /> יצאת מהמשחק (הישרדות) — אפשר להמשיך לצפות
             </p>
           )}
           {room.status === 'question' && myResult && (
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-5 text-center font-display text-[1.1rem] font-semibold text-muted">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-5 text-center text-[1.1rem] font-semibold text-muted">
               התשובה נשלחה — מחכים לשאר…
             </motion.p>
           )}
 
           {room.status === 'reveal' && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-5 space-y-3">
-              <p className={clsx('text-center font-display text-[1.6rem] font-bold', myResult?.result?.is_correct ? 'text-correct' : 'text-wrong')}>
+              <p className={clsx('text-center font-display text-[1.6rem] font-medium', myResult?.result?.is_correct ? 'text-correct' : 'text-wrong')}>
                 {out && !myResult ? 'בחוץ' : !myResult ? 'לא הספקת לענות' : myResult.result?.is_correct ? <span dir="ltr">+{myResult.result.points}</span> : 'לא הפעם'}
               </p>
               {mePlayer && mePlayer.streak >= 2 && myResult?.result?.is_correct && (
-                <p className="flex items-center justify-center gap-1 font-display font-bold text-[#e0610a]">
+                <p className="flex items-center justify-center gap-1 font-semibold text-[#e0610a]">
                   <Flame size={18} fill="currentColor" /> רצף ×<bdi>{mePlayer.streak}</bdi> — בונוס <bdi dir="ltr">+{Math.min(mePlayer.streak - 1, 5) * 50}</bdi>
                 </p>
               )}
@@ -404,8 +409,8 @@ function MiniBoard({ players, me }: { players: RoomPlayer[]; me: string | null }
   return (
     <ol className="card divide-y divide-line">
       {players.slice(0, 5).map((p, i) => (
-        <motion.li layout key={p.user_id} className={clsx('flex items-center gap-3 px-4 py-2.5', p.user_id === me && 'bg-[color-mix(in_srgb,var(--marker)_22%,transparent)]')}>
-          <span className="w-6 font-display font-bold text-muted">{i + 1}</span>
+        <motion.li layout key={p.user_id} className={clsx('flex items-center gap-3 px-4 py-2.5', p.user_id === me && 'bg-surface-2')}>
+          <span className="w-6 font-semibold text-muted">{i + 1}</span>
           <span className={clsx('flex-1 font-semibold', p.eliminated && 'text-muted line-through')}>
             {p.nickname}
             {p.streak >= 2 && !p.eliminated && (
@@ -414,7 +419,7 @@ function MiniBoard({ players, me }: { players: RoomPlayer[]; me: string | null }
               </span>
             )}
           </span>
-          <span dir="ltr" className="font-display font-bold tabular">
+          <span dir="ltr" className="font-semibold tabular">
             {p.score}
           </span>
         </motion.li>
@@ -429,16 +434,16 @@ function Podium({ players, me, questionCount, onBack }: { players: RoomPlayer[];
   const medals = ['🥈', '🥇', '🥉'];
   return (
     <div className="mt-4">
-      <h1 className="text-center font-display text-[1.8rem] font-bold">התוצאות</h1>
+      <h1 className="text-center font-display text-[1.8rem] font-medium">התוצאות</h1>
       <div className="mt-8 grid grid-cols-3 items-end gap-2" dir="ltr">
         {order.map((p, i) =>
           p ? (
             <motion.div key={p.user_id} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: [0.3, 0.6, 0][i], type: 'spring', stiffness: 200, damping: 20 }} className="text-center">
               <p className="text-[1.8rem]">{medals[i]}</p>
-              <p className="truncate font-display font-bold" dir="rtl">
+              <p className="truncate font-semibold" dir="rtl">
                 {p.nickname}
               </p>
-              <p className="font-display text-[0.9rem] text-muted tabular">{p.score}</p>
+              <p className="text-[0.9rem] text-muted tabular">{p.score}</p>
               <div className={clsx('mt-2 rounded-t-[14px]', heights[i], i === 1 ? 'bg-marker' : 'bg-surface-2')} />
             </motion.div>
           ) : (
@@ -448,8 +453,8 @@ function Podium({ players, me, questionCount, onBack }: { players: RoomPlayer[];
       </div>
       <ol className="card mt-6 divide-y divide-line">
         {players.map((p, i) => (
-          <li key={p.user_id} className={clsx('flex items-center gap-3 px-4 py-3', p.user_id === me && 'bg-[color-mix(in_srgb,var(--marker)_22%,transparent)]')}>
-            <span className="w-6 font-display font-bold text-muted">{i + 1}</span>
+          <li key={p.user_id} className={clsx('flex items-center gap-3 px-4 py-3', p.user_id === me && 'bg-surface-2')}>
+            <span className="w-6 font-semibold text-muted">{i + 1}</span>
             <span className="flex-1 font-semibold">{p.nickname}</span>
             <span className="text-[0.85rem] text-muted">
               <bdi>
@@ -457,7 +462,7 @@ function Podium({ players, me, questionCount, onBack }: { players: RoomPlayer[];
               </bdi>{' '}
               נכונות
             </span>
-            <span dir="ltr" className="w-14 text-end font-display font-bold tabular">
+            <span dir="ltr" className="w-14 text-end font-semibold tabular">
               {p.score}
             </span>
           </li>

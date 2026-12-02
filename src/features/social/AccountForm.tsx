@@ -101,7 +101,7 @@ export function AccountForm({ initialMode = 'create', convert = false, onDone }:
                 setMode(m);
                 setErr(null);
               }}
-              className={clsx('min-h-11 rounded-[10px] font-semibold transition-colors', mode === m ? 'bg-surface shadow-sm' : 'text-muted')}
+              className={clsx('min-h-11 rounded-[10px] font-semibold transition-colors', mode === m ? 'bg-surface text-ink ring-1 ring-line' : 'text-muted')}
             >
               {l}
             </button>

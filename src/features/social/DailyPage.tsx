@@ -59,11 +59,11 @@ export function DailyPage() {
         <Link to={`/group/${groupId}`} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="חזרה לקבוצה">
           <ArrowRight size={22} />
         </Link>
-        <span className="flex items-center gap-2 font-display font-semibold">
+        <span className="flex items-center gap-2 font-semibold">
           <CalendarCheck size={19} /> האתגר היומי של הקבוצה
         </span>
       </header>
-      {err && <p className="rounded-[12px] bg-wrong-soft p-3 text-wrong">{err}</p>}
+      {err && <p className="rounded-md bg-wrong-soft p-3 text-wrong">{err}</p>}
       {!state && !err && <p className="mt-10 text-center text-muted">טוען…</p>}
 
       {state && !state.result && (
@@ -76,13 +76,13 @@ export function DailyPage() {
       {state?.result && state.keys && (
         <div className="space-y-5">
           <motion.div initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="card flex items-center gap-4 p-5">
-            <Ring value={state.result.correct / state.result.total} size={84} stroke={9} color={state.result.correct >= 4 ? 'var(--correct)' : 'var(--primary)'}>
-              <span dir="ltr" className="font-display text-[1.3rem] font-bold tabular">
+            <Ring value={state.result.correct / state.result.total} size={84} stroke={9} color={state.result.correct >= 4 ? 'var(--correct)' : 'var(--ink)'}>
+              <span dir="ltr" className="font-display text-[1.3rem] font-medium tabular">
                 {state.result.correct}/{state.result.total}
               </span>
             </Ring>
             <div>
-              <p className="font-display text-[1.3rem] font-bold">{state.result.correct === state.result.total ? 'מושלם!' : state.result.correct >= 3 ? 'יפה מאוד' : 'מחר עוד הזדמנות'}</p>
+              <p className="font-display text-[1.3rem] font-medium">{state.result.correct === state.result.total ? 'מושלם!' : state.result.correct >= 3 ? 'יפה מאוד' : 'מחר עוד הזדמנות'}</p>
               <p className="text-muted">
                 זמן: <bdi>{Math.round(state.result.ms / 1000)}</bdi> שניות
               </p>
@@ -90,13 +90,13 @@ export function DailyPage() {
           </motion.div>
 
           <div className="card overflow-hidden">
-            <p className="border-b border-line p-4 font-display font-bold">הטבלה של היום</p>
+            <p className="border-b border-line p-4 font-semibold">הטבלה של היום</p>
             <ol>
               {board.map((r, i) => (
-                <li key={r.user_id} className={clsx('flex items-center gap-3 border-b border-line px-4 py-3 last:border-0', r.is_me && 'bg-[color-mix(in_srgb,var(--marker)_22%,transparent)]')}>
-                  <span className={clsx('grid h-8 w-8 place-items-center rounded-full font-display font-bold', i === 0 ? 'bg-marker text-marker-ink' : 'bg-surface-2 text-muted')}>{i === 0 ? <Crown size={15} /> : i + 1}</span>
+                <li key={r.user_id} className={clsx('flex items-center gap-3 border-b border-line px-4 py-3 last:border-0', r.is_me && 'bg-surface-2')}>
+                  <span className={clsx('grid h-8 w-8 place-items-center rounded-full font-semibold', i === 0 ? 'bg-marker text-marker-ink' : 'bg-surface-2 text-muted')}>{i === 0 ? <Crown size={15} /> : i + 1}</span>
                   <span className="flex-1 font-semibold">{r.nickname}</span>
-                  <span dir="ltr" className="font-display font-bold tabular">
+                  <span dir="ltr" className="font-semibold tabular">
                     {r.correct}/{r.total}
                   </span>
                   <span className="w-12 text-end text-[0.85rem] text-muted tabular">{Math.round(r.ms / 1000)}״</span>
@@ -106,7 +106,7 @@ export function DailyPage() {
           </div>
 
           <div>
-            <p className="mb-2 font-display font-bold">התשובות</p>
+            <p className="mb-2 font-semibold">התשובות</p>
             <ReviewList questions={state.questions} keys={state.keys} answers={state.result.answers} />
           </div>
         </div>

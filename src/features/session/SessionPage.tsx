@@ -265,7 +265,7 @@ export function SessionPage() {
             role="status"
             aria-live="assertive"
           >
-            <span className={clsx('inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-[1.4rem] font-medium text-white shadow-xl', last.correct ? 'bg-correct' : 'bg-wrong')}>
+            <span className={clsx('inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-[1.4rem] font-medium text-white', last.correct ? 'bg-correct' : 'bg-wrong')}>
               {last.correct ? <Check size={26} strokeWidth={3} /> : <X size={26} strokeWidth={3} />}
               {last.correct ? 'נכון!' : 'לא נכון'}
             </span>
@@ -281,7 +281,7 @@ export function SessionPage() {
             exit={{ opacity: 0 }}
             className="fixed start-1/2 top-16 z-30 -translate-x-1/2 rtl:translate-x-1/2"
           >
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#ff7a1a] px-3 py-1 text-[0.9rem] font-bold text-white shadow-lg">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#ff7a1a] px-3 py-1 text-[0.9rem] font-bold text-white">
               <Flame size={16} fill="currentColor" /> רצף ×<bdi>{combo}</bdi>
             </span>
           </motion.div>

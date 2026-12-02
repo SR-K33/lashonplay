@@ -104,7 +104,7 @@ export function EssayReviewPage() {
         <button type="button" onClick={() => nav(-1)} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="יציאה">
           <X size={22} />
         </button>
-        <span className="flex-1 font-display font-semibold">ביקורת על חיבור</span>
+        <span className="flex-1 font-semibold">ביקורת על חיבור</span>
       </header>
 
       {err && (
@@ -126,7 +126,7 @@ export function EssayReviewPage() {
           <article className="card mt-3 whitespace-pre-wrap p-4 text-[1.05rem] leading-[1.9]">{essay.body}</article>
 
           <section className="mt-6">
-            <h2 className="font-display text-[1.2rem] font-bold">
+            <h2 className="font-display text-[1.2rem] font-medium">
               ביקורות {essay.reviews.length > 0 && <span className="text-muted">(<bdi>{essay.reviews.length}</bdi>)</span>}
             </h2>
             <div className="card mt-2 p-4">
@@ -138,7 +138,7 @@ export function EssayReviewPage() {
             <p className="mt-6 text-center text-muted">זה החיבור שלך — חברי הקבוצה כותבים עליו ביקורת.</p>
           ) : (
             <section className="mt-6">
-              <h2 className="font-display text-[1.2rem] font-bold">{hadReview ? 'עדכון הביקורת שלך' : 'הביקורת שלך'}</h2>
+              <h2 className="font-display text-[1.2rem] font-medium">{hadReview ? 'עדכון הביקורת שלך' : 'הביקורת שלך'}</h2>
               <p className="text-[0.9rem] text-muted">
                 {g(['סמן כל סעיף לפי מה שקראת. אין ציון — רק משוב לפי ההנחיות הרשמיות.', 'סמני כל סעיף לפי מה שקראת. אין ציון — רק משוב לפי ההנחיות הרשמיות.'])}
               </p>
