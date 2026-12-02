@@ -13,7 +13,7 @@ import { useProgress } from '@/store/useProgress';
 import { levelFromXp, weightedPartA } from '@/engine/scoring';
 import { readiness, topicCells, topicProgress } from '@/engine/progress';
 import { Button, PageHeader, ProgressBar, Ring, SectionTitle } from '@/components/ui';
-import { MasteryLegend } from '@/components/Mastery';
+import { MasteryLegend, masterySummary } from '@/components/Mastery';
 import { Mosaic } from '@/components/Mosaic';
 import { EssayCounter, SimLinks } from '@/features/home/StandingCard';
 
@@ -58,6 +58,9 @@ export function ProgressPage() {
                 </span>
               </div>
               <Mosaic cells={topicCells(p.topic, s.items)} label={TOPICS[p.topic].label} />
+              <p className="text-[0.75rem] text-muted tabular" aria-hidden>
+                {masterySummary(p.counts)}
+              </p>
             </div>
           ))}
         <MasteryLegend />

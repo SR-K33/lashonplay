@@ -36,7 +36,7 @@ export function Row({
       {lead}
       <span className="min-w-0 flex-1">
         <span className={clsx('block truncate text-[0.95rem] font-semibold leading-snug', done && 'text-muted line-through decoration-1')}>{title}</span>
-        {sub && <span className="block truncate text-[0.8rem] text-muted">{sub}</span>}
+        {sub && <span className="block line-clamp-2 text-[0.8rem] text-muted">{sub}</span>}
       </span>
       {trail && <span className="shrink-0">{trail}</span>}
       {showChevron && <ChevronLeft size={18} className="shrink-0 text-muted" aria-hidden />}

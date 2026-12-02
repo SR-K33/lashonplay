@@ -3,9 +3,11 @@ import type { ReactNode } from 'react';
 import { Layers, Puzzle, Undo2, Zap } from 'lucide-react';
 import { useProgress } from '@/store/useProgress';
 import { mistakeIds } from '@/engine/progress';
+import { useG } from '@/lib/gender';
 
 /** "מה בא לך היום?" — רשת 2×2 עם קווים דקים */
 export function QuickActions() {
+  const g = useG();
   const items = useProgress((s) => s.items);
   const mistakes = mistakeIds(items).length;
   return (
@@ -15,7 +17,7 @@ export function QuickActions() {
       </h2>
       <div className="grid grid-cols-2 border-t border-line sm:grid-cols-4">
         <QuickAction to="/idioms/cards" icon={<Layers size={22} strokeWidth={1.75} />} title="כרטיסיות" sub="ניבים" />
-        <QuickAction to="/session?mode=sprint" icon={<Zap size={22} strokeWidth={1.75} />} title="אתגר 60 שניות" sub="כמה תספיק?" />
+        <QuickAction to="/session?mode=sprint" icon={<Zap size={22} strokeWidth={1.75} />} title="אתגר 60 שניות" sub={g(['כמה תספיק?', 'כמה תספיקי?'])} />
         <QuickAction to="/idioms/match" icon={<Puzzle size={22} strokeWidth={1.75} />} title="התאמת זוגות" sub="ניב ופירוש" />
         <QuickAction to="/mistakes" icon={<Undo2 size={22} strokeWidth={1.75} />} title="מחברת טעויות" sub={mistakes ? `${mistakes} פריטים` : 'אין טעויות פתוחות'} />
       </div>
@@ -31,8 +33,8 @@ function QuickAction({ to, icon, title, sub }: { to: string; icon: ReactNode; ti
     >
       <span aria-hidden>{icon}</span>
       <span className="min-w-0">
-        <span className="block truncate font-semibold leading-tight">{title}</span>
-        <span className="block truncate text-[0.8rem] text-muted">{sub}</span>
+        <span className="block font-semibold leading-tight">{title}</span>
+        <span className="block line-clamp-2 text-[0.8rem] text-muted">{sub}</span>
       </span>
     </Link>
   );

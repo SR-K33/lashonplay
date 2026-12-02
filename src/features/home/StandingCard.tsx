@@ -8,6 +8,7 @@ import { topicCells } from '@/engine/progress';
 import { loadDraft } from '@/features/sim/simDraft';
 import { Mosaic } from '@/components/Mosaic';
 import { Row, Rows } from '@/components/Row';
+import { useG } from '@/lib/gender';
 
 /** יעד: 4 חיבורים מלאים על זמן עד המבחן (אחד בכל ~3 ימים) */
 export const ESSAY_GOAL = 4;
@@ -47,6 +48,7 @@ export function SimLinks() {
 
 /** "איפה אני עומד" בבית: שורה מהסימולציה האחרונה + פסיפס קטן */
 export function StandingCard() {
+  const g = useG();
   const sims = useProgress((s) => s.sims) ?? NO_SIMS;
   const items = useProgress((s) => s.items);
   const last = sims.at(-1);
@@ -61,7 +63,7 @@ export function StandingCard() {
     <section aria-labelledby="standing" className="space-y-2.5">
       <div className="flex items-center justify-between gap-3">
         <h2 id="standing" className="font-display text-[1.25rem] font-medium">
-          איפה אני עומד
+          {g(['איפה אני עומד', 'איפה אני עומדת'])}
         </h2>
         <Link to="/progress" className="inline-flex min-h-11 items-center gap-1 text-[0.85rem] font-semibold">
           <span className="text-correct">

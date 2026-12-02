@@ -33,7 +33,7 @@ export function Button({
 }
 
 /* ===== ProgressBar — מתמלא מימין לשמאל ===== */
-export function ProgressBar({ value, color = 'var(--marker)', className, label }: { value: number; color?: string; className?: string; label?: string }) {
+export function ProgressBar({ value, color = 'var(--ink)', className, label }: { value: number; color?: string; className?: string; label?: string }) {
   const pct = Math.max(0, Math.min(1, value)) * 100;
   return (
     <div

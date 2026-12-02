@@ -21,6 +21,11 @@ const BAR_COLOR: Record<Mastery, string> = {
 /** מהטוב לחלש — כך הפס "מתמלא" בירוק מימין */
 export const MASTERY_ORDER: Mastery[] = ['mastered', 'review', 'learning', 'new'];
 
+/** סיכום טקסטואלי של כל הרמות — כדי שהמידע לא יעבור רק בצבע */
+export function masterySummary(counts: Record<Mastery, number>): string {
+  return MASTERY_ORDER.map((m) => `${MASTERY_LABEL[m]} ${counts[m]}`).join(', ');
+}
+
 export function MasteryLegend({ counts, className }: { counts?: Record<Mastery, number>; className?: string }) {
   return (
     <ul className={clsx('flex flex-wrap gap-x-3.5 gap-y-1 text-[0.8rem] text-muted', className)}>
@@ -38,7 +43,7 @@ export function MasteryLegend({ counts, className }: { counts?: Record<Mastery, 
 /** פס מחולק לפי רמות + מקרא עם ספירות */
 export function MasteryBar({ counts, label, compact = false, className }: { counts: Record<Mastery, number>; label: string; compact?: boolean; className?: string }) {
   const total = MASTERY_ORDER.reduce((s, m) => s + counts[m], 0);
-  const summary = MASTERY_ORDER.map((m) => `${MASTERY_LABEL[m]} ${counts[m]}`).join(', ');
+  const summary = masterySummary(counts);
   return (
     <div className={className}>
       <div className={clsx('flex w-full gap-[2px] overflow-hidden rounded-[2px] bg-surface-2', compact ? 'h-2' : 'h-3')} role="img" aria-label={`${label}: ${summary}`}>
