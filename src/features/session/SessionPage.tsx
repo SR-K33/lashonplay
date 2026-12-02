@@ -209,7 +209,7 @@ export function SessionPage() {
     return (
       <Shell title={MODE_TITLE[mode]} onClose={() => nav(-1)}>
         <div className="card mt-10 p-6 text-center">
-          <p className="font-display text-[1.2rem] font-semibold">{mode === 'mistakes' ? 'אין טעויות לתרגל — כל הכבוד!' : 'אין עדיין פריטים זמינים כאן.'}</p>
+          <p className="font-display text-[1.2rem] font-medium">{mode === 'mistakes' ? 'אין טעויות לתרגל — כל הכבוד!' : 'אין עדיין פריטים זמינים כאן.'}</p>
           <p className="mt-2 text-muted">{mode === 'mistakes' ? 'טעויות שתעשה בתרגול יופיעו כאן אוטומטית.' : 'התוכן לנושא הזה עדיין בהכנה.'}</p>
           <Button className="mt-6 w-full" onClick={() => nav('/')}>לדף הבית</Button>
         </div>
@@ -237,14 +237,14 @@ export function SessionPage() {
       title={mode === 'topic' && topic ? TOPICS[topic].label : MODE_TITLE[mode]}
       onClose={() => nav(-1)}
       progress={progress}
-      progressColor={isSprint ? 'var(--t-punct)' : topicMeta.colorVar}
+      progressColor="var(--marker)"
       right={
         isSprint ? (
-          <span className={clsx('inline-flex items-center gap-1 font-display font-bold tabular', timeLeft <= 10 && 'text-wrong')}>
+          <span className={clsx('inline-flex items-center gap-1 font-bold tabular', timeLeft <= 10 && 'text-wrong')}>
             <Timer size={18} /> <bdi>{timeLeft}</bdi>
           </span>
         ) : (
-          <span className="font-display text-[0.9rem] font-semibold text-muted tabular">
+          <span className="text-[0.9rem] font-semibold text-muted tabular">
             <bdi>
               {Math.min(idx + 1, queue.length)}/{queue.length}
             </bdi>
@@ -265,7 +265,7 @@ export function SessionPage() {
             role="status"
             aria-live="assertive"
           >
-            <span className={clsx('inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-[1.4rem] font-bold text-white shadow-xl', last.correct ? 'bg-correct' : 'bg-wrong')}>
+            <span className={clsx('inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-[1.4rem] font-medium text-white shadow-xl', last.correct ? 'bg-correct' : 'bg-wrong')}>
               {last.correct ? <Check size={26} strokeWidth={3} /> : <X size={26} strokeWidth={3} />}
               {last.correct ? 'נכון!' : 'לא נכון'}
             </span>
@@ -281,7 +281,7 @@ export function SessionPage() {
             exit={{ opacity: 0 }}
             className="fixed start-1/2 top-16 z-30 -translate-x-1/2 rtl:translate-x-1/2"
           >
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#ff7a1a] px-3 py-1 font-display text-[0.9rem] font-bold text-white shadow-lg">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#ff7a1a] px-3 py-1 text-[0.9rem] font-bold text-white shadow-lg">
               <Flame size={16} fill="currentColor" /> רצף ×<bdi>{combo}</bdi>
             </span>
           </motion.div>
@@ -298,13 +298,13 @@ export function SessionPage() {
           className="pb-56"
         >
           <div className="flex flex-wrap items-center gap-2 text-[0.85rem]">
-            <span className="rounded-full px-2.5 py-0.5 font-semibold" style={{ background: `color-mix(in srgb, ${topicMeta.colorVar} 15%, transparent)`, color: topicMeta.colorVar }}>
+            <span className="rounded-full border border-line px-2.5 py-0.5 font-semibold text-muted">
               {topicMeta.short}
             </span>
             {item.official && <span className="rounded-full bg-ink px-2.5 py-0.5 font-semibold text-bg">שאלון רשמי</span>}
             {item.key.includes(':retry') && <span className="rounded-full bg-wrong-soft px-2.5 py-0.5 font-semibold text-wrong">ניסיון חוזר</span>}
           </div>
-          <h1 className="mt-3 font-display text-[1.3rem] font-bold leading-snug">{item.prompt}</h1>
+          <h1 className="mt-3 font-display text-[1.3rem] font-medium leading-snug">{item.prompt}</h1>
 
           {item.kind === 'choice' ? (
             <ChoiceView item={item} selected={selected} phase={phase} onSelect={onSelect} />
@@ -362,10 +362,10 @@ function ConfButton({ disabled, onClick, dots, label, tone }: { disabled: boolea
       disabled={disabled}
       onClick={onClick}
       className={clsx(
-        'flex min-h-14 flex-col items-center justify-center gap-1 rounded-[14px] font-display font-semibold transition-all active:translate-y-[2px] disabled:opacity-40',
-        tone === 'sure' && 'bg-primary text-primary-ink shadow-[0_3px_0_var(--primary-strong)]',
-        tone === 'unsure' && 'border border-line bg-surface text-ink shadow-[0_3px_0_var(--border)]',
-        tone === 'guess' && 'border border-line bg-surface text-muted shadow-[0_3px_0_var(--border)]',
+        'flex min-h-14 flex-col items-center justify-center gap-1 rounded-[14px] font-semibold transition-all active:translate-y-[2px] disabled:opacity-40',
+        tone === 'sure' && 'bg-primary text-primary-ink',
+        tone === 'unsure' && 'border border-line bg-surface text-ink',
+        tone === 'guess' && 'border border-line bg-surface text-muted',
       )}
     >
       <span className="flex gap-0.5" aria-hidden>
@@ -403,7 +403,7 @@ function Shell({
           {progress != null ? (
             <ProgressBar value={progress} color={progressColor} className="flex-1" label={title} />
           ) : (
-            <span className="flex-1 font-display font-semibold">{title}</span>
+            <span className="flex-1 font-semibold">{title}</span>
           )}
           {right}
         </div>
