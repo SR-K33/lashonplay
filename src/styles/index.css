@@ -168,6 +168,11 @@
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
+  /* בכהה הטקסט על הטוש כהה — הפס חייב לכסות את כל גובה האותיות */
+  [data-theme='dark'] .marker {
+    background-size: 100% 100%;
+    background-position: 0 0;
+  }
   .tabular {
     font-variant-numeric: tabular-nums;
   }
