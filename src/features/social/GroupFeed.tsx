@@ -188,7 +188,7 @@ function ReactionPill({ r, n, mine, burst, onTap }: { r: string; n: number; mine
       transition={{ duration: 0.35, times: [0, 0.35, 1], ease: 'easeOut' }}
       className={clsx(
         'relative inline-flex min-h-11 items-center gap-1 rounded-full border px-2.5 text-[0.95rem]',
-        mine ? 'border-ink bg-marker-soft text-marker-ink' : 'border-line hover:bg-surface-2',
+        mine ? 'border-ink bg-marker-soft text-ink' :'border-line hover:bg-surface-2',
       )}
     >
       {r}
