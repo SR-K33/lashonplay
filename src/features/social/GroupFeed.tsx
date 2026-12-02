@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { motion } from 'motion/react';
-import { BookOpenCheck, CalendarCheck, Flame, Hand, Swords, Target, Trophy, UserPlus } from 'lucide-react';
+import { Link } from 'react-router';
+import { BookOpenCheck, CalendarCheck, Flame, Hand, NotebookPen, Swords, Target, Trophy, UserPlus } from 'lucide-react';
 import { REACTIONS, react, type FeedEvent } from '@/social/api';
 
 /** ניסוח אירוע בעברית (פועל בנוסח נייטרלי — לא יודעים מגדר של אחרים) */
@@ -24,6 +25,19 @@ function describe(e: FeedEvent): { icon: React.ReactNode; text: React.ReactNode;
       return { icon: <Trophy size={18} />, text: <>{who}: ניצחון במשחק החי{p.mode === 'survival' ? ' (הישרדות)' : ''} עם {String(p.score)} נק׳</>, color: 'var(--t-punct)' };
     case 'nudge':
       return { icon: <Hand size={18} />, text: <>{who} ל{String(p.to_nickname)}: יאללה, נתרגל! 💪</>, color: 'var(--t-essay)' };
+    case 'essay':
+      return {
+        icon: <NotebookPen size={18} />,
+        text: (
+          <>
+            {who}: חיבור חדש לביקורת (<bdi>{String(p.words)}</bdi> מילים) ·{' '}
+            <Link to={`/essay-review/${String(p.share_id)}`} className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 hover:underline">
+              לקריאה
+            </Link>
+          </>
+        ),
+        color: 'var(--t-essay)',
+      };
     default:
       return { icon: null, text: who, color: 'var(--ink-muted)' };
   }

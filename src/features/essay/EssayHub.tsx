@@ -1,19 +1,27 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowLeft, ChevronDown, Highlighter, Link2, ListOrdered, NotebookPen } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
+import { ArrowLeft, ChevronDown, Highlighter, Link2, ListOrdered, NotebookPen, Share2 } from 'lucide-react';
 import clsx from 'clsx';
 import { essayBank, officialEssayPrompts } from '@/content';
 import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
+import { countWords } from '@/engine/peerReview';
+import { socialEnabled } from '@/social/api';
+import { useSocial } from '@/social/useSocial';
 import { SourceBadge } from '@/components/SourceBadge';
 import { PageHeader, Pill, SectionTitle } from '@/components/ui';
 import { EssayCounter } from '@/features/home/StandingCard';
+import { MyEssayReviews } from './MyEssayReviews';
+import { ShareEssayDialog } from './ShareEssayDialog';
 
 export function EssayHub() {
   const g = useG();
   const stats = useProgress((s) => s.essayStats);
   const essays = useProgress((s) => s.essays);
   const [open, setOpen] = useState<string | null>(null);
+  const [sharing, setSharing] = useState<{ promptId: string; body: string } | null>(null);
+  const signedIn = useSocial((s) => !!s.userId) && socialEnabled;
 
   return (
     <div>
@@ -82,10 +90,10 @@ export function EssayHub() {
           <ul className="space-y-2">
             {Object.values(essays).map((e) => {
               const p = [...officialEssayPrompts, ...essayBank.prompts].find((x) => x.id === e.promptId);
-              const words = e.text.trim() ? e.text.trim().split(/\s+/).length : 0;
+              const words = countWords(e.text);
               return (
-                <li key={e.promptId}>
-                  <Link to={`/essay/write?prompt=${e.promptId}`} className="card flex items-center gap-3 p-4">
+                <li key={e.promptId} className="card flex items-stretch">
+                  <Link to={`/essay/write?prompt=${e.promptId}`} className="flex min-w-0 flex-1 items-center gap-3 rounded-[inherit] p-4 hover:bg-surface-2">
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-1 font-semibold">{p?.text ?? e.promptId}</span>
                       <span className="text-[0.85rem] text-muted">
@@ -94,12 +102,27 @@ export function EssayHub() {
                     </span>
                     <ArrowLeft size={18} className="text-muted" />
                   </Link>
+                  {signedIn && words >= 20 && (
+                    <button
+                      type="button"
+                      onClick={() => setSharing({ promptId: e.promptId, body: e.text })}
+                      className="grid w-14 shrink-0 place-items-center border-s border-line text-muted hover:bg-surface-2 hover:text-primary"
+                      aria-label="שיתוף לביקורת בקבוצה"
+                      title="שיתוף לביקורת בקבוצה"
+                    >
+                      <Share2 size={19} />
+                    </button>
+                  )}
                 </li>
               );
             })}
           </ul>
         </>
       )}
+
+      <MyEssayReviews />
+
+      <AnimatePresence>{sharing && <ShareEssayDialog promptId={sharing.promptId} body={sharing.body} onClose={() => setSharing(null)} />}</AnimatePresence>
     </div>
   );
 }

@@ -1,12 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import clsx from 'clsx';
-import { AlertTriangle, Check, Pause, Play, X } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
+import { AlertTriangle, Check, Pause, Play, Share2, X } from 'lucide-react';
 import { connectiveLabel, findConnectives } from '@/engine/connectives';
 import { essayBank, officialEssayPrompts } from '@/content';
 import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
+import { socialEnabled } from '@/social/api';
+import { useSocial } from '@/social/useSocial';
 import { Button, ProgressBar } from '@/components/ui';
+import { ShareEssayDialog } from './ShareEssayDialog';
 
 /** הנחה (לא רשמית): עמוד בכתב יד ≈ 230 מילים. הדרישה הרשמית: עמוד וחצי עד שני עמודים. */
 const WORDS_PER_PAGE = 230;
@@ -30,6 +34,8 @@ export function WritingPad() {
   const [running, setRunning] = useState(false);
   const [checks, setChecks] = useState<string[]>(draft?.checks ?? []);
   const [review, setReview] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const signedIn = useSocial((s) => !!s.userId) && socialEnabled;
   const textRef = useRef(text);
   textRef.current = text;
 
@@ -254,8 +260,18 @@ export function WritingPad() {
             חזרה לעריכה
           </Button>
         </div>
+        {signedIn && (
+          <div className="card p-4">
+            <p className="font-display text-[1.1rem] font-bold">משוב מחברים</p>
+            <p className="text-[0.9rem] text-muted">אין מחוון רשמי, אז האפליקציה לא נותנת ציון לחיבור. חבר מהקבוצה שקורא אותו לפי רשימת הבדיקה הוא המשוב הכי קרוב למה שבודק יראה.</p>
+            <Button variant="secondary" className="mt-3 w-full" onClick={() => setSharing(true)}>
+              <Share2 size={18} /> שיתוף לביקורת בקבוצה
+            </Button>
+          </div>
+        )}
         </div>
       )}
+      <AnimatePresence>{sharing && <ShareEssayDialog promptId={promptId} body={text} onClose={() => setSharing(false)} />}</AnimatePresence>
     </div>
   );
 }

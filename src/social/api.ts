@@ -32,6 +32,15 @@ export function friendlyError(e: unknown): string {
   if (/expired/.test(m)) return 'פג תוקף האתגר.';
   if (/eliminated/.test(m)) return 'יצאת מהמשחק — אפשר להמשיך לצפות.';
   if (/rate limit|too many/i.test(m)) return 'יותר מדי ניסיונות. כדאי לחכות כמה דקות ולנסות שוב.';
+  if (/Could not find the function|PGRST202/i.test(m)) return 'התכונה הזו עוד לא הופעלה בשרת.';
+  if (/self review/.test(m)) return 'אי אפשר לבקר חיבור שלך.';
+  if (/empty review/.test(m)) return 'צריך לכתוב לפחות הערה אחת.';
+  if (/too long/.test(m)) return 'ההערה ארוכה מדי — עד 600 תווים.';
+  if (/bad checks/.test(m)) return 'סימון לא תקין ברשימת הבדיקה.';
+  if (/bad body/.test(m)) return 'החיבור ריק או ארוך מדי.';
+  if (/bad prompt/.test(m)) return 'נושא החיבור לא תקין.';
+  if (/share limit/.test(m)) return 'הגעת לתקרה של 20 חיבורים משותפים בקבוצה. אפשר להפסיק שיתוף של חיבור ישן.';
+  if (/essay not found/.test(m)) return 'החיבור הזה כבר לא משותף, או שאינך בקבוצה שלו.';
   return 'משהו השתבש. כדאי לנסות שוב.';
 }
 
@@ -330,7 +339,7 @@ export function unsubscribe(ch: RealtimeChannel) {
 }
 
 /* ===== פיד פעילות ===== */
-export type EventKind = 'joined' | 'idioms' | 'streak' | 'readiness' | 'daily' | 'duel' | 'room_win' | 'nudge';
+export type EventKind = 'joined' | 'idioms' | 'streak' | 'readiness' | 'daily' | 'duel' | 'room_win' | 'nudge' | 'essay';
 export interface FeedEvent {
   id: number;
   kind: EventKind;
