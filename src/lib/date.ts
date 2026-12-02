@@ -17,5 +17,11 @@ export function daysUntil(dateKey: string, now = new Date()): number {
   return daysBetween(dayKey(now), dateKey);
 }
 
+/** כמה מילישניות עד חצות המקומית הבאה */
+export function msUntilNextDay(now = new Date()): number {
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return next.getTime() - now.getTime();
+}
+
 export const HOUR = 3_600_000;
 export const DAY = 24 * HOUR;

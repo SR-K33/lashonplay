@@ -4,7 +4,8 @@ import clsx from 'clsx';
 import { ArrowLeft, Check, Clock } from 'lucide-react';
 import { blueprint, officialIdioms } from '@/content';
 import { TOPICS } from '@/content/topics';
-import { dayKey, daysUntil } from '@/lib/date';
+import { daysBetween } from '@/lib/date';
+import { useToday } from '@/lib/useToday';
 import { useG } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
 import { buildDailyPlan, PLAN_MINUTES, type PlanMinutes, type PlanStep } from '@/engine/dailyPlan';
@@ -22,8 +23,8 @@ export function TodayPlan({ progress }: { progress: TopicProgress[] }) {
   const minutes = useProgress((s) => s.settings.planMinutes ?? 20);
   const setSettings = useProgress((s) => s.setSettings);
 
-  const today = dayKey();
-  const daysLeft = daysUntil(blueprint.examDate);
+  const today = useToday();
+  const daysLeft = daysBetween(today, blueprint.examDate);
   const plan = useMemo(() => {
     const newLeft = officialIdioms.filter((i) => hasUsableMeaning(i, showUnverified) && masteryOf(items[i.id]) === 'new').length;
     return buildDailyPlan({

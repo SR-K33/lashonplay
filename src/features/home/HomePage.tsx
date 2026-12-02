@@ -5,7 +5,8 @@ import { ArrowLeft, FileText, Layers, Puzzle, Target, Undo2, Zap } from 'lucide-
 import clsx from 'clsx';
 import { blueprint } from '@/content';
 import { TOPICS, TOPIC_ORDER } from '@/content/topics';
-import { daysUntil } from '@/lib/date';
+import { daysBetween } from '@/lib/date';
+import { useToday } from '@/lib/useToday';
 import { TodayPlan } from './TodayPlan';
 import { StandingCard } from './StandingCard';
 import { useG } from '@/lib/gender';
@@ -29,7 +30,7 @@ export function HomePage() {
 
   const progress = useMemo(() => TOPIC_ORDER.map((t) => topicProgress(t, items, attempts, essayStats)), [items, attempts, essayStats]);
   const ready = readiness(progress);
-  const left = daysUntil(blueprint.examDate);
+  const left = daysBetween(useToday(), blueprint.examDate);
   const mistakes = mistakeIds(items).length;
   // מה שדף החזרה מציג בפועל (בלי מילות קישור / פריטים שאינם בו) — כדי שהמספר יתאים לדף
   const reviewItems = useMemo(() => reviewCount(items), [items]);

@@ -68,7 +68,13 @@ export function AccountForm({ initialMode = 'create', convert = false, onDone }:
       }
       onDone?.();
     } catch (e) {
-      setErr(friendlyError(e));
+      const msg = friendlyError(e);
+      // הטעות הנפוצה: מי שאין לו עדיין חשבון לוחץ "כבר יש לי חשבון"
+      setErr(
+        mode === 'login' && msg === 'שם משתמש או סיסמה שגויים.'
+          ? `${msg} ${g(['אין לך עדיין חשבון? עבור ל"חשבון חדש" — זה לוקח חצי דקה.', 'אין לך עדיין חשבון? עברי ל"חשבון חדש" — זה לוקח חצי דקה.'])}`
+          : msg,
+      );
     } finally {
       setBusy(false);
     }
