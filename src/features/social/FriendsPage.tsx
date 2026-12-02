@@ -1,13 +1,26 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import clsx from 'clsx';
-import { ArrowLeft, Crown, Gamepad2, Plus, RefreshCw, ShieldCheck, Users } from 'lucide-react';
+import { useNavigate } from 'react-router';
+import { Plus, RefreshCw } from 'lucide-react';
 import { useG } from '@/lib/gender';
 import { createGroup, friendlyError, joinGroup, joinRoom, myGroups, socialEnabled, type Group } from '@/social/api';
 import { useSocial } from '@/social/useSocial';
-import { Button, PageHeader, SectionTitle } from '@/components/ui';
+import { Button, PageHeader } from '@/components/ui';
+import { Row, Rows } from '@/components/Row';
 import { MyRoomsSection } from './MyRooms';
 import { AccountForm } from './AccountForm';
+
+const INPUT = 'min-h-12 w-full min-w-0 rounded-md border border-line bg-surface px-3 outline-none focus:border-ink';
+const CODE_INPUT = `${INPUT} text-center font-display text-[1.15rem] tracking-[0.25em] placeholder:font-sans placeholder:text-[0.95rem] placeholder:tracking-normal`;
+
+/** כותרת מקטע במסך החברים */
+function H({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
+  return (
+    <div className="mb-2 flex items-center justify-between gap-3">
+      <h2 className="font-display text-[1.25rem] font-medium">{children}</h2>
+      {action}
+    </div>
+  );
+}
 
 export function FriendsPage() {
   const userId = useSocial((s) => s.userId);
@@ -15,7 +28,7 @@ export function FriendsPage() {
     return (
       <div>
         <PageHeader title="חברים" />
-        <div className="card p-6 text-center text-muted">התכונות החברתיות עדיין לא מחוברות לשרת.</div>
+        <p className="border-y border-line py-6 text-center text-muted">התכונות החברתיות עדיין לא מחוברות לשרת.</p>
       </div>
     );
   }
@@ -28,15 +41,12 @@ function AccountGate() {
   return (
     <div>
       <PageHeader title="חברים" subtitle="קבוצת לימוד קבועה, התקדמות משותפת ומשחקים חיים" />
-      <div className="card overflow-hidden">
-        <div className="bg-ink p-6 text-bg">
-          <Users size={32} className="text-marker" />
-          <p className="mt-3 font-display text-[1.4rem] font-bold leading-tight">{g(['לומדים יחד — מתחרים בכיף', 'לומדות יחד — מתחרות בכיף'])}</p>
-          <p className="mt-1 opacity-75">חשבון עם שם משתמש וסיסמה — בלי מייל. ההתקדמות נשמרת ותחזור בכל מכשיר.</p>
-        </div>
-        <div className="p-5">
-          <AccountForm />
-        </div>
+      <p className="font-display text-[1.5rem] leading-snug">
+        {g(['לומדים יחד,', 'לומדות יחד,'])} <span className="marker">{g(['מתחרים בכיף', 'מתחרות בכיף'])}</span>.
+      </p>
+      <p className="mt-1 text-muted">חשבון עם שם משתמש וסיסמה, בלי מייל. ההתקדמות נשמרת ותחזור בכל מכשיר.</p>
+      <div className="mt-5 border-t border-line pt-5">
+        <AccountForm />
       </div>
     </div>
   );
@@ -79,7 +89,7 @@ function SocialHome() {
   };
 
   return (
-    <div>
+    <div className="space-y-8">
       <PageHeader
         title="חברים"
         subtitle={username ? `${g(['מחובר', 'מחוברת'])} בתור ${nickname} · @${username}` : `${g(['מחובר', 'מחוברת'])} בתור ${nickname} (בלי חשבון)`}
@@ -87,97 +97,81 @@ function SocialHome() {
 
       {/* כניסה בכינוי בלבד — הצעה לשמור חשבון */}
       {!username && (
-        <div className="card mb-4 border-2 border-warning p-4">
-          <p className="flex items-center gap-2 font-display font-bold">
-            <ShieldCheck size={20} className="text-warning" /> {g(['שמור את החשבון שלך', 'שמרי את החשבון שלך'])}
-          </p>
-          <p className="mt-1 text-[0.95rem] text-muted">
-            כרגע ההתקדמות קשורה לדפדפן הזה בלבד. עם שם משתמש וסיסמה אפשר לחזור מכל מכשיר — וכל מה שצברת נשמר.
-          </p>
+        <section className="border-s-2 border-warning ps-4">
+          <p className="font-semibold">{g(['שמור את החשבון שלך', 'שמרי את החשבון שלך'])}</p>
+          <p className="mt-1 text-[0.95rem] text-muted">כרגע ההתקדמות קשורה לדפדפן הזה בלבד. עם שם משתמש וסיסמה אפשר לחזור מכל מכשיר, וכל מה שצברת נשמר.</p>
           {saving ? (
             <div className="mt-4">
               <AccountForm convert onDone={() => setSaving(false)} />
             </div>
           ) : (
-            <Button size="md" className="mt-3" onClick={() => setSaving(true)}>
+            <Button size="md" variant="secondary" className="mt-3" onClick={() => setSaving(true)}>
               יצירת שם משתמש וסיסמה
             </Button>
           )}
-        </div>
+        </section>
       )}
 
+      {/* קבוצות */}
+      <section>
+        <H
+          action={
+            <button type="button" onClick={() => void load()} className="grid size-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="רענון">
+              <RefreshCw size={18} />
+            </button>
+          }
+        >
+          קבוצות הלימוד שלי
+        </H>
+        {groups && groups.length > 0 && (
+          <Rows className="mb-4">
+            {groups.map((grp) => (
+              <Row
+                key={grp.id}
+                to={`/group/${grp.id}`}
+                lead={
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full border-[1.5px] border-ink font-display text-[1.05rem]">
+                    {grp.name.trim().charAt(0) || '?'}
+                  </span>
+                }
+                title={grp.name}
+                sub={
+                  <>
+                    קוד <bdi dir="ltr">{grp.invite_code}</bdi> · היום, התקדמות, דירוג ומשחקים
+                  </>
+                }
+              />
+            ))}
+          </Rows>
+        )}
+        <NewGroup
+          empty={!!groups && groups.length === 0}
+          onDone={(grp) => {
+            setGroups((gs) => [...(gs ?? []), grp]);
+            nav(`/group/${grp.id}`);
+          }}
+        />
+      </section>
+
       {/* משחק חי */}
-      <div className="card overflow-hidden">
-        <div className="flex items-center gap-3 bg-[color-mix(in_srgb,var(--t-punct)_14%,var(--surface))] p-4">
-          <Gamepad2 size={28} style={{ color: 'var(--t-punct)' }} />
-          <div>
-            <p className="font-display text-[1.15rem] font-bold">משחק חי</p>
-            <p className="text-[0.9rem] text-muted">כולם עונים על אותה שאלה בו-זמנית. מהיר יותר = יותר נקודות.</p>
-          </div>
-        </div>
-        <div className="grid gap-3 p-4 sm:grid-cols-2">
+      <section>
+        <H>משחק חי</H>
+        <p className="text-[0.9rem] text-muted">כולם עונים על אותה שאלה בו-זמנית. מהיר יותר, יותר נקודות.</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <Button onClick={() => nav('/play/new')}>
             <Plus size={19} /> {g(['צור חדר', 'צרי חדר'])}
           </Button>
           <div className="flex gap-2">
-            <input
-              value={roomCode}
-              onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-              placeholder="קוד חדר"
-              maxLength={6}
-              dir="ltr"
-              className="card min-h-14 w-full min-w-0 px-3 text-center font-display text-[1.2rem] font-bold tracking-[0.3em] outline-none placeholder:font-sans placeholder:text-[1rem] placeholder:font-normal placeholder:tracking-normal focus:border-primary"
-              aria-label="קוד חדר"
-            />
+            <input value={roomCode} onChange={(e) => setRoomCode(e.target.value.toUpperCase())} placeholder="קוד חדר" maxLength={6} dir="ltr" className={`${CODE_INPUT} min-h-14`} aria-label="קוד חדר" />
             <Button variant="secondary" disabled={roomCode.length < 6 || joiningRoom} onClick={enterRoom} className="shrink-0">
               הצטרפות
             </Button>
           </div>
         </div>
-      </div>
-      {err && <p className="mt-3 text-wrong">{err}</p>}
+        {err && <p className="mt-3 text-wrong">{err}</p>}
+      </section>
 
       <MyRoomsSection />
-
-      {/* קבוצות */}
-      <SectionTitle
-        action={
-          <button type="button" onClick={() => void load()} className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="רענון">
-            <RefreshCw size={18} />
-          </button>
-        }
-      >
-        קבוצות הלימוד שלי
-      </SectionTitle>
-
-      {groups && groups.length > 0 && (
-        <ul className="mb-4 space-y-2">
-          {groups.map((grp) => (
-            <li key={grp.id}>
-              <Link to={`/group/${grp.id}`} className="card flex items-center gap-3 p-4 transition-colors hover:bg-surface-2">
-                <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] text-primary">
-                  <Users size={22} />
-                </span>
-                <span className="flex-1">
-                  <span className="block font-display text-[1.1rem] font-bold">{grp.name}</span>
-                  <span className="text-[0.85rem] text-muted">
-                    קוד <bdi dir="ltr">{grp.invite_code}</bdi> · התקדמות, דירוג ומשחקים
-                  </span>
-                </span>
-                <ArrowLeft size={20} className="text-muted" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <NewGroup
-        empty={!!groups && groups.length === 0}
-        onDone={(grp) => {
-          setGroups((gs) => [...(gs ?? []), grp]);
-          nav(`/group/${grp.id}`);
-        }}
-      />
     </div>
   );
 }
@@ -200,22 +194,22 @@ function NewGroup({ onDone, empty }: { onDone: (g: Group) => void; empty: boolea
     }
   };
   return (
-    <div className={clsx('card p-5', !empty && 'bg-surface-2/40')}>
+    <div>
       {empty && (
         <p className="mb-4 text-muted">
           {g([
-            'עוד אין לך קבוצה. צור קבוצה קבועה ושלח את הקוד לחברים — או הצטרף עם קוד שקיבלת.',
-            'עוד אין לך קבוצה. צרי קבוצה קבועה ושלחי את הקוד לחברים — או הצטרפי עם קוד שקיבלת.',
+            'עוד אין לך קבוצה. צור קבוצה קבועה ושלח את הקוד לחברים, או הצטרף עם קוד שקיבלת.',
+            'עוד אין לך קבוצה. צרי קבוצה קבועה ושלחי את הקוד לחברים, או הצטרפי עם קוד שקיבלת.',
           ])}
         </p>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="flex items-center gap-1 text-[0.9rem] font-semibold" htmlFor="gname">
-            <Crown size={14} /> קבוצה חדשה
+          <label className="text-[0.9rem] font-semibold" htmlFor="gname">
+            קבוצה חדשה
           </label>
           <div className="mt-1 flex gap-2">
-            <input id="gname" value={name} onChange={(e) => setName(e.target.value)} placeholder="שם הקבוצה" maxLength={40} className="card min-h-12 w-full min-w-0 px-3 outline-none focus:border-primary" />
+            <input id="gname" value={name} onChange={(e) => setName(e.target.value)} placeholder="שם הקבוצה" maxLength={40} className={INPUT} />
             <Button size="md" disabled={busy || name.trim().length < 2} onClick={() => run(() => createGroup(name.trim()))} className="shrink-0">
               יצירה
             </Button>
@@ -226,15 +220,7 @@ function NewGroup({ onDone, empty }: { onDone: (g: Group) => void; empty: boolea
             הצטרפות לקבוצה בקוד
           </label>
           <div className="mt-1 flex gap-2">
-            <input
-              id="gcode"
-              value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-              placeholder="קוד קבוצה"
-              maxLength={6}
-              dir="ltr"
-              className="card min-h-12 w-full min-w-0 px-3 text-center font-display font-bold tracking-[0.25em] outline-none placeholder:font-sans placeholder:font-normal placeholder:tracking-normal focus:border-primary"
-            />
+            <input id="gcode" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="קוד קבוצה" maxLength={6} dir="ltr" className={CODE_INPUT} />
             <Button size="md" variant="secondary" disabled={busy || code.length < 6} onClick={() => run(() => joinGroup(code))} className="shrink-0">
               הצטרפות
             </Button>

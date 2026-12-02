@@ -32,7 +32,7 @@ export function topicProgress(
     const ratio = parts.reduce((a, b) => a + b, 0) / parts.length;
     return { topic, total: 4, seen: parts.filter((p) => p > 0).length, mastered: parts.filter((p) => p >= 1).length, accuracy: null, ratio, counts: { new: 0, learning: 0, review: 0, mastered: 0 } };
   }
-  const ids = topic === 'idioms' ? officialIdioms.map((i) => i.id) : questionsFor(topic, { includeOfficial: true }).map((q) => q.id);
+  const ids = topicItemIds(topic);
   let seen = 0;
   let mastered = 0;
   let partial = 0;
@@ -47,6 +47,17 @@ export function topicProgress(
   const last = recent.filter((a) => a.topic === topic).slice(-30);
   const accuracy = last.length ? last.filter((a) => a.correct).length / last.length : null;
   return { topic, total: ids.length, seen, mastered, accuracy, ratio: ids.length ? partial / ids.length : 0, counts };
+}
+
+/** מזהי הפריטים שנספרים בנושא (בחיבור — אין פריטים) */
+function topicItemIds(topic: Topic): string[] {
+  if (topic === 'essay') return [];
+  return topic === 'idioms' ? officialIdioms.map((i) => i.id) : questionsFor(topic, { includeOfficial: true }).map((q) => q.id);
+}
+
+/** רמת השליטה בכל פריט בנושא, לפי סדר התוכן — לפסיפס */
+export function topicCells(topic: Topic, items: Record<string, ItemState>): Mastery[] {
+  return topicItemIds(topic).map((id) => masteryOf(items[id]));
 }
 
 /** מוכנות כללית — ממוצע משוקלל לפי משקלי המבחן */

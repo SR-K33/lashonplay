@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Topic } from '@/content/schema';
 import type { TopicProgress } from './progress';
-import { buildDailyPlan, isEssayDay, newIdiomQuota, weakestTopic } from './dailyPlan';
+import { buildDailyPlan, homeHeadline, isEssayDay, newIdiomQuota, weakestTopic } from './dailyPlan';
 
 const tp = (topic: Topic, ratio: number): TopicProgress => ({
   topic,
@@ -96,5 +96,20 @@ describe('buildDailyPlan', () => {
     const outline = buildDailyPlan({ ...base, minutes: 40, lastEssayDay: '2026-11-30' }).steps[3];
     expect(outline).toMatchObject({ essayKind: 'outline', to: '/essay/outline' });
     expect(buildDailyPlan({ ...base, minutes: 40, lastEssayDay: '2026-11-30', doneToday: ['essay:outlines'] }).steps[3]?.done).toBe(true);
+  });
+});
+
+describe('homeHeadline', () => {
+  it('nothing done → todo with both minimum steps left', () => {
+    expect(homeHeadline(buildDailyPlan(base))).toEqual({ state: 'todo', stepsLeft: 2 });
+  });
+  it('one minimum step done → todo with one step left', () => {
+    expect(homeHeadline(buildDailyPlan({ ...base, doneToday: ['cards'] }))).toEqual({ state: 'todo', stepsLeft: 1 });
+  });
+  it('both minimum steps done, extended left → minimumDone', () => {
+    expect(homeHeadline(buildDailyPlan({ ...base, doneToday: ['cards', 'session:continue'] }))).toEqual({ state: 'minimumDone', stepsLeft: 0 });
+  });
+  it('all done → allDone', () => {
+    expect(homeHeadline(buildDailyPlan({ ...base, minutes: 10, doneToday: ['cards', 'session:continue'] }))).toEqual({ state: 'allDone', stepsLeft: 0 });
   });
 });

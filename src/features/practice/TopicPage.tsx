@@ -50,10 +50,10 @@ export function TopicPage() {
         <ArrowRight size={18} /> תרגול
       </Link>
       <div className="card overflow-hidden">
-        <div className="flex items-center gap-4 p-5" style={{ background: `color-mix(in srgb, ${meta.colorVar} 10%, transparent)` }}>
+        <div className="flex items-center gap-4 p-5">
           <TopicIcon topic={topic} size={60} />
           <div className="flex-1">
-            <h1 className="font-display text-[1.6rem] font-bold leading-tight">{meta.label}</h1>
+            <h1 className="font-display text-[1.6rem] font-medium leading-tight">{meta.label}</h1>
             <p className="text-muted">{meta.weight}% מהציון · {meta.blurb}</p>
           </div>
         </div>
@@ -77,11 +77,11 @@ export function TopicPage() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {subs.map(([sub, s]) => (
               <Link key={sub} to={`/session?mode=topic&topic=${topic}&sub=${sub}`} className="card p-4 transition-transform active:scale-[0.98]">
-                <p className="font-display font-semibold">{SUBTOPIC_LABELS[sub] ?? sub}</p>
+                <p className="font-semibold">{SUBTOPIC_LABELS[sub] ?? sub}</p>
                 <p className="text-[0.85rem] text-muted">
                   <bdi>{s.total}</bdi> שאלות
                 </p>
-                <ProgressBar value={s.mastered / s.total} color={meta.colorVar} className="mt-2 h-1.5" />
+                <ProgressBar value={s.mastered / s.total} className="mt-2 h-1.5" />
               </Link>
             ))}
           </div>
@@ -99,8 +99,8 @@ export function TopicPage() {
                 return (
                   <div key={r.id} className="card">
                     <button type="button" onClick={() => setOpenRule(open ? null : r.id)} aria-expanded={open} className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-start">
-                      <BookOpen size={18} className="shrink-0" style={{ color: meta.colorVar }} />
-                      <span className="flex-1 font-display font-semibold">{r.title}</span>
+                      <BookOpen size={18} strokeWidth={1.75} className="shrink-0 text-ink" aria-hidden />
+                      <span className="flex-1 font-semibold">{r.title}</span>
                       <ChevronDown size={18} className={clsx('text-muted transition-transform', open && 'rotate-180')} />
                     </button>
                     {open && (

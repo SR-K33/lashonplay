@@ -81,14 +81,14 @@ export function TaskWordsGame() {
         <button type="button" onClick={() => nav(-1)} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="יציאה">
           <X size={22} />
         </button>
-        <span className="flex-1 font-display font-semibold">פענוח משימה</span>
+        <span className="flex-1 font-semibold">פענוח משימה</span>
       </header>
       <p className="text-muted">
         {g(['הקש', 'הקישי', 'הקישו'])} על המילים שמגדירות <b>מה בדיוק צריך לעשות</b> בחיבור — כמו שהתשובון הרשמי מסמן בטוש.
       </p>
 
       <div className="mt-4 flex gap-2">
-        <span className="rounded-full bg-[color-mix(in_srgb,var(--t-essay)_15%,transparent)] px-3 py-0.5 text-[0.85rem] font-semibold text-t-essay">{TYPE_LABEL[prompt.taskType]}</span>
+        <span className="rounded-full px-3 py-0.5 text-[0.85rem] font-semibold text-ink">{TYPE_LABEL[prompt.taskType]}</span>
         {prompt.source.tier === 'official' && <span className="rounded-full bg-ink px-3 py-0.5 text-[0.85rem] font-semibold text-bg">נושא רשמי</span>}
       </div>
 
@@ -142,7 +142,7 @@ export function TaskWordsGame() {
 
       {checked && (
         <div className="card mt-3 p-4">
-          <p className="font-display font-semibold">מילות המשימה בנושא הזה</p>
+          <p className="font-semibold">מילות המשימה בנושא הזה</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {prompt.taskWords.map((w) => (
               <li key={w} className="rounded-[8px] bg-marker px-2 py-0.5 font-semibold text-marker-ink">
@@ -160,7 +160,7 @@ export function TaskWordsGame() {
       ) : (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-5 space-y-3">
           <div className="card p-4">
-            <p className="font-display text-[1.1rem] font-bold">
+            <p className="text-[1.1rem] font-bold">
               {score >= 0.9 ? 'פענוח מדויק!' : score >= 0.5 ? g(['כמעט — שים לב למילים במסגרת הירוקה', 'כמעט — שימי לב למילים במסגרת הירוקה', 'כמעט — שימו לב למילים במסגרת הירוקה']) : 'פספסת חלק מהמשימה — המילים במסגרת הירוקה'}
             </p>
             <p className="mt-1 text-[0.95rem] text-muted">
@@ -170,7 +170,7 @@ export function TaskWordsGame() {
           </div>
           {prompt.outline && (
             <div className="card p-4 text-[0.98rem]">
-              <p className="font-display font-semibold">שלד מוצע</p>
+              <p className="font-semibold">שלד מוצע</p>
               <p className="mt-2">
                 <b>פתיחה:</b> {prompt.outline.opening}
               </p>

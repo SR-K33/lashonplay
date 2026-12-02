@@ -106,12 +106,12 @@ export function Flashcards() {
         <div>
           {deck.length === 0 ? (
             <>
-              <p className="font-display text-[2rem] font-bold">אין כרגע ניבים לחזרה</p>
+              <p className="font-display text-[2rem] font-medium">אין כרגע ניבים לחזרה</p>
               <p className="mt-2 text-muted">כל הניבים שלמדת נשלטו או שעוד לא הגיע זמנם לחזור.</p>
             </>
           ) : (
             <>
-              <p className="font-display text-[2rem] font-bold">סיימת סבב!</p>
+              <p className="font-display text-[2rem] font-medium">סיימת סבב!</p>
               <p className="mt-2 text-muted">
                 {g(['ידעת', 'ידעת', 'ידעתם'])} <bdi>{known}</bdi> מתוך <bdi>{deck.length}</bdi>.
                 {notYet.length > 0 ? ' הכרטיסים שעוד לא — כאן לחזרה מהירה, והם יחזרו בקרוב.' : ''}
@@ -122,7 +122,7 @@ export function Flashcards() {
             <ul className="mt-5 space-y-2 text-start" aria-label="ניבים לחזרה">
               {notYet.map((i) => (
                 <li key={i.id} className="card p-3">
-                  <p className="font-display font-semibold">
+                  <p className="font-semibold">
                     <span className="marker">{i.text}</span>
                   </p>
                   <p className="mt-1 text-[0.95rem]">{i.meaning}</p>
@@ -156,8 +156,8 @@ export function Flashcards() {
         <button type="button" onClick={() => nav(-1)} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="יציאה">
           <X size={22} />
         </button>
-        <ProgressBar value={idx / deck.length} color="var(--t-idiom)" className="flex-1" />
-        <span className="font-display text-[0.9rem] font-semibold text-muted tabular">
+        <ProgressBar value={idx / deck.length} className="flex-1" />
+        <span className="text-[0.9rem] font-semibold text-muted tabular">
           <bdi>
             {idx + 1}/{deck.length}
           </bdi>
@@ -244,20 +244,20 @@ function SwipeCard({ card, flipped, guess, onFlip, onDecide }: { card: Idiom; fl
       >
         {/* פנים */}
         <div className="card absolute inset-0 flex flex-col items-center justify-center p-6 text-center" style={{ backfaceVisibility: 'hidden' }} aria-hidden={flipped}>
-          <span className="rounded-full bg-[color-mix(in_srgb,var(--t-idiom)_15%,transparent)] px-3 py-0.5 text-[0.8rem] font-semibold text-t-idiom">ניב {card.officialNo}</span>
-          <p className="mt-5 font-display text-[2rem] font-bold leading-tight">{card.text}</p>
+          <span className="rounded-full px-3 py-0.5 text-[0.8rem] font-semibold text-ink">ניב {card.officialNo}</span>
+          <p className="mt-5 font-display text-[2rem] font-medium leading-tight">{card.text}</p>
           <p className="mt-6 text-[0.9rem] text-muted">מה הפירוש?</p>
-          <motion.span style={{ opacity: knewOpacity }} className="absolute end-5 top-5 rounded-[10px] border-2 border-correct px-2 py-0.5 font-display font-bold text-correct">
+          <motion.span style={{ opacity: knewOpacity }} className="absolute end-5 top-5 rounded-[10px] border-2 border-correct px-2 py-0.5 font-bold text-correct">
             ידעתי
           </motion.span>
-          <motion.span style={{ opacity: notOpacity }} className="absolute start-5 top-5 rounded-[10px] border-2 border-wrong px-2 py-0.5 font-display font-bold text-wrong">
+          <motion.span style={{ opacity: notOpacity }} className="absolute start-5 top-5 rounded-[10px] border-2 border-wrong px-2 py-0.5 font-bold text-wrong">
             לא ידעתי
           </motion.span>
         </div>
         {/* גב */}
         {/* הגב מוסתר גם מקוראי מסך עד ההיפוך — שלא יקריאו את התשובה לפני הניסיון */}
         <div className="card absolute inset-0 flex flex-col overflow-y-auto p-6" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }} aria-hidden={!flipped}>
-          <p className="font-display text-[1.25rem] font-bold">
+          <p className="font-display text-[1.25rem] font-medium">
             <span className="marker">{card.text}</span>
           </p>
           {guess.trim() && (

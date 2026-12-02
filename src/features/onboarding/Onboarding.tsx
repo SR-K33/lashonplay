@@ -26,7 +26,7 @@ export function Onboarding() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pb-8 pt-10">
       <Logo />
-      <motion.h1 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-10 font-display text-[2.2rem] font-bold leading-tight">
+      <motion.h1 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-10 font-display text-[2.2rem] font-medium leading-tight">
         מתכוננים לפטור בהבעה — <span className="marker">בצורה משחקית</span>.
       </motion.h1>
       <p className="mt-3 text-[1.05rem] text-muted">149 ניבים, שיבושי לשון, כתיב, פיסוק וחיבור — תרגול קצר כל יום, עם מקור לכל תשובה.</p>
@@ -57,7 +57,7 @@ export function Onboarding() {
             role="radio"
             aria-checked={form === v}
             onClick={() => setForm(v)}
-            className={clsx('min-h-14 rounded-[14px] border-2 font-display text-[1.1rem] font-semibold', form === v ? 'border-primary bg-[color-mix(in_srgb,var(--primary)_10%,var(--surface))]' : 'border-line bg-surface')}
+            className={clsx('min-h-14 rounded-[14px] border-2 text-[1.1rem] font-semibold', form === v ? 'border-primary bg-surface-2' : 'border-line bg-surface')}
           >
             {label}
           </button>

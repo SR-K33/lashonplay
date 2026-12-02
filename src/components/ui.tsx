@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { BookOpen, Highlighter, NotebookPen, Pilcrow, Quote, SpellCheck, type LucideIcon } from 'lucide-react';
 import type { Topic } from '@/content/schema';
-import { TOPICS } from '@/content/topics';
 
 /* ===== Button ===== */
 type Variant = 'primary' | 'secondary' | 'ghost' | 'marker';
@@ -18,14 +17,13 @@ export function Button({
     <button
       {...rest}
       className={clsx(
-        'relative inline-flex items-center justify-center gap-2 font-display font-semibold transition-[transform,box-shadow,background] duration-100 disabled:cursor-not-allowed disabled:opacity-45',
-        'active:translate-y-[2px] disabled:active:translate-y-0',
+        'relative inline-flex items-center justify-center gap-2 font-sans font-semibold transition-[transform,background,opacity] duration-100 disabled:cursor-not-allowed disabled:opacity-45',
+        'active:scale-[0.98] disabled:active:scale-100',
         size === 'lg' ? 'min-h-14 rounded-[14px] px-6 text-[1.05rem]' : 'min-h-11 rounded-[12px] px-4 text-[0.95rem]',
-        variant === 'primary' &&
-          'bg-primary text-primary-ink shadow-[0_3px_0_var(--primary-strong)] active:shadow-[0_1px_0_var(--primary-strong)] dark:shadow-[0_3px_0_#5a4fd6]',
-        variant === 'secondary' && 'border border-line bg-surface text-ink shadow-[0_2px_0_var(--border)] active:shadow-none',
+        variant === 'primary' && 'bg-primary text-primary-ink hover:bg-primary-strong',
+        variant === 'secondary' && 'border-[1.5px] border-ink bg-bg text-ink hover:bg-surface-2',
         variant === 'ghost' && 'text-muted hover:bg-surface-2',
-        variant === 'marker' && 'bg-marker text-marker-ink shadow-[0_3px_0_#d9b91f] active:shadow-[0_1px_0_#d9b91f]',
+        variant === 'marker' && 'bg-marker text-marker-ink',
         className,
       )}
     >
@@ -35,11 +33,11 @@ export function Button({
 }
 
 /* ===== ProgressBar — מתמלא מימין לשמאל ===== */
-export function ProgressBar({ value, color = 'var(--primary)', className, label }: { value: number; color?: string; className?: string; label?: string }) {
+export function ProgressBar({ value, color = 'var(--ink)', className, label }: { value: number; color?: string; className?: string; label?: string }) {
   const pct = Math.max(0, Math.min(1, value)) * 100;
   return (
     <div
-      className={clsx('h-2.5 w-full overflow-hidden rounded-full bg-surface-2', className)}
+      className={clsx('h-2 w-full overflow-hidden rounded-[2px] bg-surface-2', className)}
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={100}
@@ -47,7 +45,7 @@ export function ProgressBar({ value, color = 'var(--primary)', className, label 
       aria-label={label}
     >
       <motion.div
-        className="h-full rounded-full"
+        className="h-full rounded-[2px]"
         style={{ background: color }}
         initial={{ width: 0 }}
         animate={{ width: `${pct}%` }}
@@ -95,14 +93,9 @@ const ICONS: Record<Topic, LucideIcon> = {
 };
 export function TopicIcon({ topic, size = 44 }: { topic: Topic; size?: number }) {
   const Icon = ICONS[topic] ?? BookOpen;
-  const color = TOPICS[topic].colorVar;
   return (
-    <span
-      className="inline-grid shrink-0 place-items-center rounded-[14px]"
-      style={{ width: size, height: size, background: `color-mix(in srgb, ${color} 16%, transparent)`, color }}
-      aria-hidden
-    >
-      <Icon size={size * 0.5} strokeWidth={2.1} />
+    <span className="inline-grid shrink-0 place-items-center text-ink" style={{ width: size, height: size }} aria-hidden>
+      <Icon size={Math.round(size * 0.5)} strokeWidth={1.75} />
     </span>
   );
 }
@@ -112,11 +105,11 @@ export function Pill({ children, className, tone = 'neutral' }: { children: Reac
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.8rem] font-semibold',
-        tone === 'neutral' && 'bg-surface-2 text-muted',
-        tone === 'warning' && 'bg-warning-soft text-warning',
-        tone === 'correct' && 'bg-correct-soft text-correct',
-        tone === 'primary' && 'bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] text-primary',
+        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[0.8rem] font-semibold',
+        tone === 'neutral' && 'border-line text-muted',
+        tone === 'warning' && 'border-warning/40 text-warning',
+        tone === 'correct' && 'border-correct/40 text-correct',
+        tone === 'primary' && 'border-ink/30 text-ink',
         className,
       )}
     >
@@ -128,7 +121,7 @@ export function Pill({ children, className, tone = 'neutral' }: { children: Reac
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-3 mt-7 flex items-end justify-between gap-3">
-      <h2 className="text-[1.15rem] font-bold">{children}</h2>
+      <h2 className="font-display text-[1.25rem] font-medium">{children}</h2>
       {action}
     </div>
   );
@@ -138,7 +131,7 @@ export function PageHeader({ title, subtitle, back }: { title: string; subtitle?
   return (
     <header className="mb-5 pt-2">
       {back}
-      <h1 className="text-[1.75rem] font-bold leading-tight">{title}</h1>
+      <h1 className="font-display text-[2rem] font-medium leading-tight">{title}</h1>
       {subtitle && <p className="mt-1 text-muted">{subtitle}</p>}
     </header>
   );

@@ -43,16 +43,16 @@ export function SourceBadge({ source, verification, sources }: { source: Source;
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         className={clsx(
-          'inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 font-semibold',
-          kind === 'pending' ? 'bg-warning-soft text-warning' : 'bg-surface-2 text-ink',
+          'inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 font-semibold',
+          kind === 'pending' ? 'border-warning/60 text-warning' : 'border-line text-ink',
         )}
       >
-        <Icon size={15} aria-hidden />
+        <Icon size={15} strokeWidth={1.75} aria-hidden />
         {copy.label}
         {showTier && <span className="font-normal opacity-75">· {TIER_LABEL[source.tier]}</span>}
       </button>
       {open && (
-        <div className="mt-2 space-y-1.5 rounded-[12px] bg-surface-2 p-3 text-muted">
+        <div className="mt-2 space-y-1.5 border-s-2 border-line ps-3 text-muted">
           <p className={clsx(kind === 'pending' && 'text-warning')}>{explain}</p>
           {all.map((s, i) => (
             <p key={i} className="flex items-start gap-1.5">

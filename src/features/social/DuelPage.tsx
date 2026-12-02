@@ -71,11 +71,11 @@ export function DuelPage() {
         <button type="button" onClick={() => nav(-1)} className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface-2" aria-label="חזרה">
           <ArrowRight size={22} />
         </button>
-        <span className="flex items-center gap-2 font-display font-semibold">
+        <span className="flex items-center gap-2 font-semibold">
           <Swords size={19} /> דו-קרב {row ? `מול ${row.other_nickname}` : ''}
         </span>
       </header>
-      {err && <p className="rounded-[12px] bg-wrong-soft p-3 text-wrong">{err}</p>}
+      {err && <p className="rounded-md bg-wrong-soft p-3 text-wrong">{err}</p>}
       {!duel && !err && <p className="mt-10 text-center text-muted">טוען…</p>}
 
       {duel && !duel.played && (
@@ -92,7 +92,7 @@ export function DuelPage() {
           <motion.div initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="card p-5 text-center">
             {bothPlayed ? (
               <>
-                <p className="font-display text-[1.6rem] font-bold">{iWon ? g(['🏆 ניצחת!', '🏆 ניצחת!']) : row.my_correct === row.other_correct && row.my_ms === row.other_ms ? 'תיקו' : `הפעם הניצחון של ${row.other_nickname}`}</p>
+                <p className="font-display text-[1.6rem] font-medium">{iWon ? g(['🏆 ניצחת!', '🏆 ניצחת!']) : row.my_correct === row.other_correct && row.my_ms === row.other_ms ? 'תיקו' : `הפעם הניצחון של ${row.other_nickname}`}</p>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <Side name={g(['אתה', 'את'])} correct={row.my_correct!} total={row.total} ms={row.my_ms!} win={!!iWon} />
                   <Side name={row.other_nickname} correct={row.other_correct!} total={row.total} ms={row.other_ms!} win={!iWon} />
@@ -101,7 +101,7 @@ export function DuelPage() {
               </>
             ) : (
               <>
-                <p className="font-display text-[1.4rem] font-bold">
+                <p className="font-display text-[1.4rem] font-medium">
                   <bdi dir="ltr">
                     {row.my_correct}/{row.total}
                   </bdi>{' '}
@@ -112,7 +112,7 @@ export function DuelPage() {
             )}
           </motion.div>
           <div>
-            <p className="mb-2 font-display font-bold">התשובות שלך</p>
+            <p className="mb-2 font-semibold">התשובות שלך</p>
             <ReviewList questions={duel.questions} keys={duel.keys} answers={answers} />
           </div>
           {row.group_id && (
@@ -130,7 +130,7 @@ function Side({ name, correct, total, ms, win }: { name: string; correct: number
   return (
     <div className={win ? 'rounded-[16px] bg-marker p-3 text-marker-ink' : 'rounded-[16px] bg-surface-2 p-3'}>
       <p className="truncate font-semibold">{name}</p>
-      <p dir="ltr" className="font-display text-[1.5rem] font-bold tabular">
+      <p dir="ltr" className="font-display text-[1.5rem] font-medium tabular">
         {correct}/{total}
       </p>
       <p className="text-[0.8rem] opacity-75">{Math.round(ms / 1000)} שניות</p>
