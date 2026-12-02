@@ -24,16 +24,16 @@ export function SourceBadge({ source, verification, sources }: { source: Source;
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         className={clsx(
-          'inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 font-semibold',
-          ok ? 'bg-surface-2 text-ink' : 'bg-warning-soft text-warning',
+          'inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 font-semibold',
+          ok ? 'border-line text-ink' : 'border-warning/60 text-warning',
         )}
       >
-        {ok ? <ShieldCheck size={15} /> : <TriangleAlert size={15} />}
+        {ok ? <ShieldCheck size={15} strokeWidth={1.75} aria-hidden /> : <TriangleAlert size={15} strokeWidth={1.75} aria-hidden />}
         {ok ? (source.tier === 'official' ? 'מקור רשמי' : he.verification[verification.status]) : he.verification.needs_review}
         {source.tier !== 'official' && <span className="font-normal opacity-75">· {TIER_LABEL[source.tier]}</span>}
       </button>
       {open && (
-        <div className="mt-2 space-y-1.5 rounded-[12px] bg-surface-2 p-3 text-muted">
+        <div className="mt-2 space-y-1.5 border-s-2 border-line ps-3 text-muted">
           {!ok && <p className="text-warning">{he.verification.unverifiedNote}</p>}
           {all.map((s, i) => (
             <p key={i} className="flex items-start gap-1.5">
