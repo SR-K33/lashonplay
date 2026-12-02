@@ -26,7 +26,10 @@ export type VerificationStatus = z.infer<typeof VerificationStatus>;
 
 export const Verification = z.object({
   status: VerificationStatus,
+  /** יומן הבדיקה המלא (מה נבדק, איפה, מה נמצא) */
   note: z.string().nullable().optional(),
+  /** משפט קצר ללומד: למה הפריט עדיין לא אומת סופית. מוצג בממשק במקום ההערה הכללית */
+  reason: z.string().nullable().optional(),
   by: z.string().nullable().optional(),
   at: z.string().nullable().optional(),
 });

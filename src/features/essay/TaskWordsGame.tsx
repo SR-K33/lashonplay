@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import { ArrowLeft, RotateCcw, X } from 'lucide-react';
 import { essayBank, officialEssayPrompts } from '@/content';
 import type { EssayPrompt } from '@/content/schema';
+import { verificationKind } from '@/content/verification';
 import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
 import { shuffle } from '@/engine/random';
@@ -45,7 +46,8 @@ export function TaskWordsGame() {
   const showUnverified = useProgress((s) => s.settings.showUnverified);
   const includeOfficial = useProgress((s) => s.settings.includeOfficial);
   const deck = useMemo(
-    () => shuffle([...(includeOfficial ? officialEssayPrompts : []), ...essayBank.prompts.filter(() => showUnverified)]),
+    // נושאים מקוריים לתרגול אינם "תוכן שטרם אומת" — מוצגים תמיד; רק מה שבאמת ממתין לאימות מסונן
+    () => shuffle([...(includeOfficial ? officialEssayPrompts : []), ...essayBank.prompts.filter((p) => showUnverified || verificationKind(p.source, p.verification) !== 'pending')]),
     [includeOfficial, showUnverified],
   );
   const [i, setI] = useState(0);

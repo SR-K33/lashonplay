@@ -166,7 +166,7 @@ export function OutlineBuilder() {
         </Button>
       ) : (
         <div className="mt-5 space-y-3">
-          <p className="text-[0.85rem] text-muted">תרגיל מקורי שנכתב לאפליקציה (טרם אומת מול מקור).</p>
+          <p className="text-[0.85rem] text-muted">תרגיל מקורי לתרגול. הסדר הנכון נקבע לפי המבנה פתיחה–גוף–סיום שבדפי ההדרכה (עמ׳ 13).</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Button onClick={() => reset(true)}>תרגיל הבא</Button>
             <Button variant="secondary" onClick={() => reset(false)}>

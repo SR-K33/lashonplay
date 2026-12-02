@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ExternalLink, ShieldCheck, TriangleAlert, BookOpen } from 'lucide-react';
+import { ExternalLink, ShieldCheck, TriangleAlert, BookOpen, PenLine, Landmark } from 'lucide-react';
 import clsx from 'clsx';
 import type { Source, Verification } from '@/content/schema';
+import { verificationKind, type VerificationKind } from '@/content/verification';
 import { he } from '@/copy/he';
 
 const TIER_LABEL: Record<Source['tier'], string> = {
@@ -12,11 +13,29 @@ const TIER_LABEL: Record<Source['tier'], string> = {
   draft: 'תוכן מקורי',
 };
 
-/** תג מקור + סטטוס אימות — לחיצה פותחת פרטים */
+const KIND_ICON: Record<VerificationKind, typeof ShieldCheck> = {
+  official: Landmark,
+  checked: ShieldCheck,
+  pending: TriangleAlert,
+  original: PenLine,
+};
+
+/** 2026-11-30 → 30.11.2026 */
+function fmtDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  return m ? `${Number(m[3])}.${Number(m[2])}.${m[1]}` : iso;
+}
+
+/** תג מקור + מצב אימות — לחיצה פותחת פרטים: מה המצב אומר, המקורות, ויומן הבדיקה */
 export function SourceBadge({ source, verification, sources }: { source: Source; verification: Verification; sources?: Source[] }) {
   const [open, setOpen] = useState(false);
-  const ok = verification.status === 'verified' || verification.status === 'source_verified';
-  const all = sources && sources.length ? sources : [source];
+  const [showLog, setShowLog] = useState(false);
+  const kind = verificationKind(source, verification);
+  const Icon = KIND_ICON[kind];
+  const copy = he.verification.kind[kind];
+  const all = (sources && sources.length ? sources : [source]).filter((s) => s.tier !== 'draft');
+  const showTier = kind === 'checked' || kind === 'pending';
+  const explain = kind === 'pending' && verification.reason ? verification.reason : copy.explain;
   return (
     <div className="text-[0.85rem]">
       <button
@@ -25,31 +44,49 @@ export function SourceBadge({ source, verification, sources }: { source: Source;
         aria-expanded={open}
         className={clsx(
           'inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 font-semibold',
-          ok ? 'bg-surface-2 text-ink' : 'bg-warning-soft text-warning',
+          kind === 'pending' ? 'bg-warning-soft text-warning' : 'bg-surface-2 text-ink',
         )}
       >
-        {ok ? <ShieldCheck size={15} /> : <TriangleAlert size={15} />}
-        {ok ? (source.tier === 'official' ? 'מקור רשמי' : he.verification[verification.status]) : he.verification.needs_review}
-        {source.tier !== 'official' && <span className="font-normal opacity-75">· {TIER_LABEL[source.tier]}</span>}
+        <Icon size={15} aria-hidden />
+        {copy.label}
+        {showTier && <span className="font-normal opacity-75">· {TIER_LABEL[source.tier]}</span>}
       </button>
       {open && (
         <div className="mt-2 space-y-1.5 rounded-[12px] bg-surface-2 p-3 text-muted">
-          {!ok && <p className="text-warning">{he.verification.unverifiedNote}</p>}
+          <p className={clsx(kind === 'pending' && 'text-warning')}>{explain}</p>
           {all.map((s, i) => (
             <p key={i} className="flex items-start gap-1.5">
-              <BookOpen size={14} className="mt-1 shrink-0" />
+              <BookOpen size={14} className="mt-1 shrink-0" aria-hidden />
               <span>
                 {s.name}
                 {s.locator ? ` — ${s.locator}` : ''}
                 {s.url && (
                   <a href={s.url} target="_blank" rel="noreferrer" className="ms-1 inline-flex items-center gap-0.5 text-primary underline">
-                    קישור <ExternalLink size={12} />
+                    קישור <ExternalLink size={12} aria-hidden />
                   </a>
                 )}
               </span>
             </p>
           ))}
-          {verification.note && <p className="text-[0.8rem]">הערה: {verification.note}</p>}
+          {verification.at && (
+            <p className="text-[0.8rem]">
+              {he.verification.checkedOn}
+              <bdi>{fmtDate(verification.at)}</bdi>
+            </p>
+          )}
+          {verification.note && (
+            <div>
+              <button
+                type="button"
+                onClick={() => setShowLog((v) => !v)}
+                aria-expanded={showLog}
+                className="inline-flex min-h-11 items-center text-[0.8rem] font-semibold text-primary underline"
+              >
+                {he.verification.checkLog}
+              </button>
+              {showLog && <p className="text-[0.8rem]">{verification.note}</p>}
+            </div>
+          )}
         </div>
       )}
     </div>

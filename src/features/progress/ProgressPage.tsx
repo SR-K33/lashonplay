@@ -4,7 +4,8 @@ import { socialEnabled } from '@/social/api';
 import { signOutAndClear, useSocial } from '@/social/useSocial';
 import clsx from 'clsx';
 import { Monitor, Moon, Sun } from 'lucide-react';
-import { contentVersion, hasOfficialPack, idioms } from '@/content';
+import { contentVersion, hasOfficialPack } from '@/content';
+import { VerificationSummary } from '@/components/VerificationSummary';
 import { TOPICS, TOPIC_ORDER } from '@/content/topics';
 import { LEVEL_TITLES } from '@/copy/he';
 import { useG, type AddressForm } from '@/lib/gender';
@@ -27,7 +28,6 @@ export function ProgressPage() {
     const a = s.attempts.filter((x) => x.confidence === c);
     return { c, n: a.length, acc: a.length ? a.filter((x) => x.correct).length / a.length : 0 };
   });
-  const verifiedIdioms = idioms.filter((i) => ['verified', 'source_verified'].includes(i.verification.status) && i.meaning).length;
 
   return (
     <div>
@@ -154,9 +154,7 @@ export function ProgressPage() {
 
       <SectionTitle>על התוכן</SectionTitle>
       <div className="card p-5 text-[0.95rem]">
-        <p>
-          כל פריט מסומן במקורו ובסטטוס האימות שלו. ניבים עם פירוש שאומת מול מקור: <b>{verifiedIdioms}</b> מתוך {idioms.length}.
-        </p>
+        <VerificationSummary />
         <p className="mt-2 text-[0.8rem] text-muted">
           גרסת תוכן: <bdi dir="ltr">{contentVersion.slice(0, 16).replace('T', ' ')}</bdi> · הנתונים נשמרים במכשיר זה בלבד.
         </p>
