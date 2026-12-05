@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import clsx from 'clsx';
 import { ArrowLeft, BookOpen, Check, X } from 'lucide-react';
@@ -6,6 +6,7 @@ import { essayBank } from '@/content';
 import type { EssayLesson } from '@/content/schema';
 import { he } from '@/copy/he';
 import { isVisible } from '@/engine/session';
+import { seeded, shuffle } from '@/engine/random';
 import { useG } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
 import { SourceBadge } from '@/components/SourceBadge';
@@ -17,6 +18,21 @@ const t = he.essayLearn;
 export function useVisibleLessons(): EssayLesson[] {
   const showUnverified = useProgress((s) => s.settings.showUnverified);
   return essayBank.lessons.filter((l) => isVisible(l.verification, showUnverified));
+}
+
+/** זרע מספרי יציב ממזהה (FNV-1a) */
+function seedFrom(id: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+/** סדר תצוגה של אפשרויות שאלת השליפה: מעורבב, אבל יציב לכל שיעור (בתוכן התשובה הנכונה כתובה ראשונה) */
+export function recallOptionsOrder(lesson: Pick<EssayLesson, 'id' | 'recall'>): EssayLesson['recall']['options'] {
+  return shuffle(lesson.recall.options, seeded(seedFrom(lesson.id)));
 }
 
 /** כרטיס כניסה לשיעור — בעמוד החיבור */
@@ -75,6 +91,7 @@ function LessonBody({ lesson, onNext, hasNext }: { lesson: EssayLesson; onNext: 
   const g = useG();
   const [picked, setPicked] = useState<string | null>(null);
   const { recall } = lesson;
+  const options = useMemo(() => recallOptionsOrder(lesson), [lesson]);
   const right = picked === recall.correct;
 
   // מקלדת: 1–4 לבחירה, Enter להמשך אחרי תשובה
@@ -84,7 +101,7 @@ function LessonBody({ lesson, onNext, hasNext }: { lesson: EssayLesson; onNext: 
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
       if (picked === null) {
         const n = Number(e.key);
-        const opt = recall.options[n - 1];
+        const opt = options[n - 1];
         if (opt) setPicked(opt.id);
       } else if (e.key === 'Enter' && (e.target as HTMLElement | null)?.tagName !== 'BUTTON') {
         onNext();
@@ -92,7 +109,7 @@ function LessonBody({ lesson, onNext, hasNext }: { lesson: EssayLesson; onNext: 
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [picked, recall.options, onNext]);
+  }, [picked, options, onNext]);
 
   return (
     <article aria-labelledby="lesson-title">
@@ -136,7 +153,7 @@ function LessonBody({ lesson, onNext, hasNext }: { lesson: EssayLesson; onNext: 
         {picked === null && <p className="text-[0.9rem] text-muted">{g(t.recallHint)}</p>}
         <p className="mt-2 font-semibold leading-relaxed">{recall.prompt}</p>
         <ul className="mt-3 space-y-2">
-          {recall.options.map((o, i) => {
+          {options.map((o, i) => {
             const isPicked = picked === o.id;
             const isRight = o.id === recall.correct;
             const reveal = picked !== null;

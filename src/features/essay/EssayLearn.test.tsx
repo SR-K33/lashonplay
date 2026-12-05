@@ -46,7 +46,7 @@ vi.mock('@/content', async (orig) => {
   return { ...real, essayBank: { ...real.essayBank, lessons: [lesson], modelPairs: [pair] } };
 });
 
-const { EssayLessonPage } = await import('./EssayLessons');
+const { EssayLessonPage, recallOptionsOrder } = await import('./EssayLessons');
 const { ModelPairPage } = await import('./ModelPairPage');
 
 function at(path: string) {
@@ -74,10 +74,24 @@ describe('EssayLessonPage', () => {
     expect(screen.getByText('לא בדיוק')).toBeTruthy();
   });
 
-  it('keyboard 2 picks the second option', () => {
+  it('keyboard digits follow the displayed (shuffled) order', () => {
     at('/essay/learn/lesson.test');
-    fireEvent.keyDown(window, { key: '2' });
+    const shown = screen.getAllByRole('button').map((b) => b.textContent ?? '').filter((x) => x.includes('תשובה'));
+    const n = shown.findIndex((x) => x.includes('תשובה ב')) + 1;
+    expect(n).toBeGreaterThan(0);
+    fireEvent.keyDown(window, { key: String(n) });
     expect(screen.getByText('נכון')).toBeTruthy();
+  });
+
+  it('recall options: same set, stable per lesson, correct answer not always first', () => {
+    const opts = ['a', 'b', 'c'].map((id) => ({ id, text: id }));
+    const mk = (id: string) => ({ id, recall: { prompt: '', options: opts, correct: 'a', explanation: '' } });
+    const once = recallOptionsOrder(mk('lesson.01')).map((o) => o.id);
+    expect([...once].sort()).toEqual(['a', 'b', 'c']);
+    expect(recallOptionsOrder(mk('lesson.01')).map((o) => o.id)).toEqual(once);
+    const firsts = Array.from({ length: 12 }, (_, i) => recallOptionsOrder(mk(`lesson.${i}`))[0]?.id);
+    expect(firsts.some((f) => f !== 'a')).toBe(true);
+    expect(firsts.some((f) => f === 'a')).toBe(true);
   });
 
   it('unknown lesson → a message, not a crash', () => {
