@@ -125,4 +125,21 @@ describe('distractorRelations — a defensible relation is never offered as a wr
     expect(distractorRelations({ relation: 'ניגוד', notDistractors: ['ויתור'] }, rel)).toEqual(['סיבה', 'תוצאה']);
     expect(distractorRelations({ relation: 'סיבה' }, rel)).toEqual(['ניגוד', 'ויתור', 'תוצאה']);
   });
+
+  it('regression (B1 review): "עם זאת" (conn.017) is never offered "ויתור" or "הכללה וצמצום" in the real game', () => {
+    const c = essayBank.connectives.find((x) => x.id === 'conn.017');
+    expect(c?.relation).toBe('ניגוד');
+    let seen = 0;
+    for (let seed = 1; seed <= 200; seed++) {
+      const items = buildSession({ mode: 'connectives', size: 100 }, { items: {}, showUnverified: true, includeOfficial: false, now: 0, rng: seeded(seed) });
+      const it = items.find((x) => x.key === 'conn:conn.017');
+      if (!it || it.kind !== 'choice') continue;
+      seen++;
+      const texts = it.options.map((o) => o.text);
+      expect(texts).toContain('ניגוד');
+      expect(texts).not.toContain('ויתור');
+      expect(texts).not.toContain('הכללה וצמצום');
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
 });

@@ -221,7 +221,9 @@
   "rule.spell.yod-cons-double",
   "rule.spell.yod-cons-single",
   "rule.spell.special",
-  "rule.spell.misc"
+  "rule.spell.misc",
+  "rule.punct.alla-emphasis-vs-contrast",
+  "rule.punct.comma-kmo-kegon"
  ],
  "idioms": [
   "idiom.001",
@@ -464,7 +466,23 @@
    "check.14",
    "check.15",
    "check.16",
-   "check.17"
+   "check.17",
+   "check.18",
+   "check.19",
+   "check.20",
+   "check.21",
+   "check.22",
+   "check.23",
+   "check.24",
+   "check.25",
+   "check.26",
+   "check.27",
+   "check.28",
+   "check.29",
+   "check.30",
+   "check.31",
+   "check.32",
+   "check.33"
   ],
   "paragraphTemplates": [
    "tmpl.opening",
