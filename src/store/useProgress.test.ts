@@ -124,3 +124,49 @@ describe('persist migration v2 → v3', () => {
     expect(s.profile.addressForm).toBe('m');
   });
 });
+
+describe('learn-first: seen rules', () => {
+  beforeEach(() => useProgress.getState().resetAll());
+  it('remembers the first time a rule card was seen', () => {
+    useProgress.getState().markRuleSeen('rule.a');
+    const first = useProgress.getState().seenRules['rule.a'];
+    expect(typeof first).toBe('number');
+    useProgress.getState().markRuleSeen('rule.a');
+    expect(useProgress.getState().seenRules['rule.a']).toBe(first);
+  });
+  it('is cleared by resetAll (sign-out)', () => {
+    useProgress.getState().markRuleSeen('rule.a');
+    useProgress.getState().resetAll();
+    expect(useProgress.getState().seenRules).toEqual({});
+  });
+});
+
+describe('diagnostic history', () => {
+  beforeEach(() => useProgress.getState().resetAll());
+  it('appends each diagnostic instead of overwriting, and keeps the latest as diagnostic', () => {
+    useProgress.getState().setDiagnostic({ idioms: 0.5 });
+    useProgress.getState().setDiagnostic({ idioms: 0.9 });
+    const s = useProgress.getState();
+    expect(s.diagnostics).toHaveLength(2);
+    expect(s.diagnostic?.scores.idioms).toBe(0.9);
+    expect(s.diagnostics[1]?.scores.idioms).toBe(0.9);
+  });
+  it('keeps at most 20 diagnostics', () => {
+    for (let i = 0; i < 25; i++) useProgress.getState().setDiagnostic({ idioms: i / 25 });
+    expect(useProgress.getState().diagnostics).toHaveLength(20);
+  });
+});
+
+describe('persist migration v5 → v6', () => {
+  it('adds seenRules and seeds diagnostics from the existing diagnostic', () => {
+    const d = { at: 5, scores: { idioms: 0.4 } };
+    const s = migrateProgress({ profile: { name: '', addressForm: 'm', onboarded: true }, settings: {}, xp: 9, diagnostic: d, mistakeWhy: {} }, 5);
+    expect(s.seenRules).toEqual({});
+    expect(s.diagnostics).toEqual([d]);
+    expect(s.xp).toBe(9);
+  });
+  it('starts an empty history when there was no diagnostic', () => {
+    const s = migrateProgress({ profile: { name: '', addressForm: 'm', onboarded: true }, settings: {}, diagnostic: null }, 5);
+    expect(s.diagnostics).toEqual([]);
+  });
+});

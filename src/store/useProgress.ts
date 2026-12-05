@@ -26,6 +26,11 @@ export interface SimRecord {
   itemIds: string[]; // conceptId — כדי שהסימולציה הבאה תהיה שונה
 }
 
+export interface DiagnosticRecord {
+  at: number;
+  scores: Partial<Record<Topic, number>>;
+}
+
 export interface Attempt {
   conceptId: string;
   topic: Topic;
@@ -63,7 +68,12 @@ interface State {
   streak: { current: number; best: number; lastDay: string | null };
   items: Record<string, ItemState>;
   attempts: Attempt[];
-  diagnostic: { at: number; scores: Partial<Record<Topic, number>> } | null;
+  /** מבחן המיפוי האחרון (תאימות לאחור — זהה לאחרון ב-diagnostics) */
+  diagnostic: DiagnosticRecord | null;
+  /** היסטוריית מבחני מיפוי (עד 20, מהישן לחדש) */
+  diagnostics: DiagnosticRecord[];
+  /** "קודם לומדים" — כרטיסי כללים שכבר הוצגו (ruleId → מתי לראשונה) */
+  seenRules: Record<string, number>;
   essays: Record<string, EssayDraft>;
   essayStats: { taskWords: number; outlines: number; written: number };
   /** היום שבו נכתב חיבור על זמן לאחרונה */
@@ -89,12 +99,16 @@ interface Actions {
   setMistakeWhy: (id: string, why: MistakeWhy | null) => void;
   setCombo: (n: number) => void;
   setDiagnostic: (scores: Partial<Record<Topic, number>>) => void;
+  /** כרטיס הכלל הוצג (נשמר המועד הראשון) */
+  markRuleSeen: (ruleId: string) => void;
   saveEssay: (d: EssayDraft) => void;
   bumpEssayStat: (k: keyof State['essayStats']) => void;
   setSprintBest: (n: number) => void;
   setMatchBest: (sec: number) => void;
   resetAll: () => void;
 }
+
+export const MAX_DIAGNOSTICS = 20;
 
 const initial: State = {
   profile: { name: '', addressForm: 'm', onboarded: false },
@@ -114,6 +128,8 @@ const initial: State = {
   items: {},
   attempts: [],
   diagnostic: null,
+  diagnostics: [],
+  seenRules: {},
   essays: {},
   essayStats: { taskWords: 0, outlines: 0, written: 0 },
   essayLastDay: null,
@@ -181,7 +197,13 @@ export const useProgress = create<State & Actions>()(
           (s.sims ?? []).some((x) => x.id === r.id) ? {} : { sims: [...(s.sims ?? []), r].slice(-50), ...touchDay(s, 0, 0, 0, `sim:${r.kind}`) },
         ),
       setCombo: (n) => set((s) => ({ bestCombo: Math.max(s.bestCombo, n) })),
-      setDiagnostic: (scores) => set({ diagnostic: { at: Date.now(), scores } }),
+      setDiagnostic: (scores) =>
+        set((s) => {
+          const rec = { at: Date.now(), scores };
+          return { diagnostic: rec, diagnostics: [...(s.diagnostics ?? []), rec].slice(-MAX_DIAGNOSTICS) };
+        }),
+      markRuleSeen: (ruleId) =>
+        set((s) => (s.seenRules?.[ruleId] ? {} : { seenRules: { ...(s.seenRules ?? {}), [ruleId]: Date.now() } })),
       saveEssay: (d) => set((s) => ({ essays: { ...s.essays, [d.promptId]: d } })),
       bumpEssayStat: (k) =>
         set((s) => ({
@@ -199,7 +221,7 @@ export const useProgress = create<State & Actions>()(
     }),
     {
       name: 'lashonplay-progress',
-      version: 5,
+      version: 6,
       migrate: (persisted, version) => migrateProgress(persisted, version),
     },
   ),
@@ -211,6 +233,7 @@ export const useProgress = create<State & Actions>()(
  * v3: תוכנית יומית — day.done, essayLastDay, settings.planMinutes.
  * v4: סימולציות — sims.
  * v5: "למה טעיתי?" — mistakeWhy.
+ * v6: "קודם לומדים" — seenRules; היסטוריית מיפוי — diagnostics.
  */
 export function migrateProgress(persisted: unknown, version: number): State {
   const s = persisted as State;
@@ -224,6 +247,10 @@ export function migrateProgress(persisted: unknown, version: number): State {
   }
   if (version < 4 && s) s.sims = s.sims ?? [];
   if (version < 5 && s) s.mistakeWhy = s.mistakeWhy ?? {};
+  if (version < 6 && s) {
+    s.seenRules = s.seenRules ?? {};
+    s.diagnostics = s.diagnostics ?? (s.diagnostic ? [s.diagnostic] : []);
+  }
   return s;
 }
 

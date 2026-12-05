@@ -61,6 +61,8 @@ function snapshot(): ProgressSnapshot {
     sims: s.sims,
     sprintBest: s.sprintBest,
     matchBest: s.matchBest,
+    seenRules: s.seenRules,
+    diagnostics: s.diagnostics,
   };
 }
 

@@ -31,6 +31,8 @@ function base(): ProgressSnapshot {
     sims: [],
     sprintBest: 0,
     matchBest: null,
+    seenRules: {},
+    diagnostics: [],
   };
 }
 
@@ -114,5 +116,31 @@ describe('mergeProgress (two devices)', () => {
     expect(m.xp).toBe(80);
     expect(m.items.a).toBeTruthy();
     expect(m.attempts).toEqual([]);
+  });
+
+  it('seenRules: union, keeping the earliest time per rule', () => {
+    const m = mergeProgress({ ...base(), seenRules: { a: 5, b: 9 } }, { ...base(), seenRules: { a: 3, c: 7 } });
+    expect(m.seenRules).toEqual({ a: 3, b: 9, c: 7 });
+  });
+
+  it('seenRules / diagnostics: an older server snapshot without them keeps the local ones', () => {
+    const d = { at: 4, scores: { idioms: 0.5 } };
+    const local = { ...base(), seenRules: { a: 1 }, diagnostics: [d], diagnostic: d };
+    const m = mergeProgress(local, { v: 1, xp: 0, diagnostic: null });
+    expect(m.seenRules).toEqual({ a: 1 });
+    expect(m.diagnostics).toEqual([d]);
+  });
+
+  it('diagnostics: union by time, ordered', () => {
+    const d = (at: number) => ({ at, scores: { idioms: at / 10 } });
+    const m = mergeProgress({ ...base(), diagnostics: [d(1), d(3)] }, { ...base(), diagnostics: [d(1), d(2)] });
+    expect(m.diagnostics.map((x) => x.at)).toEqual([1, 2, 3]);
+  });
+
+  it('diagnostics: a remote that has only the legacy single diagnostic still contributes it', () => {
+    const d = { at: 8, scores: { idioms: 0.7 } };
+    const m = mergeProgress(base(), { v: 1, diagnostic: d });
+    expect(m.diagnostics).toEqual([d]);
+    expect(m.diagnostic).toEqual(d);
   });
 });

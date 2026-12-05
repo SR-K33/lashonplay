@@ -20,10 +20,23 @@ export type ProgressSnapshot = { v: 1 } & Pick<
   | 'sims'
   | 'sprintBest'
   | 'matchBest'
+  | 'seenRules'
+  | 'diagnostics'
 >;
 
 const MAX_ATTEMPTS = 3000;
 const MAX_SIMS = 50;
+const MAX_DIAGNOSTICS = 20;
+
+/** union של מפות זמן — לכל מפתח נשמר המוקדם */
+function earlierByKey(a: Record<string, number>, b: Record<string, number> | undefined): Record<string, number> {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b ?? {})) {
+    const cur = out[k];
+    if (cur == null || v < cur) out[k] = v;
+  }
+  return out;
+}
 
 function laterDay(a: string | null | undefined, b: string | null | undefined): string | null {
   if (!a) return b ?? null;
@@ -82,6 +95,17 @@ export function mergeProgress(local: ProgressSnapshot, remote: Partial<ProgressS
   const diagnostic =
     !r.diagnostic ? local.diagnostic : !local.diagnostic || r.diagnostic.at > local.diagnostic.at ? r.diagnostic : local.diagnostic;
 
+  // snapshot ישן מהשרת (לפני v6) מחזיק רק diagnostic יחיד — גם הוא נכנס להיסטוריה
+  const withLegacy = (list: ProgressSnapshot['diagnostics'] | undefined, one: ProgressSnapshot['diagnostic'] | undefined) =>
+    list && list.length ? list : one ? [one] : [];
+  const diagnostics = unionBy(
+    withLegacy(local.diagnostics, local.diagnostic),
+    withLegacy(r.diagnostics, r.diagnostic),
+    (x) => String(x.at),
+    (x) => x.at,
+    MAX_DIAGNOSTICS,
+  );
+
   const matchBest =
     local.matchBest == null ? (r.matchBest ?? null) : r.matchBest == null ? local.matchBest : Math.min(local.matchBest, r.matchBest);
 
@@ -110,5 +134,7 @@ export function mergeProgress(local: ProgressSnapshot, remote: Partial<ProgressS
     sims: unionBy(local.sims ?? [], r.sims, (x) => x.id, (x) => x.at, MAX_SIMS),
     sprintBest: Math.max(local.sprintBest, r.sprintBest ?? 0),
     matchBest,
+    seenRules: earlierByKey(local.seenRules ?? {}, r.seenRules),
+    diagnostics,
   };
 }
