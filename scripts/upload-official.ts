@@ -1,0 +1,96 @@
+/**
+ * upload-official — מעלה את השאלון הרשמי מ-content/private/official-sample-2026.json לטבלה official_items (§6א).
+ * הרצה: npx tsx scripts/upload-official.ts --dry-run   (בודק ומדפיס בלבד; לא צריך מפתח ולא פונה לשרת)
+ *        npx tsx scripts/upload-official.ts            (דורש SUPABASE_SERVICE_ROLE_KEY ב-.env.local — רק באישור המשתמש!)
+ * שאלה  → { id, kind:'question',     payload: השאלה; explanation רק אם אין לו explanationBatch או שהוא אושר }
+ * נושא  → { id, kind:'essay_prompt', payload: הנושא }
+ * מפתח service_role נקרא רק כאן (צד שרת) ולעולם לא נכנס לקוד הלקוח.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createClient } from '@supabase/supabase-js';
+import { EssayPrompt, Question } from '../src/content/schema';
+
+const REPO = join(import.meta.dirname, '..');
+const DRY = process.argv.includes('--dry-run');
+const PACK = join(REPO, 'content', 'private', 'official-sample-2026.json');
+
+const envPath = join(REPO, '.env.local');
+const fileEnv: Record<string, string> = existsSync(envPath)
+  ? Object.fromEntries(
+      readFileSync(envPath, 'utf8')
+        .split(/\r?\n/)
+        .filter((l) => l.includes('=') && !l.trimStart().startsWith('#'))
+        .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim().replace(/^"(.*)"$/, '$1')]),
+    )
+  : {};
+const env = (k: string) => process.env[k] ?? fileEnv[k];
+
+if (!existsSync(PACK)) {
+  console.error(`✖ הקובץ הפרטי חסר: ${PACK}`);
+  process.exit(1);
+}
+type O = Record<string, unknown>;
+const pack = JSON.parse(readFileSync(PACK, 'utf8').replace(/^﻿/, '')) as { questions?: O[]; essayPrompts?: O[] };
+
+interface Row {
+  id: string;
+  kind: 'question' | 'essay_prompt';
+  payload: O;
+  updated_at: string;
+}
+const now = new Date().toISOString();
+const rows: Row[] = [];
+const problems: string[] = [];
+let withExplanation = 0;
+let heldExplanation = 0;
+
+for (const raw of pack.questions ?? []) {
+  const { explanationBatch, explanationVerification, ...q } = raw;
+  const approved = !explanationBatch || (explanationVerification as O | undefined)?.status === 'verified';
+  if (q.explanation && !approved) {
+    delete q.explanation;
+    heldExplanation++;
+  }
+  if (q.explanation) withExplanation++;
+  // אותה העשרה שהלקוח עושה בטעינה — כדי לוודא שהשאלה תעבור שם
+  const check = Question.safeParse({ ...q, origin: 'official', source: { tier: 'official', name: 'official' }, verification: { status: 'verified' } });
+  if (!check.success) {
+    problems.push(`שאלה ${String(q.id)} לא עוברת סכמה — דילוג`);
+    continue;
+  }
+  rows.push({ id: String(q.id), kind: 'question', payload: q, updated_at: now });
+}
+for (const p of pack.essayPrompts ?? []) {
+  const check = EssayPrompt.safeParse({ ...p, source: { tier: 'official', name: 'official' }, verification: { status: 'verified' } });
+  if (!check.success) {
+    problems.push(`נושא ${String(p.id)} לא עובר סכמה — דילוג`);
+    continue;
+  }
+  rows.push({ id: String(p.id), kind: 'essay_prompt', payload: p, updated_at: now });
+}
+
+const nQ = rows.filter((r) => r.kind === 'question').length;
+const nE = rows.filter((r) => r.kind === 'essay_prompt').length;
+for (const r of rows) console.log(`  ${r.kind === 'question' ? 'שאלה' : 'נושא'}  ${r.id}${r.payload.explanation ? '  (+הסבר)' : ''}`);
+console.log(`\n${nQ} שאלות + ${nE} נושאי חיבור · הסברים: ${withExplanation} נכללים, ${heldExplanation} מוחזקים (טרם אושרו)`);
+for (const p of problems) console.log('⚠ ' + p);
+
+if (DRY) {
+  console.log('✔ dry-run — לא נשלח דבר לשרת');
+  process.exit(problems.length ? 1 : 0);
+}
+
+const url = env('SUPABASE_URL') ?? env('VITE_SUPABASE_URL');
+const key = env('SUPABASE_SERVICE_ROLE_KEY');
+if (!url || !key) {
+  console.error('✖ חסרים SUPABASE_SERVICE_ROLE_KEY ו/או כתובת Supabase ב-.env.local');
+  process.exit(1);
+}
+const admin = createClient(url, key, { auth: { persistSession: false } });
+const { error } = await admin.from('official_items').upsert(rows, { onConflict: 'id' });
+if (error) {
+  console.error(`✖ ההעלאה נכשלה: ${error.message}`);
+  process.exit(1);
+}
+console.log(`✔ הועלו ${rows.length} פריטים ל-official_items`);
