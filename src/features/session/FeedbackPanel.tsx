@@ -88,7 +88,7 @@ export function FeedbackPanel({
       aria-live="assertive"
     >
       {/* התוכן נגלל; כפתור ההמשך מחוץ לאזור הגלילה — כך הפוקוס עליו לא מגלגל את התוצאה החוצה */}
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-y-auto [overflow-wrap:anywhere]">
       <div className="mx-auto max-w-2xl px-4 pb-1 pt-3">
         {/* שורת התוצאה */}
         <div className="flex items-center justify-between gap-3">

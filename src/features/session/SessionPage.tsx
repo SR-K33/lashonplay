@@ -340,7 +340,7 @@ export function SessionPage() {
             </span>
             {item.official && <span className="rounded-full bg-ink px-2.5 py-0.5 font-semibold text-bg">שאלון רשמי</span>}
             {item.key.includes(':retry') && <span className="rounded-full bg-wrong-soft px-2.5 py-0.5 font-semibold text-wrong">ניסיון חוזר</span>}
-            {item.key.endsWith(':sibling') && <span className="rounded-full bg-wrong-soft px-2.5 py-0.5 font-semibold text-wrong">{he.learn.siblingRetry}</span>}
+            {item.key.endsWith(':sibling') && <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] px-2.5 py-0.5 font-semibold text-primary">{he.learn.siblingRetry}</span>}
           </div>
           <h1 className="mt-3 font-display text-[1.3rem] font-bold leading-snug">{item.prompt}</h1>
 

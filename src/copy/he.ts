@@ -21,6 +21,7 @@ export const he = {
     hideRules: 'הסתרת הכללים',
     practiceNow: 'לתרגל עכשיו',
     otherRules: 'כללים נוספים',
+    link: 'לקישור',
     siblingRetry: 'שאלה נוספת על אותו כלל',
     officialToggle: 'לכלול את השאלון הרשמי',
   },

@@ -4,7 +4,7 @@ import { socialEnabled } from '@/social/api';
 import { signOutAndClear, useSocial } from '@/social/useSocial';
 import clsx from 'clsx';
 import { Monitor, Moon, Sun } from 'lucide-react';
-import { contentVersion, hasOfficialPack } from '@/content';
+import { contentVersion, useHasOfficialPack } from '@/content';
 import { VerificationSummary } from '@/components/VerificationSummary';
 import { TOPICS, TOPIC_ORDER } from '@/content/topics';
 import { LEVEL_TITLES } from '@/copy/he';
@@ -20,6 +20,7 @@ import { MasteryBar, MasteryLegend } from '@/components/Mastery';
 export function ProgressPage() {
   const g = useG();
   const s = useProgress();
+  const hasOfficialPack = useHasOfficialPack();
   const progress = useMemo(() => TOPIC_ORDER.map((t) => topicProgress(t, s.items, s.attempts, s.essayStats)), [s.items, s.attempts, s.essayStats]);
   const ready = readiness(progress);
   const essay = useMemo(() => essayActivity(s.essayStats, s.items), [s.essayStats, s.items]);
@@ -159,7 +160,7 @@ export function ProgressPage() {
         <Toggle label="בחירת רמת ביטחון לפני כל תשובה" on={s.settings.confidenceRequired} onChange={(v) => s.setSettings({ confidenceRequired: v })} />
         <Toggle label="צלילים (תשובה נכונה/שגויה, משחק חי)" on={s.settings.sound} onChange={(v) => s.setSettings({ sound: v })} />
         <Toggle label="להציג גם תוכן שטרם אומת סופית (עם תג אזהרה)" on={s.settings.showUnverified} onChange={(v) => s.setSettings({ showUnverified: v })} />
-        {hasOfficialPack() && <Toggle label={he.learn.officialToggle} on={s.settings.includeOfficial} onChange={(v) => s.setSettings({ includeOfficial: v })} />}
+        {hasOfficialPack && <Toggle label={he.learn.officialToggle} on={s.settings.includeOfficial} onChange={(v) => s.setSettings({ includeOfficial: v })} />}
       </div>
 
       <SectionTitle>חשבון</SectionTitle>

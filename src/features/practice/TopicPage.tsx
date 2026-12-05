@@ -10,6 +10,7 @@ import { isVisible } from '@/engine/session';
 import { masteryOf } from '@/engine/srs';
 import { topicProgress } from '@/engine/progress';
 import { he } from '@/copy/he';
+import { useG } from '@/lib/gender';
 import { RuleCard } from './RuleCard';
 import { Button, ProgressBar, SectionTitle, TopicIcon } from '@/components/ui';
 import { MasteryBar } from '@/components/Mastery';
@@ -18,6 +19,7 @@ export function TopicPage() {
   const { topic: raw } = useParams();
   const parsed = Topic.safeParse(raw);
   const nav = useNavigate();
+  const g = useG();
   const items = useProgress((s) => s.items);
   const attempts = useProgress((s) => s.attempts);
   const essayStats = useProgress((s) => s.essayStats);
@@ -67,7 +69,7 @@ export function TopicPage() {
         <div className="p-5">
           <div className="flex justify-between text-[0.9rem] text-muted">
             <span>
-              שולט ב-<bdi>{prog.mastered}</bdi> מתוך <bdi>{prog.total}</bdi>
+              {g(he.plan2.masters)}<bdi>{prog.mastered}</bdi> מתוך <bdi>{prog.total}</bdi>
             </span>
             {prog.accuracy != null && <span>דיוק אחרון {Math.round(prog.accuracy * 100)}%</span>}
           </div>
