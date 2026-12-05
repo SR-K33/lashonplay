@@ -61,6 +61,9 @@ export function SimPage() {
   const nav = useNavigate();
   const [params] = useSearchParams();
   const kind: SimKind = params.get('kind') === 'full' ? 'full' : 'a';
+  // ?timer= — בחירה מראש של לחץ הזמן (מהתוכנית בשבוע האחרון); אפשר לשנות במסך
+  const timerParam = params.get('timer');
+  const presetTimer = timerParam && Object.hasOwn(SIM_TIMER_MINUTES, timerParam) ? (timerParam as SimTimer) : null;
   const sims = useProgress((s) => s.sims) ?? NO_SIMS;
   const [draft, setDraft] = useState<SimDraft | null>(() => {
     const d = loadDraft();
@@ -138,7 +141,7 @@ export function SimPage() {
     const previous = sims.filter((s) => s.id !== result.record.id).at(-1) ?? null;
     return <SimResult record={result.record} items={result.draft.items} answers={result.draft.answers} correct={result.correct} essay={result.draft.essay} timeUp={result.timeUp} previous={previous} />;
   }
-  if (!draft) return <SimSetup kind={kind} pastCount={sims.length} otherDraft={otherDraft} onStart={start} onClose={() => nav(-1)} />;
+  if (!draft) return <SimSetup kind={kind} preset={presetTimer} pastCount={sims.length} otherDraft={otherDraft} onStart={start} onClose={() => nav(-1)} />;
   return <SimRunner draft={draft} setDraft={setDraft} onFinish={finalize} onClose={() => nav('/')} />;
 }
 
@@ -152,12 +155,14 @@ const TIMER_TEXT: Record<SimTimer, { title: string; sub: string }> = {
 
 function SimSetup({
   kind,
+  preset,
   pastCount,
   otherDraft,
   onStart,
   onClose,
 }: {
   kind: SimKind;
+  preset: SimTimer | null;
   pastCount: number;
   otherDraft: SimDraft | null;
   onStart: (t: SimTimer) => void;
@@ -165,7 +170,7 @@ function SimSetup({
 }) {
   const g = useG();
   const suggested = suggestedTimer(pastCount);
-  const [timer, setTimer] = useState<SimTimer>(suggested);
+  const [timer, setTimer] = useState<SimTimer>(preset ?? suggested);
   return (
     <div className="mx-auto min-h-dvh max-w-xl px-4 pb-10">
       <header className="flex h-14 items-center">

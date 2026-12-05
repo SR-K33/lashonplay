@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Topic, Verification } from '@/content/schema';
 import type { ItemState } from './srs';
-import { buildDailyPlan, ESSAY_EVERY_DAYS, isEssayDay, newIdiomQuota, weakestSubtopic, type SubtopicQuestion } from './dailyPlan';
+import { buildDailyPlan, ESSAY_EVERY_DAYS, finalWeekDay, finalWeekDays, isEssayDay, newIdiomQuota, weakestSubtopic, type SubtopicQuestion } from './dailyPlan';
+import { SIM_TIMER_MINUTES } from './sim';
 
 const ok: Verification = { status: 'source_verified' };
 const pending: Verification = { status: 'needs_review' };
@@ -30,6 +31,7 @@ const base = {
   weak,
   lastEssayDay: '2026-11-30' as string | null,
   today: '2026-12-01',
+  examDate: '2026-12-13',
   doneToday: [] as string[],
 };
 const essayDay = { ...base, lastEssayDay: '2026-11-29' };
@@ -159,5 +161,91 @@ describe('buildDailyPlan', () => {
   it('a full essay also counts for the outline step', () => {
     const p = buildDailyPlan({ ...essayDay, minutes: 10, doneToday: ['essay:written'] });
     expect(p.steps.find((s) => s.id === 'essay')?.done).toBe(true);
+  });
+});
+
+describe('finalWeekDay', () => {
+  const exam = '2026-12-13';
+  it('is null more than a week before the exam and after it', () => {
+    expect(finalWeekDay('2026-12-05', exam)).toBeNull();
+    expect(finalWeekDay('2026-12-14', exam)).toBeNull();
+  });
+  it('maps the special days by their offset from the exam date', () => {
+    expect(finalWeekDay('2026-12-06', exam)).toEqual({ daysLeft: 7, special: null });
+    expect(finalWeekDay('2026-12-08', exam)).toEqual({ daysLeft: 5, special: 'simA' });
+    expect(finalWeekDay('2026-12-09', exam)).toEqual({ daysLeft: 4, special: null });
+    expect(finalWeekDay('2026-12-10', exam)).toEqual({ daysLeft: 3, special: 'simFull' });
+    expect(finalWeekDay('2026-12-11', exam)).toEqual({ daysLeft: 2, special: 'simShort' });
+    expect(finalWeekDay('2026-12-12', exam)).toEqual({ daysLeft: 1, special: 'reviewOnly' });
+    expect(finalWeekDay('2026-12-13', exam)).toEqual({ daysLeft: 0, special: 'examDay' });
+  });
+  it('follows the exam date it is given (no hard-coded dates)', () => {
+    expect(finalWeekDay('2027-01-05', '2027-01-10')?.special).toBe('simA');
+  });
+  it('lists the 8 days of the final week, ending on the exam', () => {
+    const days = finalWeekDays(exam);
+    expect(days.map((d) => d.date)).toEqual(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13']);
+    expect(days.map((d) => d.special)).toEqual([null, null, 'simA', null, 'simFull', 'simShort', 'reviewOnly', 'examDay']);
+  });
+});
+
+describe('buildDailyPlan — the final week', () => {
+  const on = (today: string, extra: Partial<Parameters<typeof buildDailyPlan>[0]> = {}) => buildDailyPlan({ ...base, today, daysLeft: 0, ...extra });
+  const ids = (p: ReturnType<typeof buildDailyPlan>) => p.steps.map((s) => s.id);
+  const totalNew = (p: ReturnType<typeof buildDailyPlan>) => p.steps.reduce((n, s) => n + (s.newIdioms ?? 0), 0);
+
+  it('a regular day has no special step', () => {
+    const p = buildDailyPlan(base);
+    expect(p.special).toBeNull();
+    expect(p.minimumSteps).toBe(2);
+    expect(ids(p)).not.toContain('sim');
+  });
+  it('8.12: a part A simulation first — it alone is the minimum', () => {
+    const p = on('2026-12-08', { daysLeft: 5 });
+    expect(p.special).toBe('simA');
+    expect(p.steps[0]).toMatchObject({ id: 'sim', simKind: 'a', to: '/sim?kind=a', done: false });
+    expect(p.minimumSteps).toBe(1);
+    expect(p.steps.length).toBeGreaterThan(1);
+    expect(on('2026-12-08', { daysLeft: 5, doneToday: ['sim:a'] }).minimumDone).toBe(true);
+    expect(on('2026-12-08', { daysLeft: 5, doneToday: ['sim:full'] }).minimumDone).toBe(false);
+  });
+  it('10.12: a full simulation (it has an essay, so no other essay step)', () => {
+    const p = on('2026-12-10', { daysLeft: 3, lastEssayDay: null });
+    expect(p.special).toBe('simFull');
+    expect(p.steps[0]).toMatchObject({ id: 'sim', simKind: 'full', to: '/sim?kind=full' });
+    expect(ids(p).filter((id) => id === 'essay')).toEqual([]);
+    expect(on('2026-12-10', { daysLeft: 3, doneToday: ['sim:full'] }).minimumDone).toBe(true);
+  });
+  it('11.12: a part A simulation with the shortest existing timer', () => {
+    const p = on('2026-12-11', { daysLeft: 2 });
+    expect(p.special).toBe('simShort');
+    const shortest = Object.entries(SIM_TIMER_MINUTES)
+      .filter(([, m]) => m != null)
+      .sort((a, b) => (a[1] ?? 0) - (b[1] ?? 0))[0]?.[0];
+    expect(p.steps[0]).toMatchObject({ id: 'sim', simKind: 'a', to: `/sim?kind=a&timer=${shortest}` });
+    expect(on('2026-12-11', { daysLeft: 2, doneToday: ['sim:a'] }).minimumDone).toBe(true);
+  });
+  it('12.12: review only — the review sheet and the mistakes, 0 new idioms', () => {
+    const p = on('2026-12-12', { daysLeft: 1, newLeft: 100, minutes: 40, lastEssayDay: null });
+    expect(p.special).toBe('reviewOnly');
+    expect(ids(p)).toEqual(['review', 'mistakes']);
+    expect(p.steps[0]?.to).toBe('/review');
+    expect(p.steps[1]?.to).toBe('/mistakes');
+    expect(totalNew(p)).toBe(0);
+    expect(p.essayDay).toBe(false);
+    expect(p.minimumSteps).toBe(1);
+    expect(on('2026-12-12', { daysLeft: 1, doneToday: ['review'] }).minimumDone).toBe(true);
+    expect(on('2026-12-12', { daysLeft: 1, doneToday: ['review', 'session:mistakes'] }).allDone).toBe(true);
+  });
+  it('13.12: exam day — one activity only', () => {
+    const p = on('2026-12-13', { newLeft: 100, minutes: 40 });
+    expect(p.special).toBe('examDay');
+    expect(ids(p)).toEqual(['review']);
+    expect(totalNew(p)).toBe(0);
+  });
+  it('5.12: not the final week yet — the regular plan', () => {
+    const p = on('2026-12-05', { daysLeft: 8 });
+    expect(p.special).toBeNull();
+    expect(ids(p)[0]).toBe('idioms');
   });
 });

@@ -6,8 +6,11 @@ import clsx from 'clsx';
 import { blueprint } from '@/content';
 import { TOPICS, TOPIC_ORDER } from '@/content/topics';
 import { daysBetween } from '@/lib/date';
-import { useToday } from '@/lib/useToday';
 import { TodayPlan } from './TodayPlan';
+import { FinalWeek } from './FinalWeek';
+import { ExamDayCard } from './ExamDayCard';
+import { useHomeToday } from './useHomeToday';
+import { finalWeekDay } from '@/engine/dailyPlan';
 import { StandingCard } from './StandingCard';
 import { EssayActivityLine } from './EssayActivityLine';
 import { useG } from '@/lib/gender';
@@ -29,11 +32,20 @@ export function HomePage() {
   const attempts = useProgress((s) => s.attempts);
   const essayStats = useProgress((s) => s.essayStats);
   const diagnostic = useProgress((s) => s.diagnostic);
+  const day = useProgress((s) => s.day);
+  const markDone = useProgress((s) => s.markDone);
 
   const progress = useMemo(() => TOPIC_ORDER.map((t) => topicProgress(t, items, attempts, essayStats)), [items, attempts, essayStats]);
   const ready = readiness(progress);
   const essay = useMemo(() => essayActivity(essayStats, items), [essayStats, items]);
-  const left = daysBetween(useToday(), blueprint.examDate);
+  const today = useHomeToday();
+  const left = daysBetween(today, blueprint.examDate);
+  // השבוע האחרון (null עד 7 ימים לפני המבחן)
+  const week = finalWeekDay(today, blueprint.examDate);
+  const examToday = week?.special === 'examDay';
+  // ביום שלפני המבחן וביום המבחן התוכנית עצמה מובילה לדף החזרה
+  const reviewLed = examToday || week?.special === 'reviewOnly';
+  const doneToday = day.key === today ? (day.done ?? []) : [];
   const mistakes = mistakeIds(items).length;
   // מה שדף החזרה מציג בפועל (בלי מילות קישור / פריטים שאינם בו) — כדי שהמספר יתאים לדף
   const reviewItems = useMemo(() => reviewCount(items), [items]);
@@ -84,23 +96,30 @@ export function HomePage() {
             </Ring>
           </div>
         </div>
-        <div className="relative mt-5">
-          <Button variant="marker" className="w-full" onClick={() => nav('/session?mode=continue')}>
-            {g(['המשך לתרגל', 'המשיכי לתרגל', 'המשיכו לתרגל'])}
-            <ArrowLeft size={20} />
-          </Button>
-          <p className="mt-2 text-center text-[0.85rem] opacity-75">
-            {dueIdioms > 0 ? `${dueIdioms} ניבים לחזרה · ` : ''}
-            {mistakes > 0 ? `${mistakes} טעויות לתיקון · ` : ''}~5 דקות
-          </p>
-        </div>
+        {/* ביום המבחן — פעילות אחת בלבד (כרטיס יום המבחן), בלי "המשך לתרגל" */}
+        {!examToday && (
+          <div className="relative mt-5">
+            <Button variant="marker" className="w-full" onClick={() => nav('/session?mode=continue')}>
+              {g(['המשך לתרגל', 'המשיכי לתרגל', 'המשיכו לתרגל'])}
+              <ArrowLeft size={20} />
+            </Button>
+            <p className="mt-2 text-center text-[0.85rem] opacity-75">
+              {dueIdioms > 0 ? `${dueIdioms} ניבים לחזרה · ` : ''}
+              {mistakes > 0 ? `${mistakes} טעויות לתיקון · ` : ''}~5 דקות
+            </p>
+          </div>
+        )}
       </motion.section>
 
       {/* שלושת הימים האחרונים — דף החזרה בראש */}
-      {left >= 0 && left <= 3 && <ReviewLink prominent count={reviewItems} />}
+      {left >= 0 && left <= 3 && !reviewLed && <ReviewLink prominent count={reviewItems} />}
 
-      {/* התוכנית של היום — מחליפה את יעד ה-XP */}
-      <TodayPlan />
+      {/* השבוע האחרון: הימים עד המבחן והסימולציות */}
+      {week && !examToday && <FinalWeek today={today} examDate={blueprint.examDate} doneToday={doneToday} />}
+
+      {/* התוכנית של היום — מחליפה את יעד ה-XP; ביום המבחן — כרטיס יום המבחן בלבד */}
+      {examToday ? <ExamDayCard examToday onReview={() => markDone('review')} /> : <TodayPlan />}
+      {week && !examToday && <ExamDayCard examToday={false} onReview={() => markDone('review')} />}
 
       {/* איפה אני עומד — ציון צפוי מסימולציות, לא מ-XP */}
       <StandingCard />
