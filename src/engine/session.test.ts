@@ -21,6 +21,8 @@ vi.mock('@content/exams/biu-hebrew-l1/generated/bundle.json', async (importOrigi
   find('shib.orig.connectives.003').retired = true;
   find('rule.spell.misc').retired = true;
   find('shib.orig.conditionals.005').verification.status = 'needs_review';
+  // אחיות נוספות על rule.shib.ilu שאושרו ב-B2 — בפיקסצ'ר הן "טרם אומתו", כדי שבלי "להציג גם מה שטרם אומת" לא תהיה אחות
+  for (const id of ['shib.orig.conditionals.006', 'shib.orig.conditionals.007']) find(id).verification.status = 'needs_review';
   const check = b.essay.selfCheck[0];
   if (!check) throw new Error('fixture: no selfCheck item');
   check.retired = true;
