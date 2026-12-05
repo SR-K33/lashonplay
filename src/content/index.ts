@@ -60,7 +60,12 @@ export const blueprint = bundle.blueprint;
 export const idioms: Idiom[] = bundle.idioms;
 export const officialIdioms = idioms.filter((i) => i.officialNo != null);
 export const idiomById = new Map(idioms.map((i) => [i.id, i]));
-export const essayBank = bundle.essay;
+
+/** פריט שהוצא משימוש נשאר בבאנדל (מזהים יציבים ל-SRS ולהערות עמיתים) אבל לא מוגש */
+const active = <T extends { retired?: boolean }>(xs: T[]): T[] => xs.filter((x) => !x.retired);
+
+/** בנק החיבור — בלי פריטי בדיקה עצמית שהוצאו משימוש (מרוכז כאן, כדי שהצרכנים לא יצטרכו לסנן) */
+export const essayBank = { ...bundle.essay, selfCheck: active(bundle.essay.selfCheck) };
 
 const banks = new Map<Topic, TopicBank>();
 for (const b of bundle.banks) {
@@ -85,9 +90,6 @@ export const officialEssayPrompts: EssayPromptT[] = Object.values(privateModules
   }),
 );
 export const hasOfficialPack = officialQuestions.length > 0;
-
-/** פריט שהוצא משימוש נשאר בבאנדל (מזהים יציבים ל-SRS) אבל לא מוגש */
-const active = <T extends { retired?: boolean }>(xs: T[]): T[] => xs.filter((x) => !x.retired);
 
 export function rulesFor(topic: Topic): Rule[] {
   return active(banks.get(topic)?.rules ?? []);

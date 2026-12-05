@@ -1,13 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
-import { questionsFor, rulesFor, ruleById } from '@/content';
+import { essayBank, questionsFor, rulesFor, ruleById } from '@/content';
 import { seeded } from './random';
 import { buildSession, MIXED_IDIOM_SHARE, questionToItem, ruleToTeach, siblingFor, type BuildCtx } from './session';
 import type { PracticeItem } from './types';
 
 type RawItem = { id: string; retired?: boolean; verification: { status: string } };
-type RawBundle = { banks: { topic: string; rules: RawItem[]; questions: RawItem[] }[] };
+type RawBundle = { banks: { topic: string; rules: RawItem[]; questions: RawItem[] }[]; essay: { selfCheck: { id: string; retired?: boolean }[] } };
 
 // באנדל אמיתי עם כמה שינויים לבדיקה: פריטים שהוצאו משימוש ופריט שטרם אומת
+const fx = vi.hoisted(() => ({ retiredCheckId: '' }));
 vi.mock('@content/exams/biu-hebrew-l1/generated/bundle.json', async (importOriginal) => {
   const mod = await importOriginal<{ default: RawBundle }>();
   const b = structuredClone(mod.default);
@@ -20,6 +21,10 @@ vi.mock('@content/exams/biu-hebrew-l1/generated/bundle.json', async (importOrigi
   find('shib.orig.connectives.003').retired = true;
   find('rule.spell.misc').retired = true;
   find('shib.orig.conditionals.005').verification.status = 'needs_review';
+  const check = b.essay.selfCheck[0];
+  if (!check) throw new Error('fixture: no selfCheck item');
+  check.retired = true;
+  fx.retiredCheckId = check.id;
   return { default: b };
 });
 
@@ -38,6 +43,11 @@ describe('retired items', () => {
     const ids = questionsFor('shibbushim').map((q) => q.id);
     expect(ids).toContain('shib.orig.connectives.002');
     expect(ids).not.toContain('shib.orig.connectives.003');
+  });
+  it('essayBank.selfCheck never includes a retired self-check item', () => {
+    expect(fx.retiredCheckId).not.toBe('');
+    expect(essayBank.selfCheck.length).toBeGreaterThan(0);
+    expect(essayBank.selfCheck.map((c) => c.id)).not.toContain(fx.retiredCheckId);
   });
   it('rulesFor never returns a retired rule', () => {
     const ids = rulesFor('spelling').map((r) => r.id);
