@@ -123,7 +123,7 @@ if (existsSync(essayPath)) {
     const cards = new Map(arr(o.cards).map((c) => [s(c.id), c]));
     entries.push({
       group: 'חיבור — תרגילי שלד', id: s(o.id), title: `לנושא ${s(o.promptId)}`,
-      body: [...arr<string>(o.correctOrder).map((id, i) => `  ${i + 1}. [${s(cards.get(id)?.role)}] ${s(cards.get(id)?.text)}`), ...sourceLines(o)],
+      body: [...arr<string>(o.correctOrder).map((id, i) => `  ${i + 1}. [${s(cards.get(id)?.role)}] ${s(cards.get(id)?.text)}${cards.get(id)?.reason ? ` — _${s(cards.get(id)?.reason)}_` : ''}`), ...sourceLines(o)],
     });
   }
   for (const l of arr(e.lessons).filter(inBatch)) {
