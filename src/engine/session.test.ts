@@ -77,7 +77,10 @@ describe('siblingFor (retry with another question on the same rule)', () => {
   it('respects the "show unverified" setting', () => {
     const a = itemFor('shib.orig.conditionals.004');
     expect(siblingFor(a, [a], ctx({ showUnverified: false }))).toBeNull();
-    expect(siblingFor(a, [a], ctx({ showUnverified: true }))?.conceptId).toBe('shib.orig.conditionals.005');
+    // עם "להציג גם מה שטרם אומת" — שאלה אחות שטרם אומתה (005 בפיקסצ'ר; בבאנדל עם pending יש עוד כאלה)
+    const s = siblingFor(a, [a], ctx({ showUnverified: true }));
+    expect(s?.ruleId).toBe('rule.shib.ilu');
+    expect(s?.verification.status).toBe('needs_review');
   });
   it('returns null for an item without a rule', () => {
     const a = { ...itemFor('shib.orig.conditionals.001'), ruleId: null };
