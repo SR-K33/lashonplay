@@ -43,3 +43,25 @@ export function countWords(text: string): number {
   const t = text.trim();
   return t ? t.split(/\s+/).length : 0;
 }
+
+/** ארבעת תחומי הבדיקה (דף העריכה): תוכן, מבנה, מבע, תקינות */
+export type CheckDomain = 'content' | 'structure' | 'expression' | 'correctness';
+export const DOMAIN_ORDER: readonly CheckDomain[] = ['content', 'structure', 'expression', 'correctness'];
+
+const CATEGORY_DOMAIN: Record<'structure' | 'content' | 'language', CheckDomain> = {
+  structure: 'structure',
+  content: 'content',
+  language: 'correctness',
+};
+
+/** התחום של סעיף בדיקה; סעיף ישן בלי domain — לפי הקטגוריה הישנה */
+export function checkDomain(c: { domain?: CheckDomain; category: 'structure' | 'content' | 'language' }): CheckDomain {
+  return c.domain ?? CATEGORY_DOMAIN[c.category];
+}
+
+/** קיבוץ סעיפים לפי תחום, בסדר הקבוע; תחום ריק לא מוחזר. המזהים לא משתנים */
+export function groupByDomain<T extends { domain?: CheckDomain; category: 'structure' | 'content' | 'language' }>(
+  items: readonly T[],
+): { domain: CheckDomain; items: T[] }[] {
+  return DOMAIN_ORDER.map((domain) => ({ domain, items: items.filter((i) => checkDomain(i) === domain) })).filter((g) => g.items.length > 0);
+}

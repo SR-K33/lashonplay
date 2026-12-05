@@ -170,3 +170,16 @@ describe('persist migration v5 → v6', () => {
     expect(s.diagnostics).toEqual([]);
   });
 });
+
+describe('essay drafts', () => {
+  beforeEach(() => useProgress.getState().resetAll());
+
+  it('keeps the optional outline and chosen goals with the draft; old drafts without them still load', () => {
+    useProgress.getState().saveEssay({ promptId: 'p1', text: 'טקסט', seconds: 0, checks: [], updatedAt: 1, outline: 'פתיחה — ...', goals: ['check.05', 'check.08'] });
+    useProgress.getState().saveEssay({ promptId: 'p2', text: 'ישן', seconds: 3, checks: ['check.01'], updatedAt: 2 });
+    const { essays } = useProgress.getState();
+    expect(essays.p1).toMatchObject({ outline: 'פתיחה — ...', goals: ['check.05', 'check.08'] });
+    expect(essays.p2?.outline).toBeUndefined();
+    expect(essays.p2?.goals).toBeUndefined();
+  });
+});

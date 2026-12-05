@@ -45,6 +45,10 @@ export interface EssayDraft {
   seconds: number;
   checks: string[];
   updatedAt: number;
+  /** ראשי פרקים (רשות) — נשמרים עם הטיוטה */
+  outline?: string;
+  /** 2–3 יעדים מרשימת הבדיקה שנבחרו לפני הכתיבה (מזהי selfCheck) */
+  goals?: string[];
 }
 
 export interface Settings {
