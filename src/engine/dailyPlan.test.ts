@@ -123,13 +123,20 @@ describe('buildDailyPlan', () => {
     expect(buildDailyPlan({ ...essayDay, minutes: 10, doneToday: ['session:continue'] }).minimumDone).toBe(false);
     expect(buildDailyPlan({ ...essayDay, minutes: 10, doneToday: ['session:continue', 'essay:outlines'] }).minimumDone).toBe(true);
   });
-  it('on an essay day with 20/40 minutes: idioms + a timed essay are the minimum', () => {
+  it('on an essay day with 20 minutes: idioms + an outline are the minimum (a full essay does not fit)', () => {
     const p20 = buildDailyPlan({ ...essayDay, minutes: 20 });
     expect(ids(p20)).toEqual(['idioms', 'essay', 'mixed']);
-    expect(p20.steps[1]).toMatchObject({ essayKind: 'write', to: '/essay/write' });
-    expect(ids(buildDailyPlan({ ...essayDay, minutes: 40 }))).toEqual(['idioms', 'essay', 'mixed', 'weak']);
+    expect(p20.steps[1]).toMatchObject({ essayKind: 'outline', to: '/essay/outline' });
     expect(buildDailyPlan({ ...essayDay, doneToday: ['cards', 'session:continue'] }).minimumDone).toBe(false);
+    expect(buildDailyPlan({ ...essayDay, doneToday: ['cards', 'essay:outlines'] }).minimumDone).toBe(true);
     expect(buildDailyPlan({ ...essayDay, doneToday: ['cards', 'essay:written'] }).minimumDone).toBe(true);
+  });
+  it('on an essay day with 40 minutes: idioms + a timed essay are the minimum', () => {
+    const p40 = buildDailyPlan({ ...essayDay, minutes: 40 });
+    expect(ids(p40)).toEqual(['idioms', 'essay', 'mixed', 'weak']);
+    expect(p40.steps[1]).toMatchObject({ essayKind: 'write', to: '/essay/write' });
+    expect(buildDailyPlan({ ...essayDay, minutes: 40, doneToday: ['cards', 'essay:outlines'] }).minimumDone).toBe(false);
+    expect(buildDailyPlan({ ...essayDay, minutes: 40, doneToday: ['cards', 'essay:written'] }).minimumDone).toBe(true);
   });
   it('the minimum on a regular day does not include the essay', () => {
     expect(buildDailyPlan({ ...base, minutes: 40, doneToday: ['cards', 'session:continue'] }).minimumDone).toBe(true);
@@ -154,7 +161,7 @@ describe('buildDailyPlan', () => {
     expect(idiomsTopic.steps.find((s) => s.id === 'weak')?.done).toBe(false);
   });
   it('stays an essay day after writing today (the step must not turn into an outline)', () => {
-    const after = buildDailyPlan({ ...base, lastEssayDay: '2026-12-01', doneToday: ['essay:written'] });
+    const after = buildDailyPlan({ ...base, minutes: 40, lastEssayDay: '2026-12-01', doneToday: ['essay:written'] });
     expect(after.essayDay).toBe(true);
     expect(after.steps.find((s) => s.id === 'essay')).toMatchObject({ essayKind: 'write', done: true });
   });

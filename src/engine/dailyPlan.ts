@@ -188,7 +188,9 @@ export function buildDailyPlan(i: {
   let steps: PlanStep[];
   if (!essayDay) steps = [idioms, mixed, weak, outline].slice(0, STEPS_BY_MINUTES[i.minutes]);
   else if (i.minutes === 10) steps = [mixed, outline];
-  else steps = [idioms, write, mixed, weak].slice(0, STEPS_BY_MINUTES[i.minutes]);
+  // חיבור מלא לא נכנס ב-20 דק' — שלד; חיבור על זמן רק ב-40 (סקירה G, S10)
+  else if (i.minutes === 20) steps = [idioms, outline, mixed];
+  else steps = [idioms, write, mixed, weak];
 
   // יום סימולציה: הסימולציה בראש והיא לבדה המינימום; השאר — יעד מורחב.
   // בסימולציה המלאה יש חיבור, ולכן בלי צעד חיבור נוסף.
