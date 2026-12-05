@@ -4,6 +4,7 @@
  *        npx tsx scripts/upload-official.ts            (דורש SUPABASE_SERVICE_ROLE_KEY ב-.env.local — רק באישור המשתמש!)
  * שאלה  → { id, kind:'question',     payload: השאלה; explanation רק אם אין לו explanationBatch או שהוא אושר }
  * נושא  → { id, kind:'essay_prompt', payload: הנושא }
+ *        npx tsx scripts/upload-official.ts --grant-group <קוד הזמנה או מזהה קבוצה>   (מעלה, ואז מסמן לקבוצה official_access=true)
  * מפתח service_role נקרא רק כאן (צד שרת) ולעולם לא נכנס לקוד הלקוח.
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -13,6 +14,12 @@ import { EssayPrompt, Question } from '../src/content/schema';
 
 const REPO = join(import.meta.dirname, '..');
 const DRY = process.argv.includes('--dry-run');
+const gi = process.argv.indexOf('--grant-group');
+const GRANT = gi > 0 ? process.argv[gi + 1]?.trim() : undefined;
+if (gi > 0 && (!GRANT || GRANT.startsWith('--'))) {
+  console.error('✖ --grant-group דורש קוד הזמנה או מזהה קבוצה');
+  process.exit(1);
+}
 const PACK = join(REPO, 'content', 'private', 'official-sample-2026.json');
 
 const envPath = join(REPO, '.env.local');
@@ -77,6 +84,7 @@ console.log(`\n${nQ} שאלות + ${nE} נושאי חיבור · הסברים: $
 for (const p of problems) console.log('⚠ ' + p);
 
 if (DRY) {
+  if (GRANT) console.log(`(dry-run) הייתה מאושרת הקבוצה: ${GRANT}`);
   console.log('✔ dry-run — לא נשלח דבר לשרת');
   process.exit(problems.length ? 1 : 0);
 }
@@ -94,3 +102,15 @@ if (error) {
   process.exit(1);
 }
 console.log(`✔ הועלו ${rows.length} פריטים ל-official_items`);
+
+// --grant-group <קוד הזמנה או מזהה קבוצה>: מאשר לקבוצה לקרוא את השאלון (official_access)
+if (GRANT) {
+  const col = /^[0-9a-f-]{36}$/i.test(GRANT) ? 'id' : 'invite_code';
+  const val = col === 'id' ? GRANT : GRANT.toUpperCase();
+  const { data, error: gErr } = await admin.from('study_groups').update({ official_access: true }).eq(col, val).select('id, name');
+  if (gErr || !data?.length) {
+    console.error(`✖ אישור הקבוצה נכשל: ${gErr?.message ?? 'לא נמצאה קבוצה'}`);
+    process.exit(1);
+  }
+  console.log(`✔ הקבוצה "${String(data[0]!.name)}" אושרה לשאלון הרשמי`);
+}

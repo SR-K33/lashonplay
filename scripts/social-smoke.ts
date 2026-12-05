@@ -1,8 +1,8 @@
 /**
  * social-smoke — בדיקת קצה-לקצה מול Supabase אמיתי: שני משתמשים אנונימיים,
  * קבוצה + דירוג, ומשחק חי מלא. בודק גם שמפתחות התשובה ושאלות עתידיות מוסתרים.
- * בודק גם שהשאלון הרשמי (official_items) גלוי רק לחברי קבוצות רשומים.
- * הרצה: npx tsx scripts/social-smoke.ts [--official-uploaded]   (קורא את .env.local)
+ * בודק גם שהשאלון הרשמי (official_items) גלוי רק לחברים רשומים בקבוצה מורשית (official_access).
+ * הרצה: npx tsx scripts/social-smoke.ts [--official-group <קוד>]   (קורא את .env.local)
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -79,8 +79,8 @@ must(await A.rpc('host_control', { p_room: room.id, p_action: 'finish' }), 'fini
 const players = must(await A.from('room_players').select('nickname,score,correct_count').eq('room_id', room.id).order('score', { ascending: false }), 'players') as { nickname: string; score: number }[];
 ok(players[0]!.nickname === 'בודק ב', `מנצח: ${players.map((p) => `${p.nickname}=${p.score}`).join(', ')}`);
 
-// השאלון הרשמי (official_items, §6א): רק משתמש מחובר לא-אנונימי שחבר בקבוצה.
-// אחרי העלאה (scripts/upload-official.ts) להריץ עם --official-uploaded כדי לחייב שחבר קבוצה רואה שורות.
+// השאלון הרשמי (official_items, §6א): רק משתמש מחובר לא-אנונימי שחבר בקבוצה עם official_access.
+// אחרי העלאה ואישור קבוצה (upload-official.ts --grant-group <קוד>) להריץ עם --official-group <קוד>.
 const offAnon = await A.from('official_items').select('id');
 const tableMissing = ['PGRST205', '42P01'].includes(offAnon.error?.code ?? '');
 if (tableMissing) {
@@ -96,11 +96,26 @@ if (tableMissing) {
   const noGroup = await C.from('official_items').select('id');
   ok(!!noGroup.error || (noGroup.data ?? []).length === 0, 'משתמש רשום בלי קבוצה לא רואה את השאלון הרשמי');
   must(await C.rpc('upsert_profile', { p_nickname: 'בודק רשמי' }), 'profile C');
+  // קבוצת הבדיקה g נוצרה מהלקוח — official_access=false
   must(await C.rpc('join_group', { p_code: g.invite_code }), 'join_group C');
-  const member = await C.from('official_items').select('id,kind');
-  const n = (member.data ?? []).length;
-  if (process.argv.includes('--official-uploaded')) ok(!member.error && n > 0, `חבר קבוצה רשום רואה את השאלון הרשמי (${n} פריטים)`);
-  else console.log(`… חבר קבוצה רשום: ${member.error ? `שגיאה ${member.error.message}` : `${n} פריטים`} (להריץ עם --official-uploaded אחרי ההעלאה)`);
+  const plainMember = await C.from('official_items').select('id');
+  ok(!!plainMember.error || (plainMember.data ?? []).length === 0, 'חבר רשום בקבוצה בלי official_access לא רואה את השאלון הרשמי');
+  const flip = await C.rpc('create_group', { p_name: 'קבוצה עצמית' });
+  ok(!flip.error && (flip.data as { official_access?: boolean } | null)?.official_access !== true, 'קבוצה שנפתחת מהלקוח נוצרת בלי official_access');
+  const selfGrant = await C.from('study_groups').update({ official_access: true }).eq('invite_code', g.invite_code).select('id');
+  ok(!!selfGrant.error || (selfGrant.data ?? []).length === 0, 'הלקוח לא יכול להדליק official_access לקבוצה');
+  const afterOwn = await C.from('official_items').select('id');
+  ok(!!afterOwn.error || (afterOwn.data ?? []).length === 0, 'פתיחת קבוצה עצמית לא נותנת גישה לשאלון הרשמי');
+  // --official-group <קוד>: קבוצה שאושרה ב-service_role (upload-official.ts --grant-group) — חבר בה רואה שורות
+  const oi = process.argv.indexOf('--official-group');
+  const officialCode = oi > 0 ? process.argv[oi + 1] : undefined;
+  if (officialCode) {
+    must(await C.rpc('join_group', { p_code: officialCode }), 'join official group');
+    const member = await C.from('official_items').select('id,kind');
+    const n = (member.data ?? []).length;
+    ok(!member.error && n > 0, `חבר רשום בקבוצה מורשית רואה את השאלון הרשמי (${n} פריטים)`);
+    must(await C.rpc('leave_group', { p_group: (await C.from('study_groups').select('id').eq('invite_code', officialCode.toUpperCase()).single()).data?.id }), 'leave official group');
+  } else console.log('… לבדיקת חבר בקבוצה מורשית: להריץ עם --official-group <קוד> אחרי upload-official.ts --grant-group <קוד>');
   const write = await C.from('official_items').insert({ id: `x.${tag}`, kind: 'question', payload: {} });
   ok(!!write.error, 'אין כתיבה לשאלון הרשמי מהלקוח');
 }
