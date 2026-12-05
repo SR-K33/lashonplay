@@ -47,6 +47,7 @@ const missing = [...decisions.keys()].filter((id) => !found.has(id));
 if (stale.length || noHash.length) {
   console.error(`✖ ${stale.length + noHash.length} פריטים השתנו מאז שהגיליון נוצר (או שהגיליון ישן) ולא הוחלו: ${[...stale, ...noHash].join(', ')}`);
   console.error('  צרו גיליון חדש (verification-sheet.ts) ובדקו שוב את הפריטים האלה.');
+  console.error(`  שאר ההחלטות (${found.size - stale.length}) ${DRY ? 'היו מוחלות' : 'הוחלו'} כרגיל.`);
 }
 console.log(`\nאושרו ${ap.approved.length} · נדחו ${ap.rejected.length} · לא סומנו ${ap.untouched.length}${ap.conflicts.length ? ` · סתירה (סומנו שניהם, לא נגעתי) ${ap.conflicts.length}: ${ap.conflicts.join(', ')}` : ''}`);
 for (const [id, c] of Object.entries(ap.comments)) console.log(`  הערה ל-${id}: ${c}`);
