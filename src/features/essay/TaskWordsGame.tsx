@@ -10,13 +10,10 @@ import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
 import { shuffle } from '@/engine/random';
 import { Button } from '@/components/ui';
+import { he } from '@/copy/he';
 import { SourceBadge } from '@/components/SourceBadge';
 
-const TYPE_LABEL: Record<EssayPrompt['taskType'], string> = {
-  argument: 'חיבור טיעון',
-  expository: 'חיבור עיוני',
-  quote_response: 'תגובה לציטוט',
-};
+const TYPE_LABEL: Record<EssayPrompt['taskType'], string> = he.essayLearn.taskType;
 
 function tokenize(text: string, taskWords: string[]) {
   const tokens: { t: string; a: number; b: number }[] = [];

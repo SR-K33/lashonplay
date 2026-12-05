@@ -1,5 +1,6 @@
 import { essayBank } from '@/content';
-import { summarizeChecks } from '@/engine/peerReview';
+import { groupByDomain, summarizeChecks } from '@/engine/peerReview';
+import { he } from '@/copy/he';
 import type { EssayReview } from '@/social/essays';
 
 /** סיכום הביקורות על חיבור: כמה סימנו כן/לא/לא בטוח לכל סעיף, וההערות. משמש את הכותב ואת חברי הקבוצה. */
@@ -15,21 +16,26 @@ export function ReviewsSummary({ reviews }: { reviews: EssayReview[] }) {
       {marked.length > 0 && (
         <div>
           <p className="font-semibold">רשימת הבדיקה</p>
-          <ul className="mt-2 space-y-2">
-            {marked.map((c) => {
-              const s = sum[c.id]!;
-              return (
-                <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-line pb-2 text-[0.95rem] last:border-0">
-                  <span className="min-w-0 flex-1">{c.text}</span>
-                  <span className="flex shrink-0 gap-2 text-[0.85rem] font-semibold">
-                    <Count n={s.yes} label="כן" sign="✓" cls="text-correct" />
-                    <Count n={s.no} label="לא" sign="✗" cls="text-wrong" />
-                    <Count n={s.unsure} label="לא בטוח/ה" sign="?" cls="text-muted" />
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+          {groupByDomain(marked).map((grp) => (
+            <div key={grp.domain} className="mt-3">
+              <p className="font-display text-[0.9rem] font-bold text-muted">{he.essayLearn.domains[grp.domain]}</p>
+              <ul className="mt-1 space-y-2">
+                {grp.items.map((c) => {
+                  const s = sum[c.id]!;
+                  return (
+                    <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-line pb-2 text-[0.95rem] last:border-0">
+                      <span className="min-w-0 flex-1">{c.text}</span>
+                      <span className="flex shrink-0 gap-2 text-[0.85rem] font-semibold">
+                        <Count n={s.yes} label="כן" sign="✓" cls="text-correct" />
+                        <Count n={s.no} label="לא" sign="✗" cls="text-wrong" />
+                        <Count n={s.unsure} label="לא בטוח/ה" sign="?" cls="text-muted" />
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </div>
       )}
       <ul className="space-y-3">

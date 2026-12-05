@@ -17,6 +17,8 @@ import { EssayHub } from '@/features/essay/EssayHub';
 import { TaskWordsGame } from '@/features/essay/TaskWordsGame';
 import { OutlineBuilder } from '@/features/essay/OutlineBuilder';
 import { WritingPad } from '@/features/essay/WritingPad';
+import { EssayLessonPage } from '@/features/essay/EssayLessons';
+import { ModelPairPage } from '@/features/essay/ModelPairPage';
 import { ProgressPage } from '@/features/progress/ProgressPage';
 import { AboutPage } from '@/features/about/AboutPage';
 import { Onboarding } from '@/features/onboarding/Onboarding';
@@ -48,6 +50,8 @@ const router = createBrowserRouter([
   { path: '/essay/task-words', element: <Gate><TaskWordsGame /></Gate> },
   { path: '/essay/outline', element: <Gate><OutlineBuilder /></Gate> },
   { path: '/essay/write', element: <Gate><WritingPad /></Gate> },
+  { path: '/essay/learn/:id', element: <Gate><EssayLessonPage /></Gate> },
+  { path: '/essay/model/:id', element: <Gate><ModelPairPage /></Gate> },
   { path: '/play/new', element: <Gate><CreateRoomPage /></Gate> },
   { path: '/room/:id', element: <Gate><RoomPage /></Gate> },
   { path: '/group/:id', element: <Gate><GroupPage /></Gate> },

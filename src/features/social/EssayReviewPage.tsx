@@ -4,7 +4,8 @@ import clsx from 'clsx';
 import { Check, X } from 'lucide-react';
 import { essayBank, getOfficialEssayPrompts } from '@/content';
 import { useG } from '@/lib/gender';
-import { promptLabel, REVIEW_MAX, validateReview, type CheckMark } from '@/engine/peerReview';
+import { groupByDomain, promptLabel, REVIEW_MAX, validateReview, type CheckMark } from '@/engine/peerReview';
+import { he } from '@/copy/he';
 import { friendlyError, socialEnabled } from '@/social/api';
 import { getEssay, reviewEssay, type SharedEssay } from '@/social/essays';
 import { useSocial } from '@/social/useSocial';
@@ -142,40 +143,47 @@ export function EssayReviewPage() {
               <p className="text-[0.9rem] text-muted">
                 {g(['סמן כל סעיף לפי מה שקראת. אין ציון — רק משוב לפי ההנחיות הרשמיות.', 'סמני כל סעיף לפי מה שקראת. אין ציון — רק משוב לפי ההנחיות הרשמיות.'])}
               </p>
-              <ul className="card mt-3 divide-y divide-line">
-                {essayBank.selfCheck.map((c) => (
-                  <li key={c.id} className="p-3">
-                    <p id={`chk-${c.id}`}>
-                      {c.text}
-                      {c.source.tier === 'official' && <span className="ms-1 text-[0.75rem] text-muted">(רשמי)</span>}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby={`chk-${c.id}`}>
-                      {MARKS.map(([m, label, sign]) => {
-                        const on = checks[c.id] === m;
-                        return (
-                          <button
-                            key={m}
-                            type="button"
-                            aria-pressed={on}
-                            onClick={() => {
-                              setSaved(false);
-                              setChecks((cs) => {
-                                const next = { ...cs };
-                                if (on) delete next[c.id];
-                                else next[c.id] = m;
-                                return next;
-                              });
-                            }}
-                            className={clsx('min-h-11 min-w-16 rounded-full border-2 px-3 font-semibold', on ? MARK_ON[m] : 'border-line text-muted hover:bg-surface-2')}
-                          >
-                            {sign} {typeof label === 'string' ? label : g([label[0], label[1]])}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              {groupByDomain(essayBank.selfCheck).map((grp) => (
+                <section key={grp.domain} className="mt-3" aria-labelledby={`dom-${grp.domain}`}>
+                  <h3 id={`dom-${grp.domain}`} className="font-display text-[1rem] font-bold text-muted">
+                    {he.essayLearn.domains[grp.domain]}
+                  </h3>
+                  <ul className="card mt-1 divide-y divide-line">
+                    {grp.items.map((c) => (
+                      <li key={c.id} className="p-3">
+                        <p id={`chk-${c.id}`}>
+                          {c.text}
+                          {c.source.tier === 'official' && <span className="ms-1 text-[0.75rem] text-muted">(רשמי)</span>}
+                        </p>
+                        <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby={`chk-${c.id}`}>
+                          {MARKS.map(([m, label, sign]) => {
+                            const on = checks[c.id] === m;
+                            return (
+                              <button
+                                key={m}
+                                type="button"
+                                aria-pressed={on}
+                                onClick={() => {
+                                  setSaved(false);
+                                  setChecks((cs) => {
+                                    const next = { ...cs };
+                                    if (on) delete next[c.id];
+                                    else next[c.id] = m;
+                                    return next;
+                                  });
+                                }}
+                                className={clsx('min-h-11 min-w-16 rounded-full border-2 px-3 font-semibold', on ? MARK_ON[m] : 'border-line text-muted hover:bg-surface-2')}
+                              >
+                                {sign} {typeof label === 'string' ? label : g([label[0], label[1]])}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
 
               <Note id="good" label="דבר אחד טוב" value={good} onChange={(v) => { setGood(v); setSaved(false); }} />
               <Note id="improve" label="דבר אחד לשפר" value={improve} onChange={(v) => { setImprove(v); setSaved(false); }} />
