@@ -16,7 +16,7 @@ function describe(e: FeedEvent): { icon: React.ReactNode; text: React.ReactNode;
     case 'streak':
       return { icon: <Flame size={18} />, text: <>{who} ברצף של {String(p.days)} ימי תרגול</>, color: '#ff7a1a' };
     case 'readiness':
-      return { icon: <Target size={18} />, text: <>{who}: <bdi>{String(p.pct)}%</bdi> מוכנות למבחן</>, color: 'var(--correct)' };
+      return { icon: <Target size={18} />, text: <>{who}: <bdi>{String(p.pct)}%</bdi> כיסוי חלק א'</>, color: 'var(--correct)' };
     case 'daily':
       return { icon: <CalendarCheck size={18} />, text: <>{who}: האתגר היומי הושלם — <bdi>{String(p.correct)}/{String(p.total)}</bdi></>, color: 'var(--t-spell)' };
     case 'duel':

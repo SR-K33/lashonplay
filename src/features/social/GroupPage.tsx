@@ -418,7 +418,7 @@ export function GroupPage() {
               )}
             </motion.li>
           ))}
-          <p className="text-center text-[0.8rem] text-muted">האחוז בעיגול — מוכנות משוקללת לפי משקלי המבחן. מתעדכן אוטומטית אחרי תרגול.</p>
+          <p className="text-center text-[0.8rem] text-muted">האחוז בעיגול — כיסוי חלק א' (משוקלל לפי משקלי המבחן). מתעדכן אוטומטית אחרי תרגול.</p>
         </ul>
       )}
 
