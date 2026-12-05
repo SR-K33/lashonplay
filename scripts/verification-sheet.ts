@@ -28,7 +28,8 @@ interface Src {
   locator?: string | null;
   url?: string | null;
 }
-const srcLine = (x: Src | undefined) => (x ? `${s(x.name)}${x.locator ? `, ${x.locator}` : ''}${x.url ? ` — ${x.url}` : ''}` : '');
+// גיליון קומפקטי: בשורה הראשית רק ספר + עמוד; הקישורים והיומן המלא בתוך <details>
+const srcLine = (x: Src | undefined) => (x ? `${s(x.name)}${x.locator ? `, ${x.locator}` : ''}` : '');
 
 interface Entry {
   group: string;
@@ -46,7 +47,13 @@ function sourceLines(o: O): string[] {
   for (const x of arr<Src>(o.alsoSources)) out.push(`- **מקור נוסף:** ${srcLine(x)}`);
   const v = ver(o);
   out.push(`- **סטטוס:** ${s(v.status)}${v.reason ? ` · **למה לא סופי:** ${s(v.reason)}` : ''}`);
-  if (v.note) out.push(`- **יומן בדיקה:** ${s(v.note)}`);
+  const urls = [o.source as Src | undefined, ...arr<Src>(o.sources), ...arr<Src>(o.alsoSources)].flatMap((x) => (x?.url ? [x.url] : []));
+  if (v.note || urls.length) {
+    out.push('', '<details><summary>יומן בדיקה וקישורים</summary>', '');
+    if (v.note) out.push(s(v.note), '');
+    for (const u of urls) out.push(`- ${u}`);
+    out.push('', '</details>');
+  }
   return out;
 }
 
