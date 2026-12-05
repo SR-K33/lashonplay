@@ -3,6 +3,7 @@
  * קלט:  content/exams/biu-hebrew-l1/idioms.base.json, content/research/*.json
  * פלט:  content/exams/biu-hebrew-l1/generated/bundle.json
  * פריט שלא עובר סכמה — לא נכנס לחבילה ומדווח.
+ * שער אימות: פריט עם verification.batch שאינו verified מוחזק (meta.held). LP_INCLUDE_PENDING=1 — כולל אותם (תצוגה מקומית בלבד).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,12 +11,16 @@ import { z } from 'zod';
 import {
   Blueprint,
   EssayBank,
+  EssayLesson,
   Idiom,
+  ModelPair,
   Question,
   Rule,
   type Source,
   type Topic,
+  type Verification,
 } from '../src/content/schema';
+import { applyGate, gateBank } from './lib/gate';
 
 const ROOT = join(import.meta.dirname, '..', 'content');
 const EXAM = join(ROOT, 'exams', 'biu-hebrew-l1');
@@ -23,6 +28,14 @@ const RESEARCH = join(ROOT, 'research');
 const OUT_DIR = join(EXAM, 'generated');
 
 const problems: string[] = [];
+const INCLUDE_PENDING = process.env.LP_INCLUDE_PENDING === '1';
+/** מזהי פריטים שמוחזקים בשער האימות */
+const held: string[] = [];
+function gate<T extends { id: string; verification?: Verification | null }>(items: T[]): T[] {
+  const g = applyGate(items, INCLUDE_PENDING);
+  held.push(...g.held.map((x) => x.id));
+  return g.kept;
+}
 const readJson = (p: string): unknown => JSON.parse(readFileSync(p, 'utf8').replace(/^﻿/, ''));
 const tryRead = (p: string): unknown | null => (existsSync(p) ? readJson(p) : null);
 
@@ -166,6 +179,7 @@ const NEUTRAL: [RegExp, string][] = [
   [/^בחרו את המשפט המפוסק נכון$/, 'איזה משפט מפוסק נכון?'],
   [/^בחרו את הכתיבה הנכונה$/, 'מהי הכתיבה הנכונה?'],
   [/^בחרו את המשפט שאין בו דו־משמעות$/, 'באיזה משפט אין דו־משמעות?'],
+  [/^בחרו את המשפט השגוי$/, 'איזה משפט שגוי?'],
 ];
 function neutralPrompt(q: Loose): Loose {
   if (typeof q.prompt !== 'string') return q;
@@ -194,12 +208,14 @@ function buildBank(file: string, topic: Topic) {
     if (p.success) questions.push(p.data);
     else problems.push(`${file} q ${String(q.id)}: ${z.prettifyError(p.error)}`);
   }
-  return { topic, rules, questions };
+  const g = gateBank(rules, questions, INCLUDE_PENDING);
+  held.push(...g.held);
+  return { topic, rules: g.rules, questions: g.questions };
 }
 
 function buildEssay() {
   const raw = tryRead(join(RESEARCH, 'essay.json'));
-  const empty = { connectives: [], prompts: [], outlineExercises: [], selfCheck: [], paragraphTemplates: [] };
+  const empty = { connectives: [], prompts: [], outlineExercises: [], selfCheck: [], paragraphTemplates: [], lessons: [], modelPairs: [] };
   if (!raw) return empty;
   const r = raw as Record<string, Loose[]>;
   const pick = <T extends z.ZodType>(schema: T, arr: Loose[] | undefined, label: string): z.infer<T>[] => {
@@ -209,7 +225,7 @@ function buildEssay() {
       if (p.success) res.push(p.data);
       else problems.push(`essay ${label} ${String(it.id)}: ${z.prettifyError(p.error)}`);
     }
-    return res;
+    return gate(res as (z.infer<T> & { id: string })[]);
   };
   return {
     connectives: pick(EssayBank.shape.connectives.element, r.connectives, 'connective'),
@@ -217,11 +233,13 @@ function buildEssay() {
     outlineExercises: pick(EssayBank.shape.outlineExercises.element, r.outlineExercises, 'outline'),
     selfCheck: pick(EssayBank.shape.selfCheck.element, r.selfCheck, 'selfCheck'),
     paragraphTemplates: pick(EssayBank.shape.paragraphTemplates.element, r.paragraphTemplates, 'template'),
+    lessons: pick(EssayLesson, r.lessons, 'lesson'),
+    modelPairs: pick(ModelPair, r.modelPairs, 'modelPair'),
   };
 }
 
 const blueprint = Blueprint.parse(readJson(join(EXAM, 'blueprint.json')));
-const idioms = buildIdioms();
+const idioms = gate(buildIdioms());
 const banks = [
   buildBank('shibbushim.json', 'shibbushim'),
   buildBank('punctuation.json', 'punctuation'),
@@ -233,7 +251,7 @@ const version = new Date().toISOString();
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(
   join(OUT_DIR, 'bundle.json'),
-  JSON.stringify({ version, blueprint, idioms, banks, essay }, null, 1),
+  JSON.stringify({ version, meta: { pendingIncluded: INCLUDE_PENDING, held }, blueprint, idioms, banks, essay }, null, 1),
 );
 
 const count = (s: string) => idioms.filter((i) => i.verification.status === s).length;
@@ -242,7 +260,9 @@ console.log(
   `  ניבים: ${idioms.length} (source_verified ${count('source_verified')}, needs_review ${count('needs_review')}, draft ${count('draft')})`,
 );
 for (const b of banks) console.log(`  ${b.topic}: ${b.rules.length} כללים, ${b.questions.length} שאלות`);
-console.log(`  חיבור: ${essay.prompts.length} נושאים, ${essay.connectives.length} מילות קישור, ${essay.outlineExercises.length} תרגילי שלד`);
+console.log(`  חיבור: ${essay.prompts.length} נושאים, ${essay.connectives.length} מילות קישור, ${essay.outlineExercises.length} תרגילי שלד, ${essay.lessons.length} שיעורים, ${essay.modelPairs.length} זוגות דגם`);
+if (INCLUDE_PENDING) console.log('  ⚠ LP_INCLUDE_PENDING=1 — הבאנדל כולל פריטים שטרם אושרו. לא לפריסה!');
+else if (held.length) console.log(`  שער אימות: ${held.length} פריטים מוחזקים (ממתינים לאישור) — ${held.slice(0, 8).join(', ')}${held.length > 8 ? '…' : ''}`);
 if (problems.length) {
   console.log(`\n⚠ ${problems.length} בעיות (הפריטים לא נכללו):`);
   for (const p of problems) console.log('  - ' + p);

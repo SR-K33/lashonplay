@@ -32,6 +32,8 @@ export const Verification = z.object({
   reason: z.string().nullable().optional(),
   by: z.string().nullable().optional(),
   at: z.string().nullable().optional(),
+  /** סבב אימות (למשל 'B1'). פריט עם batch נכנס לבאנדל רק כשהוא verified (שער ב-content-build) */
+  batch: z.string().nullable().optional(),
 });
 export type Verification = z.infer<typeof Verification>;
 
@@ -67,11 +69,17 @@ export const Rule = z.object({
   correctExamples: z.array(z.string()).default([]),
   wrongExamples: z.array(z.string()).default([]),
   source: Source,
+  /** מקורות נוספים (למשל האקדמיה לצד ספר הקורס) */
+  alsoSources: z.array(Source).optional(),
+  /** הערה ללומד (למשל היתר האקדמיה כשמלמדים את הנוסח המחמיר) */
+  note: z.string().nullable().optional(),
+  /** הוצא משימוש — נשאר בבאנדל כדי לא לשבור מזהים, לא מוצג */
+  retired: z.boolean().optional(),
   verification: Verification,
 });
 export type Rule = z.infer<typeof Rule>;
 
-const Option = z.object({ id: z.string(), text: z.string().min(1) });
+export const Option = z.object({ id: z.string(), text: z.string().min(1) });
 
 const QuestionBase = z.object({
   id: z.string(),
@@ -82,6 +90,8 @@ const QuestionBase = z.object({
   prompt: z.string(),
   explanation: z.string().nullable().optional(),
   origin: z.enum(['original', 'official']).default('original'),
+  /** הוצאה משימוש — נשארת בבאנדל (SRS לפי q.id), לא מוגשת */
+  retired: z.boolean().optional(),
   source: Source,
   verification: Verification,
 });
@@ -140,12 +150,18 @@ export const OutlineExercise = z.object({
     z.object({ id: z.string(), text: z.string(), role: z.enum(['opening', 'body', 'conclusion']), reason: z.string().nullable().optional() }),
   ),
   correctOrder: z.array(z.string()),
+  source: Source.optional(),
+  verification: Verification.optional(),
 });
 export const SelfCheckItem = z.object({
   id: z.string(),
   text: z.string(),
   category: z.enum(['structure', 'content', 'language']),
+  /** ארבעת תחומי הבדיקה: תוכן / מבנה / מבע / תקינות */
+  domain: z.enum(['content', 'structure', 'expression', 'correctness']).optional(),
+  retired: z.boolean().optional(),
   source: Source,
+  verification: Verification.optional(),
 });
 export const ParagraphTemplate = z.object({
   id: z.string(),
@@ -155,17 +171,61 @@ export const ParagraphTemplate = z.object({
   source: Source,
   verification: Verification,
 });
+/** שיעור חיבור קצר + שאלת שליפה (תשובה לפני חשיפה) */
+export const EssayLesson = z.object({
+  id: z.string(),
+  title: z.string(),
+  sections: z.array(z.object({ heading: z.string(), body: z.string() })),
+  examples: z
+    .array(z.object({ good: z.string().optional(), bad: z.string().optional(), note: z.string().optional() }))
+    .optional(),
+  recall: z.object({
+    prompt: z.string(),
+    options: z.array(Option).min(2).max(4),
+    correct: z.string(),
+    explanation: z.string(),
+  }),
+  sources: z.array(Source),
+  verification: Verification,
+});
+/** זוג דגם: חיבור חזק מול חלש באותו נושא; הלומד מסמן פגמים לפני שרואה הערות */
+export const ModelPair = z.object({
+  id: z.string(),
+  promptText: z.string(),
+  taskType: z.enum(['argument', 'expository', 'quote_response']),
+  strongText: z.string(),
+  weakText: z.string(),
+  flawOptions: z.array(z.object({ id: z.string(), label: z.string() })),
+  weakFlaws: z.array(z.string()),
+  annotations: z.array(
+    z.object({
+      id: z.string(),
+      target: z.enum(['strong', 'weak']),
+      excerpt: z.string(),
+      comment: z.string(),
+      flawId: z.string().optional(),
+    }),
+  ),
+  sources: z.array(Source),
+  verification: Verification,
+});
 export const EssayBank = z.object({
   connectives: z.array(Connective),
   prompts: z.array(EssayPrompt),
   outlineExercises: z.array(OutlineExercise),
   selfCheck: z.array(SelfCheckItem),
   paragraphTemplates: z.array(ParagraphTemplate),
+  lessons: z.array(EssayLesson).default([]),
+  modelPairs: z.array(ModelPair).default([]),
 });
 export type EssayBank = z.infer<typeof EssayBank>;
 export type EssayPrompt = z.infer<typeof EssayPrompt>;
 export type Connective = z.infer<typeof Connective>;
 export type OutlineExercise = z.infer<typeof OutlineExercise>;
+export type SelfCheckItem = z.infer<typeof SelfCheckItem>;
+export type ParagraphTemplate = z.infer<typeof ParagraphTemplate>;
+export type EssayLesson = z.infer<typeof EssayLesson>;
+export type ModelPair = z.infer<typeof ModelPair>;
 
 /** תכנית המבחן — משקלות רשמיים (דפי ההדרכה, עמ' 1, 9) */
 export const Blueprint = z.object({
