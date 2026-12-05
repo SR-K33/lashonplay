@@ -4,8 +4,9 @@ import {
   officialIdioms,
   officialQuestions,
   questionsFor,
+  ruleById,
 } from '@/content';
-import type { Question, Topic, Verification } from '@/content/schema';
+import type { Question, Rule, Topic, Verification } from '@/content/schema';
 import { MCQ_TOPICS, TOPICS } from '@/content/topics';
 import { idiomItem } from './idioms';
 import { shuffle, type Rng } from './random';
@@ -20,6 +21,9 @@ export interface BuildCtx {
   now: number;
   rng: Rng;
 }
+
+/** חלק הניבים בתרגול המותאם (היה 0.4) */
+export const MIXED_IDIOM_SHARE = 0.25;
 
 export interface SessionSpec {
   mode: SessionMode;
@@ -155,7 +159,7 @@ export function buildSession(spec: SessionSpec, ctx: BuildCtx): PracticeItem[] {
     case 'continue':
     default: {
       // תמהיל אדפטיבי: עדיפות לפריטים שהגיע זמנם, טעויות בביטחון ונושאים חלשים
-      const idiomsPart = idiomItems(Math.ceil(size * 0.4), ctx);
+      const idiomsPart = idiomItems(Math.ceil(size * MIXED_IDIOM_SHARE), ctx);
       const rest = topN(
         MCQ_TOPICS.filter((t) => t !== 'idioms').flatMap((t) => bankItems(t, ctx)),
         size - idiomsPart.length,
@@ -212,4 +216,35 @@ export function deferItem<T extends { key: string }>(queue: T[], idx: number): T
   const item = queue[idx];
   if (!item || item.key.endsWith(':later')) return queue;
   return [...queue.slice(0, idx), ...queue.slice(idx + 1), { ...item, key: `${item.key}:later` }];
+}
+
+/**
+ * ניסיון חוזר אחרי טעות: שאלה אחרת (גלויה, לא בתור) על אותו כלל.
+ * null — אין שאלה כזו; אז חוזרים לאותה שאלה.
+ */
+export function siblingFor(item: PracticeItem, queue: PracticeItem[], ctx: BuildCtx): PracticeItem | null {
+  if (!item.ruleId || item.idiom) return null;
+  const inQueue = new Set(queue.map((x) => x.conceptId));
+  const candidates = questionsFor(item.topic, { includeOfficial: ctx.includeOfficial }).filter(
+    (q) => q.ruleId === item.ruleId && q.id !== item.conceptId && !inQueue.has(q.id) && isVisible(q.verification, ctx.showUnverified),
+  );
+  const best = topN(
+    candidates.map((q) => ({ q, score: priority(q.id, q.topic, ctx) })),
+    1,
+  )[0];
+  return best ? questionToItem(best.q, ctx.rng) : null;
+}
+
+/** מצבים שבהם לומדים (ולא נבחנים) — רק בהם מוצג כרטיס הכלל לפני שאלה */
+const LEARNING_MODES: ReadonlySet<SessionMode> = new Set<SessionMode>(['continue', 'topic', 'mistakes']);
+
+/**
+ * "קודם לומדים": הכלל שיש להציג לפני הפריט, או null.
+ * לא בשאלון הרשמי, בספרינט ובמבחן המיפוי; לא לפני שאלה רשמית; רק כלל קיים, גלוי ולא מוצא משימוש.
+ */
+export function ruleToTeach(item: PracticeItem, mode: SessionMode, seenRules: Record<string, number>, showUnverified: boolean): Rule | null {
+  if (!LEARNING_MODES.has(mode) || item.official || !item.ruleId || seenRules[item.ruleId]) return null;
+  const rule = ruleById.get(item.ruleId);
+  if (!rule || rule.retired || !isVisible(rule.verification, showUnverified)) return null;
+  return rule;
 }

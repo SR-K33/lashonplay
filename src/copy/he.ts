@@ -9,6 +9,21 @@ export const he = {
     signature: 'בעזרת ה׳ נעשה ונצליח',
   },
   nav: { home: 'בית', practice: 'תרגול', idioms: 'ניבים', essay: 'חיבור', friends: 'חברים', progress: 'התקדמות' },
+  /** "קודם לומדים" — כרטיס כלל לפני שאלה ראשונה, משוב פתוח ושאלה אחות (סוכן D) */
+  learn: {
+    beforeQuestion: 'לפני השאלה — הכלל',
+    gotIt: 'הבנתי, לשאלה',
+    note: 'הערה',
+    correctEx: 'נכון',
+    wrongEx: 'שגוי',
+    source: 'מקור',
+    learnFirst: 'ללמוד קודם',
+    hideRules: 'הסתרת הכללים',
+    practiceNow: 'לתרגל עכשיו',
+    otherRules: 'כללים נוספים',
+    siblingRetry: 'שאלה נוספת על אותו כלל',
+    officialToggle: 'לכלול את השאלון הרשמי',
+  },
   confidence: {
     question: ['כמה אתה בטוח?', 'כמה את בטוחה?', 'כמה אתם בטוחים?'] as G,
     sure: ['בטוח', 'בטוחה', 'בטוחים'] as G,

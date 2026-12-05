@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown } from 'lucide-react';
 import clsx from 'clsx';
@@ -9,7 +9,8 @@ import { useProgress } from '@/store/useProgress';
 import { isVisible } from '@/engine/session';
 import { masteryOf } from '@/engine/srs';
 import { topicProgress } from '@/engine/progress';
-import { SourceBadge } from '@/components/SourceBadge';
+import { he } from '@/copy/he';
+import { RuleCard } from './RuleCard';
 import { Button, ProgressBar, SectionTitle, TopicIcon } from '@/components/ui';
 import { MasteryBar } from '@/components/Mastery';
 
@@ -21,7 +22,8 @@ export function TopicPage() {
   const attempts = useProgress((s) => s.attempts);
   const essayStats = useProgress((s) => s.essayStats);
   const settings = useProgress((s) => s.settings);
-  const [openRule, setOpenRule] = useState<string | null>(null);
+  const markRuleSeen = useProgress((s) => s.markRuleSeen);
+  const [openSub, setOpenSub] = useState<string | null>(null);
 
   const topic = parsed.success ? parsed.data : null;
   const subs = useMemo(() => {
@@ -42,7 +44,12 @@ export function TopicPage() {
   if (topic === 'essay') return <Navigate to="/essay" replace />;
   const meta = TOPICS[topic];
   const prog = topicProgress(topic, items, attempts, essayStats);
-  const rules = rulesFor(topic);
+  // כרטיסי הכללים לפי תת-נושא ("ללמוד קודם" באריח); כלל שאין לו אריח — ב"כללים נוספים"
+  const rules = rulesFor(topic).filter((r) => isVisible(r.verification, settings.showUnverified));
+  const rulesBySub = new Map<string, typeof rules>();
+  for (const r of rules) rulesBySub.set(r.subtopic, [...(rulesBySub.get(r.subtopic) ?? []), r]);
+  const tileSubs = new Set(subs.map(([sub]) => sub));
+  const otherRules = rules.filter((r) => !tileSubs.has(r.subtopic));
 
   return (
     <div>
@@ -74,46 +81,65 @@ export function TopicPage() {
       {subs.length > 0 && (
         <>
           <SectionTitle>לפי תת-נושא</SectionTitle>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {subs.map(([sub, s]) => (
-              <Link key={sub} to={`/session?mode=topic&topic=${topic}&sub=${sub}`} className="card p-4 transition-transform active:scale-[0.98]">
-                <p className="font-display font-semibold">{SUBTOPIC_LABELS[sub] ?? sub}</p>
-                <p className="text-[0.85rem] text-muted">
-                  <bdi>{s.total}</bdi> שאלות
-                </p>
-                <ProgressBar value={s.mastered / s.total} color={meta.colorVar} className="mt-2 h-1.5" />
-              </Link>
-            ))}
+          <div className="grid grid-flow-row-dense grid-cols-2 gap-3 sm:grid-cols-3">
+            {subs.map(([sub, s]) => {
+              const subRules = rulesBySub.get(sub) ?? [];
+              const open = openSub === sub;
+              const practiceTo = `/session?mode=topic&topic=${topic}&sub=${sub}`;
+              return (
+                <Fragment key={sub}>
+                  <div className={clsx('card flex flex-col overflow-hidden', open && 'ring-2 ring-primary')}>
+                    <Link to={practiceTo} className="block flex-1 p-4 transition-transform active:scale-[0.98]">
+                      <p className="font-display font-semibold">{SUBTOPIC_LABELS[sub] ?? sub}</p>
+                      <p className="text-[0.85rem] text-muted">
+                        <bdi>{s.total}</bdi> שאלות
+                      </p>
+                      <ProgressBar value={s.mastered / s.total} color={meta.colorVar} className="mt-2 h-1.5" />
+                    </Link>
+                    {subRules.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setOpenSub(open ? null : sub)}
+                        aria-expanded={open}
+                        aria-controls={`rules-${sub}`}
+                        className="flex min-h-11 items-center gap-1.5 border-t border-line px-4 text-start text-[0.9rem] font-semibold text-primary hover:bg-surface-2"
+                      >
+                        <BookOpen size={16} aria-hidden />
+                        <span className="flex-1">{open ? he.learn.hideRules : he.learn.learnFirst}</span>
+                        <ChevronDown size={16} className={clsx('transition-transform', open && 'rotate-180')} aria-hidden />
+                      </button>
+                    )}
+                  </div>
+                  {open && (
+                    <div id={`rules-${sub}`} className="col-span-full space-y-3">
+                      {subRules.map((r) => (
+                        <RuleCard key={r.id} rule={r} />
+                      ))}
+                      <Button
+                        className="w-full"
+                        onClick={() => {
+                          for (const r of subRules) markRuleSeen(r.id);
+                          nav(practiceTo);
+                        }}
+                      >
+                        {he.learn.practiceNow} <ArrowLeft size={20} />
+                      </Button>
+                    </div>
+                  )}
+                </Fragment>
+              );
+            })}
           </div>
         </>
       )}
 
-      {rules.length > 0 && (
+      {otherRules.length > 0 && (
         <>
-          <SectionTitle>כרטיסי כללים</SectionTitle>
-          <div className="space-y-2">
-            {rules
-              .filter((r) => isVisible(r.verification, settings.showUnverified))
-              .map((r) => {
-                const open = openRule === r.id;
-                return (
-                  <div key={r.id} className="card">
-                    <button type="button" onClick={() => setOpenRule(open ? null : r.id)} aria-expanded={open} className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-start">
-                      <BookOpen size={18} className="shrink-0" style={{ color: meta.colorVar }} />
-                      <span className="flex-1 font-display font-semibold">{r.title}</span>
-                      <ChevronDown size={18} className={clsx('text-muted transition-transform', open && 'rotate-180')} />
-                    </button>
-                    {open && (
-                      <div className="space-y-2 px-4 pb-4 text-[0.98rem]">
-                        <p>{r.body}</p>
-                        {r.correctExamples.length > 0 && <p className="text-correct">✓ {r.correctExamples.join(' · ')}</p>}
-                        {r.wrongExamples.length > 0 && <p className="text-wrong">✗ {r.wrongExamples.join(' · ')}</p>}
-                        <SourceBadge source={r.source} verification={r.verification} />
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+          <SectionTitle>{he.learn.otherRules}</SectionTitle>
+          <div className="space-y-3">
+            {otherRules.map((r) => (
+              <RuleCard key={r.id} rule={r} />
+            ))}
           </div>
         </>
       )}

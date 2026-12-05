@@ -86,8 +86,11 @@ export const officialEssayPrompts: EssayPromptT[] = Object.values(privateModules
 );
 export const hasOfficialPack = officialQuestions.length > 0;
 
+/** פריט שהוצא משימוש נשאר בבאנדל (מזהים יציבים ל-SRS) אבל לא מוגש */
+const active = <T extends { retired?: boolean }>(xs: T[]): T[] => xs.filter((x) => !x.retired);
+
 export function rulesFor(topic: Topic): Rule[] {
-  return banks.get(topic)?.rules ?? [];
+  return active(banks.get(topic)?.rules ?? []);
 }
 export const ruleById = new Map<string, Rule>(
   [...banks.values()].flatMap((b) => b.rules.map((r) => [r.id, r] as const)),
@@ -97,9 +100,9 @@ export const ruleById = new Map<string, Rule>(
 export function questionsFor(topic: Topic, opts: { includeOfficial?: boolean } = {}): Question[] {
   const own = banks.get(topic)?.questions ?? [];
   const off = opts.includeOfficial ? officialQuestions.filter((q) => q.topic === topic) : [];
-  return [...own, ...off];
+  return active([...own, ...off]);
 }
 
 export function subtopicsFor(topic: Topic): string[] {
-  return [...new Set((banks.get(topic)?.questions ?? []).map((q) => q.subtopic))];
+  return [...new Set(active(banks.get(topic)?.questions ?? []).map((q) => q.subtopic))];
 }

@@ -2,13 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import clsx from 'clsx';
-import { Check, Flame, Timer, X } from 'lucide-react';
+import { ArrowLeft, Check, Flame, Timer, X } from 'lucide-react';
 import type { Topic } from '@/content/schema';
 import { TOPICS } from '@/content/topics';
 import { he } from '@/copy/he';
 import { useG } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
-import { buildSession, deferItem } from '@/engine/session';
+import { buildSession, deferItem, ruleToTeach, siblingFor } from '@/engine/session';
 import { defaultRng } from '@/engine/random';
 import type { AnswerRecord, Confidence, PracticeItem, SessionMode } from '@/engine/types';
 import { Button, ProgressBar } from '@/components/ui';
@@ -16,6 +16,7 @@ import { ChoiceView, SpotView, spotTokens, type Phase } from './QuestionViews';
 import { FeedbackPanel } from './FeedbackPanel';
 import { sfx } from '@/lib/sound';
 import { SessionSummary } from './SessionSummary';
+import { RuleCard } from '@/features/practice/RuleCard';
 
 const SPRINT_SECONDS = 60;
 
@@ -43,6 +44,8 @@ export function SessionPage() {
   const completeSession = useProgress((s) => s.completeSession);
   const setDiagnostic = useProgress((s) => s.setDiagnostic);
   const setSprintBest = useProgress((s) => s.setSprintBest);
+  const seenRules = useProgress((s) => s.seenRules);
+  const markRuleSeen = useProgress((s) => s.markRuleSeen);
 
   const [seed, setSeed] = useState(0);
   const items = useMemo<PracticeItem[]>(() => {
@@ -85,6 +88,8 @@ export function SessionPage() {
   // "אחזור לזה" — בתרגול רגיל בלבד (מיפוי ושאלון רשמי נשארים בסדר המקורי)
   const canDefer = !noRetry;
   const item = queue[idx];
+  // "קודם לומדים": כרטיס הכלל לפני השאלה הראשונה עליו (רק בתרגול — לא ברשמי, בספרינט ובמיפוי)
+  const teach = item && phase === 'answering' ? ruleToTeach(item, mode, seenRules ?? {}, settings.showUnverified) : null;
 
   // טיימר לאתגר
   useEffect(() => {
@@ -137,10 +142,15 @@ export function SessionPage() {
       setLast({ correct, xp, misconception: !correct && confidence === 3 });
       if (!correct && navigator.vibrate) navigator.vibrate(60);
 
-      // טעות חוזרת בסוף הסשן (פעם אחת)
+      // טעות חוזרת בסוף הסשן (פעם אחת). במחברת הטעויות — שאלה אחרת על אותו כלל, אם יש
       if (!correct && !noRetry && !retried.current.has(item.key)) {
         retried.current.add(item.key);
-        setQueue((q) => [...q, { ...item, key: item.key + ':retry' }]);
+        const st = useProgress.getState();
+        const sibling =
+          mode === 'mistakes'
+            ? siblingFor(item, queue, { items: st.items, showUnverified: st.settings.showUnverified, includeOfficial: st.settings.includeOfficial, now: Date.now(), rng: defaultRng })
+            : null;
+        setQueue((q) => [...q, sibling ? { ...sibling, key: sibling.key + ':sibling' } : { ...item, key: item.key + ':retry' }]);
       }
 
       if (isSprint) {
@@ -161,7 +171,7 @@ export function SessionPage() {
         setPhase('feedback');
       }
     },
-    [item, selected, combo, records, recordAnswer, setCombo, isSprint, noRetry, idx, queue.length, finalize],
+    [item, selected, combo, records, recordAnswer, setCombo, isSprint, noRetry, idx, queue, mode, finalize],
   );
 
   const next = useCallback(() => {
@@ -178,6 +188,14 @@ export function SessionPage() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (done || !item) return;
+      if (teach) {
+        // כרטיס הכלל: Enter ממשיך לשאלה (על הכפתור עצמו — הלחיצה שלו מטפלת)
+        if (e.key === 'Enter' && !(e.target as HTMLElement | null)?.closest?.('[data-rule-continue]')) {
+          e.preventDefault();
+          markRuleSeen(teach.id);
+        }
+        return;
+      }
       if (phase === 'answering' && item.kind === 'choice') {
         const n = Number(e.key);
         if (n >= 1 && n <= item.options.length) {
@@ -195,7 +213,7 @@ export function SessionPage() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [done, item, phase, selected, askConfidence, submit, next, isSprint]);
+  }, [done, item, phase, selected, askConfidence, submit, next, isSprint, teach, markRuleSeen]);
 
   // בספרינט — בחירה מגישה מיד
   const onSelect = (id: string) => {
@@ -231,10 +249,29 @@ export function SessionPage() {
   if (!item) return null;
   const progress = isSprint ? timeLeft / SPRINT_SECONDS : idx / queue.length;
   const topicMeta = TOPICS[item.topic];
+  const shellTitle = mode === 'topic' && topic ? TOPICS[topic].label : MODE_TITLE[mode];
+
+  if (teach) {
+    return (
+      <Shell title={shellTitle} onClose={() => nav(-1)} progress={progress} progressColor={topicMeta.colorVar}>
+        <motion.div key={`rule-${teach.id}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="pb-36">
+          <p className="mt-2 text-[0.9rem] font-semibold text-muted">{he.learn.beforeQuestion}</p>
+          <RuleCard rule={teach} className="mt-2" />
+        </motion.div>
+        <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] backdrop-blur-md">
+          <div className="mx-auto max-w-2xl px-4 py-3">
+            <Button className="w-full" autoFocus data-rule-continue onClick={() => markRuleSeen(teach.id)}>
+              {he.learn.gotIt} <ArrowLeft size={20} />
+            </Button>
+          </div>
+        </div>
+      </Shell>
+    );
+  }
 
   return (
     <Shell
-      title={mode === 'topic' && topic ? TOPICS[topic].label : MODE_TITLE[mode]}
+      title={shellTitle}
       onClose={() => nav(-1)}
       progress={progress}
       progressColor={isSprint ? 'var(--t-punct)' : topicMeta.colorVar}
@@ -303,6 +340,7 @@ export function SessionPage() {
             </span>
             {item.official && <span className="rounded-full bg-ink px-2.5 py-0.5 font-semibold text-bg">שאלון רשמי</span>}
             {item.key.includes(':retry') && <span className="rounded-full bg-wrong-soft px-2.5 py-0.5 font-semibold text-wrong">ניסיון חוזר</span>}
+            {item.key.endsWith(':sibling') && <span className="rounded-full bg-wrong-soft px-2.5 py-0.5 font-semibold text-wrong">{he.learn.siblingRetry}</span>}
           </div>
           <h1 className="mt-3 font-display text-[1.3rem] font-bold leading-snug">{item.prompt}</h1>
 

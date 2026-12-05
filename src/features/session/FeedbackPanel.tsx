@@ -44,7 +44,8 @@ function WhyChips({ conceptId }: { conceptId: string }) {
 
 /**
  * משוב אחרי תשובה — גיליון תחתון קומפקטי.
- * בטלפון ההסבר מקופל ("למה?") כדי שהאפשרויות המסומנות (✓/✗) יישארו גלויות מעל הגיליון.
+ * אחרי תשובה נכונה בטלפון ההסבר מקופל ("למה?") כדי שהאפשרויות המסומנות (✓/✗) יישארו גלויות מעל הגיליון.
+ * אחרי טעות ההסבר והכלל פתוחים מיד — שם הלמידה קורית.
  * כניסה: שקיפות + הזזה קטנה בלבד — גם אם המכשיר מבטל אנימציות, הגיליון תמיד במקומו.
  */
 export function FeedbackPanel({
@@ -63,8 +64,9 @@ export function FeedbackPanel({
   isLast: boolean;
 }) {
   const g = useG();
-  const [open, setOpen] = useState(() => typeof window !== 'undefined' && window.innerHeight >= 780);
-  const [showRule, setShowRule] = useState(false);
+  // אחרי טעות — ההסבר וגוף הכלל פתוחים תמיד (גם בטלפון); אחרי תשובה נכונה — מקופל במסך נמוך
+  const [open, setOpen] = useState(() => !correct || (typeof window !== 'undefined' && window.innerHeight >= 780));
+  const [showRule, setShowRule] = useState(!correct);
   const rule = item.ruleId ? ruleById.get(item.ruleId) : undefined;
   const [line] = useState(() => {
     const arr = correct ? he.feedback.correct : he.feedback.wrong;
@@ -79,13 +81,15 @@ export function FeedbackPanel({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22, ease: 'easeOut' }}
       className={clsx(
-        'safe-bottom fixed inset-x-0 bottom-0 z-40 max-h-[70dvh] overflow-y-auto rounded-t-[22px] border-t-4 bg-surface shadow-[0_-10px_40px_rgb(0_0_0/0.18)]',
+        'safe-bottom fixed inset-x-0 bottom-0 z-40 flex max-h-[70dvh] flex-col rounded-t-[22px] border-t-4 bg-surface shadow-[0_-10px_40px_rgb(0_0_0/0.18)]',
         correct ? 'border-correct' : 'border-wrong',
       )}
       role="status"
       aria-live="assertive"
     >
-      <div className="mx-auto max-w-2xl px-4 pb-4 pt-3">
+      {/* התוכן נגלל; כפתור ההמשך מחוץ לאזור הגלילה — כך הפוקוס עליו לא מגלגל את התוצאה החוצה */}
+      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="mx-auto max-w-2xl px-4 pb-1 pt-3">
         {/* שורת התוצאה */}
         <div className="flex items-center justify-between gap-3">
           <p className={clsx('flex items-center gap-2 font-display text-[1.35rem] font-bold', correct ? 'text-correct' : 'text-wrong')}>
@@ -152,6 +156,12 @@ export function FeedbackPanel({
                     <p>{rule.body}</p>
                     {rule.correctExamples.length > 0 && <p className="text-correct">✓ {rule.correctExamples.join(' · ')}</p>}
                     {rule.wrongExamples.length > 0 && <p className="text-wrong">✗ {rule.wrongExamples.join(' · ')}</p>}
+                    {rule.note && (
+                      <p className="text-muted">
+                        <span className="font-semibold">{he.learn.note}: </span>
+                        {rule.note}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
@@ -159,8 +169,11 @@ export function FeedbackPanel({
             <SourceBadge source={item.source} verification={item.verification} sources={idiom?.sources} />
           </div>
         )}
+      </div>
+      </div>
 
-        <Button className="mt-3 w-full" onClick={onNext} autoFocus data-feedback-next>
+      <div className="mx-auto w-full max-w-2xl shrink-0 px-4 pb-4 pt-2">
+        <Button className="w-full" onClick={onNext} autoFocus data-feedback-next>
           {isLast ? he.feedback.finish : he.feedback.continue}
           <ArrowLeft size={20} />
         </Button>
