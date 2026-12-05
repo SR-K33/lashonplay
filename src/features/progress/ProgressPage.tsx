@@ -159,7 +159,7 @@ export function ProgressPage() {
         <Toggle label="בחירת רמת ביטחון לפני כל תשובה" on={s.settings.confidenceRequired} onChange={(v) => s.setSettings({ confidenceRequired: v })} />
         <Toggle label="צלילים (תשובה נכונה/שגויה, משחק חי)" on={s.settings.sound} onChange={(v) => s.setSettings({ sound: v })} />
         <Toggle label="להציג גם תוכן שטרם אומת סופית (עם תג אזהרה)" on={s.settings.showUnverified} onChange={(v) => s.setSettings({ showUnverified: v })} />
-        {hasOfficialPack && <Toggle label="לכלול את השאלון הרשמי (זמין מקומית בלבד)" on={s.settings.includeOfficial} onChange={(v) => s.setSettings({ includeOfficial: v })} />}
+        {hasOfficialPack() && <Toggle label={he.learn.officialToggle} on={s.settings.includeOfficial} onChange={(v) => s.setSettings({ includeOfficial: v })} />}
       </div>
 
       <SectionTitle>חשבון</SectionTitle>

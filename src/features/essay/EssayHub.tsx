@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { AnimatePresence } from 'motion/react';
 import { ArrowLeft, ChevronDown, Highlighter, Link2, ListOrdered, NotebookPen, Share2 } from 'lucide-react';
 import clsx from 'clsx';
-import { essayBank, officialEssayPrompts } from '@/content';
+import { essayBank, getOfficialEssayPrompts } from '@/content';
 import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
 import { countWords } from '@/engine/peerReview';
@@ -89,7 +89,7 @@ export function EssayHub() {
           <SectionTitle>הטיוטות שלי</SectionTitle>
           <ul className="space-y-2">
             {Object.values(essays).map((e) => {
-              const p = [...officialEssayPrompts, ...essayBank.prompts].find((x) => x.id === e.promptId);
+              const p = [...getOfficialEssayPrompts(), ...essayBank.prompts].find((x) => x.id === e.promptId);
               const words = countWords(e.text);
               return (
                 <li key={e.promptId} className="card flex items-stretch">

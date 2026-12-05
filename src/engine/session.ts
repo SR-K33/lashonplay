@@ -1,8 +1,8 @@
 import {
   essayBank,
+  getOfficialQuestions,
   idioms as allIdioms,
   officialIdioms,
-  officialQuestions,
   questionsFor,
   ruleById,
 } from '@/content';
@@ -109,7 +109,7 @@ export function buildSession(spec: SessionSpec, ctx: BuildCtx): PracticeItem[] {
       return topN(bankItems(topic, ctx, spec.subtopic), size).map(({ q }) => questionToItem(q, ctx.rng));
     }
     case 'official':
-      return officialQuestions
+      return getOfficialQuestions()
         .filter((q) => !spec.topic || q.topic === spec.topic)
         .map((q) => questionToItem(q, ctx.rng, true));
     case 'mistakes': {

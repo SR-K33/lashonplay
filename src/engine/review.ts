@@ -1,4 +1,4 @@
-import { idiomById, officialQuestions, questionsFor, ruleById } from '@/content';
+import { getOfficialQuestions, idiomById, questionsFor, ruleById } from '@/content';
 import type { Idiom, Question, Rule, Source, Topic, Verification } from '@/content/schema';
 import { mistakeIds } from './progress';
 import { hasUsableMeaning } from './idioms';
@@ -43,10 +43,16 @@ export interface ReviewSheet {
 }
 
 let questionIndex: Map<string, Question> | null = null;
+let indexedOfficial: Question[] | null = null;
 function questionById(id: string): Question | undefined {
-  questionIndex ??= new Map(
-    [...(['shibbushim', 'spelling', 'punctuation'] as Topic[]).flatMap((t) => questionsFor(t)), ...officialQuestions].map((q) => [q.id, q]),
-  );
+  // החבילה הרשמית יכולה להגיע מהשרת אחרי הטעינה — בונים מחדש כשהיא משתנה
+  const official = getOfficialQuestions();
+  if (!questionIndex || indexedOfficial !== official) {
+    indexedOfficial = official;
+    questionIndex = new Map(
+      [...(['shibbushim', 'spelling', 'punctuation'] as Topic[]).flatMap((t) => questionsFor(t)), ...official].map((q) => [q.id, q]),
+    );
+  }
   return questionIndex.get(id);
 }
 

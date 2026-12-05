@@ -30,6 +30,7 @@ import { EssayReviewPage } from '@/features/social/EssayReviewPage';
 import { AccountPage } from '@/features/social/AccountPage';
 import { JoinGroupPage } from '@/features/social/JoinGroupPage';
 import { useProgressReporter, useProgressSync } from '@/social/useSocial';
+import { useOfficialPackSync } from '@/social/useOfficialSync';
 
 function Gate({ children }: { children: React.ReactNode }) {
   const onboarded = useProgress((s) => s.profile.onboarded);
@@ -96,6 +97,7 @@ function ThemeSync() {
 function Reporter() {
   useProgressReporter();
   useProgressSync();
+  useOfficialPackSync();
   return null;
 }
 

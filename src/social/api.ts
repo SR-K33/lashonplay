@@ -450,3 +450,23 @@ export async function roomAnswerStats(roomId: string, idx: number): Promise<Reco
   if (error) throw error;
   return Object.fromEntries((data as { choice: string; n: number }[]).map((r) => [r.choice, r.n]));
 }
+
+/* ===== השאלון הרשמי (official_items, RLS: חברי קבוצה עם official_access) ===== */
+/**
+ * מחזיר את השורות שהמשתמש רשאי לקרוא; [] כשאין הרשאה או שהטבלה עוד לא קיימת;
+ * null בשגיאה אחרת (רשת וכו') — אז שומרים את מה שכבר במכשיר. לעולם לא זורק.
+ */
+export async function fetchOfficialItems(): Promise<{ id: string; kind: string; payload: unknown }[] | null> {
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase.from('official_items').select('id,kind,payload');
+    if (error) {
+      // PGRST205 / 42P01 — הטבלה לא קיימת (המיגרציה לא הורצה); 42501 — אין הרשאה
+      if (error.code === 'PGRST205' || error.code === '42P01' || error.code === '42501') return [];
+      return null;
+    }
+    return (data ?? []) as { id: string; kind: string; payload: unknown }[];
+  } catch {
+    return null;
+  }
+}

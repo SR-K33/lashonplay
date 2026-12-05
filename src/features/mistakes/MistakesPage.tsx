@@ -2,18 +2,18 @@ import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { ArrowLeft, FileText, Sparkles, TriangleAlert } from 'lucide-react';
 import { WHY_LABEL } from '@/engine/review';
-import { idiomById, officialQuestions, questionsFor } from '@/content';
+import { idiomById, questionsFor, useOfficialPack } from '@/content';
 import type { Question, Topic } from '@/content/schema';
 import { TOPICS } from '@/content/topics';
 import { useProgress } from '@/store/useProgress';
 import { mistakeIds } from '@/engine/progress';
 import { Button, PageHeader, TopicIcon } from '@/components/ui';
 
-const allQuestions = new Map<string, Question>(
-  [...(['shibbushim', 'spelling', 'punctuation'] as Topic[]).flatMap((t) => questionsFor(t)), ...officialQuestions].map((q) => [q.id, q]),
-);
+function indexQuestions(official: Question[]): Map<string, Question> {
+  return new Map([...(['shibbushim', 'spelling', 'punctuation'] as Topic[]).flatMap((t) => questionsFor(t)), ...official].map((q) => [q.id, q]));
+}
 
-function describe(id: string): { topic: Topic; title: string; detail: string } | null {
+function describe(id: string, allQuestions: Map<string, Question>): { topic: Topic; title: string; detail: string } | null {
   const idiom = idiomById.get(id);
   if (idiom) return { topic: 'idioms', title: idiom.text, detail: idiom.meaningShort ?? '' };
   const q = allQuestions.get(id);
@@ -27,13 +27,13 @@ export function MistakesPage() {
   const nav = useNavigate();
   const items = useProgress((s) => s.items);
   const why = useProgress((s) => s.mistakeWhy);
-  const list = useMemo(
-    () =>
-      mistakeIds(items)
-        .map((id) => ({ id, d: describe(id), s: items[id]! }))
-        .filter((x) => x.d),
-    [items],
-  );
+  const official = useOfficialPack((s) => s.questions);
+  const list = useMemo(() => {
+    const all = indexQuestions(official);
+    return mistakeIds(items)
+      .map((id) => ({ id, d: describe(id, all), s: items[id]! }))
+      .filter((x) => x.d);
+  }, [items, official]);
 
   return (
     <div>

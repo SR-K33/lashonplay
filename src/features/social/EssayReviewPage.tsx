@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import clsx from 'clsx';
 import { Check, X } from 'lucide-react';
-import { essayBank, officialEssayPrompts } from '@/content';
+import { essayBank, getOfficialEssayPrompts } from '@/content';
 import { useG } from '@/lib/gender';
 import { promptLabel, REVIEW_MAX, validateReview, type CheckMark } from '@/engine/peerReview';
 import { friendlyError, socialEnabled } from '@/social/api';
@@ -11,7 +11,7 @@ import { useSocial } from '@/social/useSocial';
 import { Button } from '@/components/ui';
 import { ReviewsSummary } from '@/features/essay/ReviewsSummary';
 
-const KNOWN = [...officialEssayPrompts, ...essayBank.prompts];
+const known = () => [...getOfficialEssayPrompts(), ...essayBank.prompts];
 const MARKS: [CheckMark, string | readonly [string, string], string][] = [
   ['yes', 'כן', '✓'],
   ['no', 'לא', '✗'],
@@ -122,7 +122,7 @@ export function EssayReviewPage() {
           <p className="text-[0.9rem] text-muted">
             {essay.is_mine ? 'החיבור שלך' : essay.nickname} · <bdi>{essay.words}</bdi> מילים · <bdi>{new Date(essay.created_at).toLocaleDateString('he-IL')}</bdi>
           </p>
-          <p className="card mt-2 p-4 font-semibold leading-relaxed">{promptLabel(essay.prompt_id, KNOWN)}</p>
+          <p className="card mt-2 p-4 font-semibold leading-relaxed">{promptLabel(essay.prompt_id, known())}</p>
           <article className="card mt-3 whitespace-pre-wrap p-4 text-[1.05rem] leading-[1.9]">{essay.body}</article>
 
           <section className="mt-6">

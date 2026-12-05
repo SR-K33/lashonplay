@@ -35,7 +35,7 @@ import { ROOM_TOPIC_HE, roomStatusLabel } from '@/social/useMyRooms';
 import { Button, ProgressBar, Ring } from '@/components/ui';
 import { GroupFeed } from './GroupFeed';
 import { groupEssays, type GroupEssayRow } from '@/social/essays';
-import { essayBank, officialEssayPrompts } from '@/content';
+import { essayBank, getOfficialEssayPrompts } from '@/content';
 import { promptLabel } from '@/engine/peerReview';
 
 type Tab = 'today' | 'progress' | 'board' | 'games';
@@ -564,7 +564,7 @@ export function GroupPage() {
   );
 }
 
-const KNOWN_PROMPTS = [...officialEssayPrompts, ...essayBank.prompts];
+const knownPrompts = () => [...getOfficialEssayPrompts(), ...essayBank.prompts];
 
 /** חיבורים שחברים שיתפו לביקורת (בלי הגוף — נפתח בעמוד הביקורת) */
 function GroupEssays({ essays }: { essays: GroupEssayRow[] }) {
@@ -585,7 +585,7 @@ function GroupEssays({ essays }: { essays: GroupEssayRow[] }) {
             <li key={e.id}>
               <Link to={`/essay-review/${e.id}`} className="flex min-h-14 items-center gap-3 p-3 hover:bg-surface-2">
                 <span className="min-w-0 flex-1">
-                  <span className="line-clamp-1 font-semibold">{promptLabel(e.prompt_id, KNOWN_PROMPTS)}</span>
+                  <span className="line-clamp-1 font-semibold">{promptLabel(e.prompt_id, knownPrompts())}</span>
                   <span className="text-[0.85rem] text-muted">
                     {e.is_mine ? 'שלך' : e.nickname} · <bdi>{e.words}</bdi> מילים ·{' '}
                     {e.reviews === 0 ? 'אין ביקורות' : e.reviews === 1 ? 'ביקורת אחת' : <><bdi>{e.reviews}</bdi> ביקורות</>}

@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import { AnimatePresence } from 'motion/react';
 import { AlertTriangle, Check, Pause, Play, Share2, X } from 'lucide-react';
 import { connectiveLabel, findConnectives } from '@/engine/connectives';
-import { essayBank, officialEssayPrompts } from '@/content';
+import { essayBank, useOfficialEssayPrompts } from '@/content';
 import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
 import { socialEnabled } from '@/social/api';
@@ -21,7 +21,8 @@ export function WritingPad() {
   const g = useG();
   const [params] = useSearchParams();
   const includeOfficial = useProgress((s) => s.settings.includeOfficial);
-  const prompts = useMemo(() => [...(includeOfficial ? officialEssayPrompts : []), ...essayBank.prompts], [includeOfficial]);
+  const officialEssayPrompts = useOfficialEssayPrompts();
+  const prompts = useMemo(() => [...(includeOfficial ? officialEssayPrompts : []), ...essayBank.prompts], [includeOfficial, officialEssayPrompts]);
   const [promptId, setPromptId] = useState(params.get('prompt') ?? prompts[0]?.id ?? '');
   const prompt = prompts.find((p) => p.id === promptId);
   const draft = useProgress((s) => s.essays[promptId]);

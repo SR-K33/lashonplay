@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { officialQuestions } from '@/content';
+import { getOfficialQuestions } from '@/content';
 import { seeded } from './random';
 import { answersToRecord, buildSimulation, essayNeeded, scoreSimulation, SIM_SECTIONS, suggestedTimer } from './sim';
 import type { PracticeItem } from './types';
@@ -25,7 +25,7 @@ describe('buildSimulation', () => {
     ]);
   });
   it('uses only verified original multiple-choice questions', () => {
-    const official = new Set(officialQuestions.map((q) => q.id));
+    const official = new Set(getOfficialQuestions().map((q) => q.id));
     for (const i of build()) {
       expect(i.kind).toBe('choice');
       expect(['verified', 'source_verified']).toContain(i.verification.status);

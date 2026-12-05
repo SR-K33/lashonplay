@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import clsx from 'clsx';
 import { ArrowLeft, RotateCcw, X } from 'lucide-react';
-import { essayBank, officialEssayPrompts } from '@/content';
+import { essayBank, useOfficialEssayPrompts } from '@/content';
 import type { EssayPrompt } from '@/content/schema';
 import { verificationKind } from '@/content/verification';
 import { useProgress } from '@/store/useProgress';
@@ -45,10 +45,11 @@ export function TaskWordsGame() {
   const addXp = useProgress((s) => s.addXp);
   const showUnverified = useProgress((s) => s.settings.showUnverified);
   const includeOfficial = useProgress((s) => s.settings.includeOfficial);
+  const officialEssayPrompts = useOfficialEssayPrompts();
   const deck = useMemo(
     // נושאים מקוריים לתרגול אינם "תוכן שטרם אומת" — מוצגים תמיד; רק מה שבאמת ממתין לאימות מסונן
     () => shuffle([...(includeOfficial ? officialEssayPrompts : []), ...essayBank.prompts.filter((p) => showUnverified || verificationKind(p.source, p.verification) !== 'pending')]),
-    [includeOfficial, showUnverified],
+    [includeOfficial, showUnverified, officialEssayPrompts],
   );
   const [i, setI] = useState(0);
   const prompt = deck[i % Math.max(deck.length, 1)];

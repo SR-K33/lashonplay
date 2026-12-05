@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowLeft, ScrollText, Target, Undo2, Zap } from 'lucide-react';
-import { hasOfficialPack } from '@/content';
+import { useHasOfficialPack } from '@/content';
 import { TOPICS, TOPIC_ORDER } from '@/content/topics';
 import { useProgress } from '@/store/useProgress';
 import { useG } from '@/lib/gender';
@@ -13,6 +13,7 @@ export function PracticeHub() {
   const settings = useProgress((s) => s.settings);
   const items = useProgress((s) => s.items);
   const mistakes = mistakeIds(items).length;
+  const hasOfficial = useHasOfficialPack();
   return (
     <div>
       <PageHeader title="תרגול" subtitle={g(['בחר נושא — או תן למערכת לבחור בשבילך', 'בחרי נושא — או תני למערכת לבחור בשבילך', 'בחרו נושא — או תנו למערכת לבחור בשבילכם'])} />
@@ -39,8 +40,8 @@ export function PracticeHub() {
         <Row to="/session?mode=sprint" icon={<Zap size={20} />} title="אתגר 60 שניות" sub="כמה תשובות נכונות בדקה אחת?" />
         <Row to="/mistakes" icon={<Undo2 size={20} />} title="מחברת הטעויות" sub={mistakes ? `${mistakes} פריטים לתיקון` : 'אין כרגע טעויות פתוחות'} />
         <Row to="/session?mode=diagnostic" icon={<Target size={20} />} title="מבחן מיפוי" sub="12 שאלות לפי משקלות המבחן — ובסוף תמונת מצב" />
-        {hasOfficialPack && (
-          <Row to="/session?mode=official" icon={<ScrollText size={20} />} title="השאלון הרשמי לדוגמה" sub="32 שאלות חלק א' בסדר המקורי · זמין מקומית בלבד" />
+        {hasOfficial && (
+          <Row to="/session?mode=official" icon={<ScrollText size={20} />} title="השאלון הרשמי לדוגמה" sub="32 שאלות חלק א' בסדר המקורי" />
         )}
       </div>
     </div>

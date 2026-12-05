@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { MessagesSquare, Trash2 } from 'lucide-react';
-import { essayBank, officialEssayPrompts } from '@/content';
+import { essayBank, getOfficialEssayPrompts } from '@/content';
 import { promptLabel } from '@/engine/peerReview';
 import { friendlyError, socialEnabled } from '@/social/api';
 import { deleteEssayShare, myEssayShares, type MyShare } from '@/social/essays';
@@ -9,7 +9,7 @@ import { useSocial } from '@/social/useSocial';
 import { SectionTitle } from '@/components/ui';
 import { ReviewsSummary } from './ReviewsSummary';
 
-const KNOWN = [...officialEssayPrompts, ...essayBank.prompts];
+const known = () => [...getOfficialEssayPrompts(), ...essayBank.prompts];
 
 /** "הביקורות שקיבלתי" — החיבורים ששיתפתי בקבוצות והביקורות עליהם */
 export function MyEssayReviews() {
@@ -56,7 +56,7 @@ export function MyEssayReviews() {
       <ul className="space-y-3">
         {shares.map((s) => (
           <li key={s.id} className="card p-4">
-            <p className="line-clamp-2 font-semibold">{promptLabel(s.prompt_id, KNOWN)}</p>
+            <p className="line-clamp-2 font-semibold">{promptLabel(s.prompt_id, known())}</p>
             <p className="mt-0.5 text-[0.85rem] text-muted">
               {s.group_name} · <bdi>{s.words}</bdi> מילים ·{' '}
               <span className="inline-flex items-center gap-1">

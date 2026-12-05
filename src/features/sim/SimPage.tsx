@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import clsx from 'clsx';
 import { ArrowLeft, ArrowRight, Clock, LayoutGrid, X } from 'lucide-react';
-import { essayBank, officialEssayPrompts } from '@/content';
+import { essayBank, useOfficialEssayPrompts } from '@/content';
 import { TOPICS } from '@/content/topics';
 import { useG } from '@/lib/gender';
 import { useProgress, type SimRecord } from '@/store/useProgress';
@@ -420,7 +420,8 @@ function SimEssay({ draft, update, header, onSubmit }: { draft: SimDraft; update
   const g = useG();
   const includeOfficial = useProgress((s) => s.settings.includeOfficial);
   const existing = useProgress((s) => s.essays);
-  const prompts = useMemo(() => [...(includeOfficial ? officialEssayPrompts : []), ...essayBank.prompts], [includeOfficial]);
+  const officialEssayPrompts = useOfficialEssayPrompts();
+  const prompts = useMemo(() => [...(includeOfficial ? officialEssayPrompts : []), ...essayBank.prompts], [includeOfficial, officialEssayPrompts]);
   const [confirm, setConfirm] = useState(false);
   const promptId = draft.essay.promptId || (prompts.find((p) => !existing[p.id]?.text.trim()) ?? prompts[0])?.id || '';
   const prompt = prompts.find((p) => p.id === promptId);
