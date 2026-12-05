@@ -125,6 +125,8 @@ export const Connective = z.object({
   id: z.string(),
   word: z.string(),
   relation: z.string(),
+  /** קשרים קרובים שאפשר להגן עליהם — לא יוצעו כמסיח במשחק */
+  notDistractors: z.array(z.string()).optional(),
   example: z.string().nullable().optional(),
   note: z.string().nullable().optional(),
   source: Source,

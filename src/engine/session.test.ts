@@ -117,3 +117,12 @@ describe('mixed session', () => {
     expect(s.filter((i) => i.topic === 'idioms')).toHaveLength(2);
   });
 });
+
+describe('distractorRelations — a defensible relation is never offered as a wrong option', () => {
+  it('excludes the item relation and its notDistractors', async () => {
+    const { distractorRelations } = await import('./session');
+    const rel = ['ניגוד', 'ויתור', 'סיבה', 'תוצאה'];
+    expect(distractorRelations({ relation: 'ניגוד', notDistractors: ['ויתור'] }, rel)).toEqual(['סיבה', 'תוצאה']);
+    expect(distractorRelations({ relation: 'סיבה' }, rel)).toEqual(['ניגוד', 'ויתור', 'תוצאה']);
+  });
+});

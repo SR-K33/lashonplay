@@ -169,6 +169,12 @@ export function buildSession(spec: SessionSpec, ctx: BuildCtx): PracticeItem[] {
   }
 }
 
+/** קשרים שמותר להציע כמסיח: לא הקשר הנכון ולא קשר קרוב שאפשר להגן עליו (notDistractors) */
+export function distractorRelations(c: { relation: string; notDistractors?: string[] }, relations: string[]): string[] {
+  const banned = new Set([c.relation, ...(c.notDistractors ?? [])]);
+  return relations.filter((r) => !banned.has(r));
+}
+
 /** משחק מילות קישור: "איזה קשר לוגי מבטאת המילה?" */
 function connectiveItems(n: number, ctx: BuildCtx): PracticeItem[] {
   const conns = essayBank.connectives.filter((c) => isVisible(c.verification, ctx.showUnverified));
@@ -177,10 +183,7 @@ function connectiveItems(n: number, ctx: BuildCtx): PracticeItem[] {
   return shuffle(conns, ctx.rng)
     .slice(0, n)
     .map((c) => {
-      const others = shuffle(
-        relations.filter((r) => r !== c.relation),
-        ctx.rng,
-      ).slice(0, 3);
+      const others = shuffle(distractorRelations(c, relations), ctx.rng).slice(0, 3);
       return {
         key: `conn:${c.id}`,
         conceptId: c.id,
