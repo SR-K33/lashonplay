@@ -7,7 +7,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DECISION_LINE, ITEM_MARK } from './lib/approvals';
+import { collectHashes, DECISION_LINE, ITEM_MARK } from './lib/approvals';
 
 const batch = process.argv[2];
 if (!batch || !/^B\d+$/.test(batch)) {
@@ -177,6 +177,13 @@ for (const f of existsSync(PRIVATE) ? readdirSync(PRIVATE).filter((n) => n.endsW
   }
 }
 
+/* ---- טביעות תוכן: אישור חל רק על הנוסח שהוצג כאן ---- */
+const hashes = new Map<string, string>();
+for (const dir of [RESEARCH, PRIVATE]) {
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json'))) collectHashes(readJson(join(dir, f)), hashes);
+}
+
 /* ---- כתיבה ---- */
 const groups = [...new Set(entries.map((e) => e.group))];
 const lines: string[] = [
@@ -195,7 +202,7 @@ const lines: string[] = [
 for (const g of groups) {
   lines.push(`## ${g}`, '');
   for (const e of entries.filter((x) => x.group === g)) {
-    lines.push(ITEM_MARK(e.id), `### \`${e.id}\` — ${e.title}`, '', ...e.body, '', DECISION_LINE, '');
+    lines.push(ITEM_MARK(e.id, hashes.get(e.id)), `### \`${e.id}\` — ${e.title}`, '', ...e.body, '', DECISION_LINE, '');
   }
 }
 writeFileSync(OUT, lines.join('\n'));

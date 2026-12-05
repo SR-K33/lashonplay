@@ -17,7 +17,7 @@ const sheet = [
 
 describe('parseApprovals', () => {
   it('approved / untouched', () => {
-    expect(parseApprovals(sheet)).toEqual({ approved: ['x.1'], rejected: [], untouched: ['x.2'], conflicts: [], comments: {} });
+    expect(parseApprovals(sheet)).toEqual({ approved: ['x.1'], rejected: [], untouched: ['x.2'], conflicts: [], comments: {}, hashes: {} });
   });
 
   it('rejected with a comment, conflicts, CRLF and capital X', () => {
@@ -85,5 +85,30 @@ describe('book overlap', () => {
     const hits = findOverlaps('א ב ג ד ה ו ז ח', idx);
     expect(hits).toHaveLength(1);
     expect(hits[0]!.text).toBe('א ב ג ד ה ו ז ח');
+  });
+});
+
+describe('content hash — approvals bind to the exact text the user saw', () => {
+  it('hash ignores verification but changes with content', async () => {
+    const { contentHash } = await import('./lib/approvals');
+    const a = { id: 'r.1', body: 'x', verification: { status: 'needs_review', batch: 'B1' } };
+    const b = { id: 'r.1', body: 'x', verification: { status: 'verified', by: 'user', at: '2026-12-06', batch: 'B1' } };
+    const c = { id: 'r.1', body: 'y', verification: { status: 'needs_review', batch: 'B1' } };
+    expect(contentHash(a)).toBe(contentHash(b));
+    expect(contentHash(a)).not.toBe(contentHash(c));
+  });
+
+  it('parses the hash from the item mark and refuses stale approvals', async () => {
+    const { contentHash } = await import('./lib/approvals');
+    const node = { id: 'r.1', body: 'new text', verification: { status: 'needs_review', batch: 'B1' } };
+    const md = [ITEM_MARK('r.1', 'deadbeef00'), '### r.1', DECISION_LINE.replace('- [ ] אושר', '- [x] אושר')].join('\n');
+    const ap = parseApprovals(md);
+    expect(ap.hashes['r.1']).toBe('deadbeef00');
+    const tree = { rules: [node] };
+    const res = applyDecisions(tree, new Map([['r.1', { status: 'verified' as const, at: '2026-12-06', hash: 'deadbeef00' }]]));
+    expect(res).toEqual([]);
+    expect(node.verification.status).toBe('needs_review');
+    const ok = applyDecisions(tree, new Map([['r.1', { status: 'verified' as const, at: '2026-12-06', hash: contentHash(node) }]]));
+    expect(ok).toEqual(['r.1']);
   });
 });

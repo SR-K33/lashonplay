@@ -4,7 +4,10 @@
  *   - [ ] אושר   - [ ] נדחה   הערה: ___
  */
 
-export const ITEM_MARK = (id: string) => `<!-- item: ${id} -->`;
+import { createHash } from 'node:crypto';
+
+/** הסימון כולל טביעת תוכן: אישור חל רק אם הפריט לא השתנה מאז שהגיליון נוצר */
+export const ITEM_MARK = (id: string, hash?: string) => `<!-- item: ${id}${hash ? ` #${hash}` : ''} -->`;
 export const DECISION_LINE = '- [ ] אושר   - [ ] נדחה   הערה: ___';
 
 export interface Approvals {
@@ -15,16 +18,21 @@ export interface Approvals {
   conflicts: string[];
   /** הערות שהמשתמש כתב (רק כשאינן ריקות / "___") */
   comments: Record<string, string>;
+  /** טביעת התוכן של כל פריט כפי שהוצג בגיליון */
+  hashes: Record<string, string>;
 }
 
-const ITEM_RE = /^<!-- item: (.+?) -->\s*$/;
+const ITEM_RE = /^<!-- item: (\S+?)(?: #([0-9a-f]+))? -->\s*$/;
 
 export function parseApprovals(md: string): Approvals {
-  const res: Approvals = { approved: [], rejected: [], untouched: [], conflicts: [], comments: {} };
+  const res: Approvals = { approved: [], rejected: [], untouched: [], conflicts: [], comments: {}, hashes: {} };
   const blocks: { id: string; lines: string[] }[] = [];
   for (const line of md.split(/\r?\n/)) {
     const m = ITEM_RE.exec(line.trim());
-    if (m) blocks.push({ id: m[1]!.trim(), lines: [] });
+    if (m) {
+      blocks.push({ id: m[1]!.trim(), lines: [] });
+      if (m[2]) res.hashes[m[1]!.trim()] = m[2];
+    }
     else blocks.at(-1)?.lines.push(line);
   }
   for (const { id, lines } of blocks) {
@@ -53,6 +61,36 @@ export interface Decision {
   status: 'verified' | 'rejected';
   at: string;
   comment?: string;
+  /** טביעת התוכן מהגיליון; אם התוכן השתנה מאז — לא מחילים */
+  hash?: string;
+}
+
+/** טביעת תוכן של פריט — בלי שדות האימות (כדי שאישור לא ישנה אותה) */
+export function contentHash(node: unknown): string {
+  const strip = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(strip);
+    if (v && typeof v === 'object') {
+      const out: Record<string, unknown> = {};
+      for (const k of Object.keys(v).sort()) {
+        if (k === 'verification' || k === 'explanationVerification') continue;
+        out[k] = strip((v as Record<string, unknown>)[k]);
+      }
+      return out;
+    }
+    return v;
+  };
+  return createHash('sha1').update(JSON.stringify(strip(node))).digest('hex').slice(0, 10);
+}
+
+/** מזהה → טביעת תוכן, לכל אובייקט עם id בעץ */
+export function collectHashes(tree: unknown, out = new Map<string, string>()): Map<string, string> {
+  if (Array.isArray(tree)) for (const x of tree) collectHashes(x, out);
+  else if (tree && typeof tree === 'object') {
+    const o = tree as Record<string, unknown>;
+    if (typeof o.id === 'string' && !out.has(o.id)) out.set(o.id, contentHash(o));
+    for (const v of Object.values(o)) collectHashes(v, out);
+  }
+  return out;
 }
 
 /**
@@ -60,7 +98,7 @@ export interface Decision {
  * - אובייקט עם `id` ו-`verification` → verification.status/by/at (batch נשמר).
  * - שאלה רשמית (פרטי) עם `explanationBatch` ובלי verification → `explanationVerification`.
  */
-export function applyDecisions(tree: Json, decisions: Map<string, Decision>): string[] {
+export function applyDecisions(tree: Json, decisions: Map<string, Decision>, stale: string[] = []): string[] {
   const touched: string[] = [];
   const walk = (node: Json) => {
     if (Array.isArray(node)) {
@@ -70,7 +108,9 @@ export function applyDecisions(tree: Json, decisions: Map<string, Decision>): st
     if (!isObj(node)) return;
     const id = typeof node.id === 'string' ? node.id : null;
     const d = id ? decisions.get(id) : undefined;
-    if (id && d) {
+    if (id && d && d.hash && d.hash !== contentHash(node)) {
+      stale.push(id);
+    } else if (id && d) {
       const stamp: Obj = { status: d.status, by: 'user', at: d.at };
       if (d.comment) stamp.userComment = d.comment;
       if (isObj(node.verification)) {
