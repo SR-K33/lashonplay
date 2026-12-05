@@ -5,9 +5,10 @@
  * שאלה  → { id, kind:'question',     payload: השאלה; explanation רק אם אין לו explanationBatch או שהוא אושר }
  * נושא  → { id, kind:'essay_prompt', payload: הנושא }
  *        npx tsx scripts/upload-official.ts --grant-group <קוד הזמנה או מזהה קבוצה>   (מעלה, ואז מסמן לקבוצה official_access=true)
+ *        npx tsx scripts/upload-official.ts [--grant-group <קוד>] --sql <קובץ מחוץ לריפו>   (בלי מפתח: SQL להרצה ב-supabase db query --linked -f)
  * מפתח service_role נקרא רק כאן (צד שרת) ולעולם לא נכנס לקוד הלקוח.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 import { EssayPrompt, Question } from '../src/content/schema';
@@ -87,6 +88,34 @@ if (DRY) {
   if (GRANT) console.log(`(dry-run) הייתה מאושרת הקבוצה: ${GRANT}`);
   console.log('✔ dry-run — לא נשלח דבר לשרת');
   process.exit(problems.length ? 1 : 0);
+}
+
+// --sql <קובץ>: כותב את ההעלאה (ואת אישור הקבוצה) כ-SQL, להרצה ב-`supabase db query --linked -f` —
+// בלי מפתח service_role על המחשב. הקובץ מכיל טקסט רשמי: לכתוב אותו מחוץ לריפו ולמחוק אחרי ההרצה.
+const si = process.argv.indexOf('--sql');
+if (si > 0) {
+  const out = process.argv[si + 1];
+  if (!out || out.startsWith('--')) {
+    console.error('✖ --sql דורש נתיב לקובץ');
+    process.exit(1);
+  }
+  if (problems.length) process.exit(1);
+  const tag = '$lp_official$';
+  const lit = (s: string) => {
+    if (s.includes(tag)) throw new Error('payload contains the dollar-quote tag');
+    return `${tag}${s}${tag}`;
+  };
+  const values = rows.map((r) => `  (${lit(r.id)}, ${lit(r.kind)}, ${lit(JSON.stringify(r.payload))}::jsonb, now())`).join(',\n');
+  let sql = `begin;\ninsert into public.official_items (id, kind, payload, updated_at) values\n${values}\non conflict (id) do update set kind = excluded.kind, payload = excluded.payload, updated_at = excluded.updated_at;\n`;
+  if (GRANT) {
+    const col = /^[0-9a-f-]{36}$/i.test(GRANT) ? 'id::text' : 'invite_code';
+    const val = col === 'id::text' ? GRANT : GRANT.toUpperCase();
+    sql += `do $g$ begin\n  if (select count(*) from public.study_groups where ${col} = ${lit(val)}) <> 1 then raise exception 'group not found: ${val.replace(/'/g, '')}'; end if;\nend $g$;\nupdate public.study_groups set official_access = true where ${col} = ${lit(val)};\n`;
+  }
+  sql += 'commit;\n';
+  writeFileSync(out, sql, 'utf8');
+  console.log(`✔ נכתב ${out} (${rows.length} פריטים${GRANT ? ` + אישור קבוצה ${GRANT}` : ''}) — להריץ ואז למחוק`);
+  process.exit(0);
 }
 
 const url = env('SUPABASE_URL') ?? env('VITE_SUPABASE_URL');
