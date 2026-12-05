@@ -3,18 +3,18 @@ import { Link } from 'react-router';
 import clsx from 'clsx';
 import { ArrowLeft, Check, Clock } from 'lucide-react';
 import { blueprint, officialIdioms } from '@/content';
-import { TOPICS } from '@/content/topics';
+import { SUBTOPIC_LABELS, TOPICS } from '@/content/topics';
+import { he } from '@/copy/he';
 import { daysBetween } from '@/lib/date';
 import { useToday } from '@/lib/useToday';
 import { useG } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
-import { buildDailyPlan, PLAN_MINUTES, type PlanMinutes, type PlanStep } from '@/engine/dailyPlan';
+import { buildDailyPlan, MINIMUM_STEPS, PLAN_MINUTES, weakestSubtopic, type PlanMinutes, type PlanStep } from '@/engine/dailyPlan';
 import { hasUsableMeaning } from '@/engine/idioms';
 import { masteryOf } from '@/engine/srs';
-import type { TopicProgress } from '@/engine/progress';
 
 /** התוכנית של היום — לפי הזמן הפנוי, בלי אשמה על ימים שפוספסו */
-export function TodayPlan({ progress }: { progress: TopicProgress[] }) {
+export function TodayPlan() {
   const g = useG();
   const items = useProgress((s) => s.items);
   const day = useProgress((s) => s.day);
@@ -22,6 +22,7 @@ export function TodayPlan({ progress }: { progress: TopicProgress[] }) {
   const showUnverified = useProgress((s) => s.settings.showUnverified);
   const minutes = useProgress((s) => s.settings.planMinutes ?? 20);
   const setSettings = useProgress((s) => s.setSettings);
+  const diagnostics = useProgress((s) => s.diagnostics);
 
   const today = useToday();
   const daysLeft = daysBetween(today, blueprint.examDate);
@@ -31,20 +32,23 @@ export function TodayPlan({ progress }: { progress: TopicProgress[] }) {
       minutes,
       newLeft,
       daysLeft,
-      progress,
+      weak: weakestSubtopic(items, diagnostics ?? [], showUnverified),
       lastEssayDay: essayLastDay,
       today,
       doneToday: day.key === today ? (day.done ?? []) : [],
     });
-  }, [items, showUnverified, minutes, daysLeft, progress, essayLastDay, today, day]);
+  }, [items, showUnverified, minutes, daysLeft, diagnostics, essayLastDay, today, day]);
 
   if (daysLeft < 0) return null;
 
   return (
     <section className="card mt-4 p-4 sm:p-5" aria-labelledby="today-plan">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="today-plan" className="font-display text-[1.15rem] font-bold">
+        <h2 id="today-plan" className="flex items-center gap-2 font-display text-[1.15rem] font-bold">
           התוכנית של היום
+          {plan.essayDay && (
+            <span className="rounded-full bg-[color-mix(in_srgb,var(--t-essay)_15%,transparent)] px-2.5 py-0.5 text-[0.8rem] font-semibold text-t-essay">{he.plan2.essayDay}</span>
+          )}
         </h2>
         <div className="flex items-center gap-2">
           <Clock size={16} className="text-muted" aria-hidden />
@@ -75,8 +79,8 @@ export function TodayPlan({ progress }: { progress: TopicProgress[] }) {
       <ol className="mt-4 space-y-2">
         {plan.steps.map((s, n) => (
           <li key={s.id}>
-            {n === 2 && <p className="mb-2 mt-3 text-[0.8rem] font-semibold text-muted">יעד מורחב</p>}
-            <StepRow step={s} n={n + 1} />
+            {n === MINIMUM_STEPS && <p className="mb-2 mt-3 text-[0.8rem] font-semibold text-muted">יעד מורחב</p>}
+            <StepRow step={s} n={n + 1} essayDay={plan.essayDay} />
           </li>
         ))}
       </ol>
@@ -85,30 +89,32 @@ export function TodayPlan({ progress }: { progress: TopicProgress[] }) {
         <p className="mt-3 rounded-[12px] bg-correct-soft p-3 text-center font-semibold text-correct">כל התוכנית של היום הושלמה ✓</p>
       ) : plan.minimumDone ? (
         <p className="mt-3 rounded-[12px] bg-correct-soft p-3 text-center font-semibold text-correct">
-          המינימום הושלם ✓{plan.steps.length > 2 ? ' — מה שנשאר הוא בונוס' : ''}
+          המינימום הושלם ✓{plan.steps.length > MINIMUM_STEPS ? ' — מה שנשאר הוא בונוס' : ''}
         </p>
       ) : null}
     </section>
   );
 }
 
-function stepText(s: PlanStep): { title: string; sub: string } {
+function stepText(s: PlanStep, essayDay: boolean): { title: string; sub: string } {
   switch (s.id) {
     case 'idioms':
       return { title: 'ניבים', sub: s.newIdioms ? `${s.newIdioms} חדשים + חזרות` : 'חזרה על מה שהגיע זמנו' };
     case 'mixed':
       return { title: 'תרגול מעורב', sub: '10 שאלות מכל הנושאים, כמו במבחן' };
     case 'weak':
-      return { title: `הנושא החלש: ${s.topic ? TOPICS[s.topic].label : ''}`, sub: '10 שאלות ממוקדות' };
+      return {
+        title: `${he.plan2.stepWeak}: ${s.topic ? TOPICS[s.topic].short : ''}${s.subtopic ? ` · ${SUBTOPIC_LABELS[s.subtopic] ?? s.subtopic}` : ''}`,
+        sub: he.plan2.stepWeakSub,
+      };
     case 'essay':
-      return s.essayKind === 'write'
-        ? { title: 'חיבור על זמן', sub: 'יום חיבור — כתיבה מלאה' }
-        : { title: 'בונה שלד', sub: 'חיבור הבא בעוד כמה ימים — בינתיים שלד' };
+      if (s.essayKind === 'write') return he.plan2.stepWrite;
+      return essayDay ? he.plan2.stepOutlineEssayDay : he.plan2.stepOutline;
   }
 }
 
-function StepRow({ step, n }: { step: PlanStep; n: number }) {
-  const t = stepText(step);
+function StepRow({ step, n, essayDay }: { step: PlanStep; n: number; essayDay: boolean }) {
+  const t = stepText(step, essayDay);
   return (
     <Link
       to={step.to}

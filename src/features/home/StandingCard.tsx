@@ -8,7 +8,7 @@ import { essayNeeded } from '@/engine/sim';
 import { loadDraft } from '@/features/sim/simDraft';
 import { ProgressBar } from '@/components/ui';
 
-/** יעד: 4 חיבורים מלאים על זמן עד המבחן (אחד בכל ~3 ימים) */
+/** יעד: 4 חיבורים מלאים על זמן עד המבחן (יום חיבור כל יומיים — ESSAY_EVERY_DAYS) */
 export const ESSAY_GOAL = 4;
 const NO_SIMS: SimRecord[] = []; // הפניה יציבה לסלקטור
 

@@ -49,16 +49,61 @@ export function topicProgress(
   return { topic, total: ids.length, seen, mastered, accuracy, ratio: ids.length ? partial / ids.length : 0, counts };
 }
 
-/** מוכנות כללית — ממוצע משוקלל לפי משקלי המבחן */
+/**
+ * מוכנות לחלק א' (כיסוי חומר): ממוצע ההתקדמות בנושאי חלק א', משוקלל לפי משקלי המבחן.
+ * החיבור לא נכלל — אין לנו מחוון לחיבור, ולכן הוא מוצג בנפרד כ"פעילות" (essayActivity).
+ * אותה תווית בבית, בהתקדמות ובקבוצה (he.plan2.readiness).
+ */
 export function readiness(progress: TopicProgress[]): number {
   let sum = 0;
   let w = 0;
   for (const p of progress) {
+    if (!MCQ_TOPICS.includes(p.topic)) continue;
     const weight = TOPICS[p.topic].weight;
     sum += weight * p.ratio;
     w += weight;
   }
   return w ? sum / w : 0;
+}
+
+export interface EssayActivity {
+  written: number;
+  outlines: number;
+  taskWords: number;
+  connectivesKnown: number;
+  connectivesTotal: number;
+}
+
+/** פעילות חיבור — מספרים בלבד, לא אחוז מוכנות */
+export function essayActivity(
+  essayStats: { taskWords: number; outlines: number; written: number },
+  items: Record<string, ItemState>,
+): EssayActivity {
+  return {
+    written: essayStats.written,
+    outlines: essayStats.outlines,
+    taskWords: essayStats.taskWords,
+    connectivesKnown: essayBank.connectives.filter((c) => masteryOf(items[c.id]) !== 'new').length,
+    connectivesTotal: essayBank.connectives.length,
+  };
+}
+
+/**
+ * הסעיף החלש בסימולציה: הציון היחסי (נכונות ÷ שאלות) הנמוך ביותר; בשוויון — המשקל הגבוה.
+ * בלי חיבור; null כשאין טעויות.
+ */
+export function weakestSimSection(sections: { topic: Topic; ok: number; n: number }[]): Topic | null {
+  let best: Topic | null = null;
+  let bestRate = Infinity;
+  for (const s of sections) {
+    if (s.topic === 'essay' || s.n === 0 || s.ok >= s.n) continue;
+    const rate = s.ok / s.n;
+    if (rate < bestRate || (rate === bestRate && best && TOPICS[s.topic].weight > TOPICS[best].weight)) {
+      best = s.topic;
+      bestRate = rate;
+    }
+  }
+  return best;
 }
 
 export function mistakeIds(items: Record<string, ItemState>): string[] {

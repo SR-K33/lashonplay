@@ -11,7 +11,9 @@ import { LEVEL_TITLES } from '@/copy/he';
 import { useG, type AddressForm } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
 import { levelFromXp, weightedPartA } from '@/engine/scoring';
-import { readiness, topicProgress } from '@/engine/progress';
+import { essayActivity, readiness, topicProgress } from '@/engine/progress';
+import { he } from '@/copy/he';
+import { EssayActivityLine } from '@/features/home/EssayActivityLine';
 import { Button, PageHeader, ProgressBar, Ring, SectionTitle, TopicIcon } from '@/components/ui';
 import { MasteryBar, MasteryLegend } from '@/components/Mastery';
 
@@ -19,6 +21,8 @@ export function ProgressPage() {
   const g = useG();
   const s = useProgress();
   const progress = useMemo(() => TOPIC_ORDER.map((t) => topicProgress(t, s.items, s.attempts, s.essayStats)), [s.items, s.attempts, s.essayStats]);
+  const ready = readiness(progress);
+  const essay = useMemo(() => essayActivity(s.essayStats, s.items), [s.essayStats, s.items]);
   const lvl = levelFromXp(s.xp);
   const title = LEVEL_TITLES[Math.min(lvl.level - 1, LEVEL_TITLES.length - 1)]!;
   const [confirmReset, setConfirmReset] = useState(false);
@@ -55,10 +59,11 @@ export function ProgressPage() {
       <SectionTitle>מד התקדמות</SectionTitle>
       <div className="card p-5">
         <div className="flex items-center justify-between font-display font-semibold">
-          <span>מוכנות כללית (משוקללת לפי המבחן)</span>
-          <span className="tabular">{Math.round(readiness(progress) * 100)}%</span>
+          <span>{he.plan2.readiness}</span>
+          <span className="tabular">{Math.round(ready * 100)}%</span>
         </div>
-        <ProgressBar value={readiness(progress)} className="mt-2" />
+        <ProgressBar value={ready} className="mt-2" label={he.plan2.readiness} />
+        <p className="mt-2 text-[0.85rem] text-muted">{he.plan2.readinessHint}</p>
         <MasteryLegend className="mt-4" />
         <div className="mt-4 space-y-4">
           {progress.map((p) => (
@@ -66,14 +71,22 @@ export function ProgressPage() {
               <TopicIcon topic={p.topic} size={36} />
               <div className="flex-1">
                 <div className="flex justify-between text-[0.95rem]">
-                  <span className="font-semibold">{TOPICS[p.topic].label}</span>
-                  <span className="text-muted">
-                    {p.topic === 'essay' ? `${Math.round(p.ratio * 100)}%` : `שולט ב-${p.mastered}/${p.total}`}
-                    {p.accuracy != null && ` · דיוק ${Math.round(p.accuracy * 100)}%`}
-                  </span>
+                  <span className="font-semibold">{p.topic === 'essay' ? he.plan2.essayActivity : TOPICS[p.topic].label}</span>
+                  {p.topic !== 'essay' && (
+                    <span className="text-muted">
+                      {g(he.plan2.masters)}
+                      <bdi>
+                        {p.mastered}/{p.total}
+                      </bdi>
+                      {p.accuracy != null && ` · דיוק ${Math.round(p.accuracy * 100)}%`}
+                    </span>
+                  )}
                 </div>
                 {p.topic === 'essay' ? (
-                  <ProgressBar value={p.ratio} color={TOPICS[p.topic].colorVar} className="mt-1.5" />
+                  <>
+                    <EssayActivityLine a={essay} className="mt-1" />
+                    <p className="text-[0.8rem] text-muted">{he.plan2.essayNoPercent}</p>
+                  </>
                 ) : (
                   <MasteryBar counts={p.counts} label={TOPICS[p.topic].label} compact className="mt-1.5" />
                 )}
@@ -93,13 +106,13 @@ export function ProgressPage() {
 
       <SectionTitle>כיול ביטחון</SectionTitle>
       <div className="card p-5">
-        <p className="text-[0.9rem] text-muted">כשאתה בטוח — כמה פעמים אתה באמת צודק? טעויות בביטחון הן הסימן החשוב ביותר לתיקון.</p>
+        <p className="text-[0.9rem] text-muted">{g(he.plan2.calibration)}</p>
         <div className="mt-3 grid grid-cols-3 gap-3 text-center">
           {calib.map(({ c, n, acc }) => (
             <div key={c} className="rounded-[14px] bg-surface-2 p-3">
               <div className="font-display text-[1.4rem] font-bold tabular">{n ? `${Math.round(acc * 100)}%` : '—'}</div>
               <div className="text-[0.85rem] text-muted">
-                {c === 3 ? 'בטוח' : c === 2 ? 'מתלבט' : 'מנחש'} · <bdi>{n}</bdi>
+                {g(c === 3 ? he.confidence.sure : c === 2 ? he.confidence.unsure : he.confidence.guess)} · <bdi>{n}</bdi>
               </div>
             </div>
           ))}

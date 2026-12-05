@@ -9,9 +9,11 @@ import { daysBetween } from '@/lib/date';
 import { useToday } from '@/lib/useToday';
 import { TodayPlan } from './TodayPlan';
 import { StandingCard } from './StandingCard';
+import { EssayActivityLine } from './EssayActivityLine';
 import { useG } from '@/lib/gender';
 import { useProgress } from '@/store/useProgress';
-import { mistakeIds, readiness, topicProgress } from '@/engine/progress';
+import { essayActivity, mistakeIds, readiness, topicProgress } from '@/engine/progress';
+import { he } from '@/copy/he';
 import { reviewCount } from '@/engine/review';
 import { isDue } from '@/engine/srs';
 import { officialIdioms } from '@/content';
@@ -30,6 +32,7 @@ export function HomePage() {
 
   const progress = useMemo(() => TOPIC_ORDER.map((t) => topicProgress(t, items, attempts, essayStats)), [items, attempts, essayStats]);
   const ready = readiness(progress);
+  const essay = useMemo(() => essayActivity(essayStats, items), [essayStats, items]);
   const left = daysBetween(useToday(), blueprint.examDate);
   const mistakes = mistakeIds(items).length;
   // מה שדף החזרה מציג בפועל (בלי מילות קישור / פריטים שאינם בו) — כדי שהמספר יתאים לדף
@@ -70,12 +73,12 @@ export function HomePage() {
             </p>
             <p className="mt-1 text-[0.9rem] opacity-75">13.12.2026 · ציון עובר 66</p>
           </div>
-          <div className="relative text-ink">
+          <div className="relative text-ink" title={he.plan2.readinessHint}>
             <Ring value={ready} size={92} stroke={9} color="var(--primary)">
               <div className="grid h-[74px] w-[74px] place-items-center rounded-full bg-bg">
                 <div className="text-center leading-tight">
                   <div className="font-display text-[1.35rem] font-bold tabular">{Math.round(ready * 100)}%</div>
-                  <div className="text-[0.7rem] text-muted">כיסוי חומר</div>
+                  <div className="text-[0.7rem] text-muted">{he.plan2.readiness}</div>
                 </div>
               </div>
             </Ring>
@@ -97,7 +100,7 @@ export function HomePage() {
       {left >= 0 && left <= 3 && <ReviewLink prominent count={reviewItems} />}
 
       {/* התוכנית של היום — מחליפה את יעד ה-XP */}
-      <TodayPlan progress={progress} />
+      <TodayPlan />
 
       {/* איפה אני עומד — ציון צפוי מסימולציות, לא מ-XP */}
       <StandingCard />
@@ -108,7 +111,7 @@ export function HomePage() {
       <SectionTitle>{g(['מה בא לך היום?', 'מה בא לך היום?', 'מה בא לכם היום?'])}</SectionTitle>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <QuickAction to="/idioms/cards" icon={<Layers size={22} />} title="כרטיסיות" sub="ניבים" color="var(--t-idiom)" />
-        <QuickAction to="/session?mode=sprint" icon={<Zap size={22} />} title="אתגר 60 שניות" sub="כמה תספיק?" color="var(--t-punct)" />
+        <QuickAction to="/session?mode=sprint" icon={<Zap size={22} />} title="אתגר 60 שניות" sub={g(he.plan2.sprintSub)} color="var(--t-punct)" />
         <QuickAction to="/idioms/match" icon={<Puzzle size={22} />} title="התאמת זוגות" sub="ניב ↔ פירוש" color="var(--t-spell)" />
         <QuickAction
           to="/mistakes"
@@ -145,7 +148,11 @@ export function HomePage() {
                 <span className="font-display font-semibold">{TOPICS[p.topic].label}</span>
                 <span className="text-[0.8rem] text-muted">{TOPICS[p.topic].weight}% מהציון</span>
               </div>
-              <ProgressBar value={p.ratio} color={TOPICS[p.topic].colorVar} className="mt-2" label={TOPICS[p.topic].label} />
+              {p.topic === 'essay' ? (
+                <EssayActivityLine a={essay} className="mt-1.5" />
+              ) : (
+                <ProgressBar value={p.ratio} color={TOPICS[p.topic].colorVar} className="mt-2" label={TOPICS[p.topic].label} />
+              )}
             </div>
           </Link>
         ))}

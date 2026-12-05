@@ -34,7 +34,7 @@ export function MyRoomsSection() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-1.5 font-semibold">
-                {r.isHost && <Crown size={14} className="text-warning" aria-label="אתה המארח" />}
+                {r.isHost && <Crown size={14} className="text-warning" aria-label={g(['אתה המארח', 'את המארחת'])} />}
                 {ROOM_TOPIC_HE[r.topic] ?? r.topic} · {r.question_count} שאלות
               </p>
               <p className="flex items-center gap-2 text-[0.85rem] text-muted">

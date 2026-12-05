@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { motion } from 'motion/react';
-import { ChevronDown, NotebookPen, RotateCcw } from 'lucide-react';
+import { ChevronDown, NotebookPen, RotateCcw, Target } from 'lucide-react';
 import { blueprint } from '@/content';
 import { TOPICS } from '@/content/topics';
 import type { Topic } from '@/content/schema';
 import { useG } from '@/lib/gender';
 import type { SimRecord } from '@/store/useProgress';
 import { essayNeeded, SIM_SECTIONS } from '@/engine/sim';
+import { weakestSimSection } from '@/engine/progress';
+import { he } from '@/copy/he';
 import type { PracticeItem } from '@/engine/types';
 import { Button, ProgressBar } from '@/components/ui';
 import { SourceBadge } from '@/components/SourceBadge';
@@ -39,6 +41,11 @@ export function SimResult({
   const need = essayNeeded(record.partA);
   const delta = previous ? record.partA - previous.partA : null;
   const wrong = items.filter((i) => !correct[i.key]);
+  const sections = SIM_SECTIONS.map(({ topic }) => {
+    const list = items.filter((i) => i.topic === topic);
+    return { topic, ok: list.filter((i) => correct[i.key]).length, n: list.length };
+  });
+  const weakest = weakestSimSection(sections);
   const words = essay.text.trim() ? essay.text.trim().split(/\s+/).length : 0;
 
   return (
@@ -80,21 +87,19 @@ export function SimResult({
       <section className="card mt-4 p-5">
         <p className="font-display text-[1.1rem] font-bold">לפי סעיף</p>
         <ul className="mt-3 space-y-3">
-          {SIM_SECTIONS.map(({ topic }) => {
-            const list = items.filter((i) => i.topic === topic);
-            const ok = list.filter((i) => correct[i.key]).length;
+          {sections.map(({ topic, ok, n }) => {
             return (
               <li key={topic}>
                 <div className="flex justify-between text-[0.95rem]">
                   <span className="font-semibold">{TOPICS[topic as Topic].label}</span>
                   <span className="text-muted">
                     <bdi>
-                      {ok}/{list.length}
+                      {ok}/{n}
                     </bdi>{' '}
                     נכונות · <bdi>{TOPICS[topic as Topic].weight}</bdi>% מהציון
                   </span>
                 </div>
-                <ProgressBar value={list.length ? ok / list.length : 0} color={TOPICS[topic as Topic].colorVar} className="mt-1.5" label={TOPICS[topic as Topic].label} />
+                <ProgressBar value={n ? ok / n : 0} color={TOPICS[topic as Topic].colorVar} className="mt-1.5" label={TOPICS[topic as Topic].label} />
               </li>
             );
           })}
@@ -159,6 +164,17 @@ export function SimResult({
             </ul>
           )}
           <p className="mt-3 text-[0.85rem] text-muted">הטעויות נוספו למחברת הטעויות ויחזרו בתרגול.</p>
+        </section>
+      )}
+
+      {weakest && (
+        <section className="card mt-4 p-5">
+          <p className="text-[0.9rem] text-muted">
+            {he.plan2.practiceWeakSub} <b className="text-ink">{TOPICS[weakest].label}</b>
+          </p>
+          <Button className="mt-3 w-full" onClick={() => nav(`/session?mode=topic&topic=${weakest}`)}>
+            <Target size={18} aria-hidden /> {he.plan2.practiceWeak}
+          </Button>
         </section>
       )}
 
